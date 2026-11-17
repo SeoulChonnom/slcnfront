@@ -4,11 +4,24 @@
   padding: 0;
 }
 
+/* Desktop: <main> stays unframed because the section dividers, the data-asof
+   strip and the sticky bar are full-bleed. The page keeps the frame's top
+   offset (title 32px under the global header) and .house-wrap takes the shell
+   frame's width and gutter below. */
+.slcn-shell-desktop__main:has(.slcn-house--main) {
+  padding-top: var(--page-top);
+}
+
 .slcn-house {
   --house-up: var(--color-weekend-sat);
   --house-down: var(--color-error);
   --house-wrap: 80rem;
   --house-gutter: 2rem;
+  /* Bottom edge of the sticky global header (DesktopHeader) at desktop. */
+  --house-global-header: 6rem;
+  /* Stacked height of the desktop section bar: 64px row + 1px border + 33px
+     data-asof strip + 1px border. */
+  --house-bar-height: 6.125rem;
   color: var(--color-body);
   background: var(--color-canvas);
   font-family: var(--font-body);
@@ -62,6 +75,26 @@
 
 .slcn-house--mobile .house-header {
   position: static;
+}
+
+/* Desktop: the second row beneath the sticky global header. Opaque canvas
+   (not on the Seoul Glass list) because text scrolls beneath it. */
+.slcn-house--main .house-header {
+  top: var(--house-global-header);
+  z-index: 29;
+}
+.slcn-house--main .house-wrap {
+  width: min(var(--frame-shell), 100% - 2 * var(--page-gutter));
+  max-width: none;
+  padding-inline: 0;
+}
+.slcn-house--main .house-title-row {
+  padding-bottom: var(--space-6);
+}
+.slcn-house--main .house-page-title {
+  font-size: var(--text-display-md);
+  font-weight: var(--weight-strong);
+  line-height: 1.2;
 }
 .slcn-house .house-header__bar {
   display: flex;
@@ -239,6 +272,10 @@
   padding-block: var(--space-8) var(--space-10);
   scroll-margin-top: 112px;
 }
+/* Desktop anchors clear the stacked global header + section bar. */
+.slcn-house--main .house-section {
+  scroll-margin-top: calc(var(--house-global-header) + var(--house-bar-height));
+}
 .slcn-house .house-section + .house-section {
   border-top: 1px solid var(--color-border);
 }
@@ -319,6 +356,11 @@
   .slcn-house {
     --house-gutter: 1rem;
   }
+  /* A narrow desktop window wraps the bar to several rows: let it scroll away
+     and clear only the global header. */
+  .slcn-house--main .house-header {
+    position: static;
+  }
   .slcn-house .house-header__bar {
     display: grid;
     grid-template-columns: auto 1fr auto;
@@ -376,6 +418,9 @@
   .slcn-house .house-section {
     scroll-margin-top: 56px;
     padding-block: var(--space-6) var(--space-8);
+  }
+  .slcn-house--main .house-section {
+    scroll-margin-top: var(--house-global-header);
   }
   .slcn-house .house-section__head {
     display: grid;

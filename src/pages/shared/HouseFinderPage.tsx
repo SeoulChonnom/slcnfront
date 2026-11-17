@@ -134,21 +134,34 @@ export function HouseFinderPage({ device }: { device: DeviceType }) {
     </nav>
   );
 
+  const isDesktop = device === 'main';
+  const BarTag = isDesktop ? 'div' : 'header';
+  const title = (
+    <h1 className={isDesktop ? 'house-page-title' : 'house-header__title'}>
+      {getDestinationLabel('house')}
+    </h1>
+  );
+
   return (
     <div className={`slcn-house slcn-house--${device}`}>
-      <header className='house-header'>
+      {/* Desktop: a normal page title that scrolls away; the global header
+          already provides the logo. Mobile keeps the title in its own bar. */}
+      {isDesktop && <div className='house-wrap house-title-row'>{title}</div>}
+      <BarTag className='house-header'>
         <div className='house-wrap house-header__bar'>
-          <Link
-            className='house-brand'
-            to={buildDeviceRootPath(device)}
-            aria-label='SLCN 홈으로 이동'
-          >
-            <img src={logo} alt='SLCN' />
-          </Link>
-          <h1 className='house-header__title'>
-            {getDestinationLabel('house')}
-          </h1>
-          {device === 'main' && sectionNavigation}
+          {!isDesktop && (
+            <>
+              <Link
+                className='house-brand'
+                to={buildDeviceRootPath(device)}
+                aria-label='SLCN 홈으로 이동'
+              >
+                <img src={logo} alt='SLCN' />
+              </Link>
+              {title}
+            </>
+          )}
+          {isDesktop && sectionNavigation}
           <div className='house-header__area'>
             <span className='house-header__area-label'>평형</span>
             <AreaToggle value={url.areaBucket} onChange={url.setAreaBucket} />
@@ -176,7 +189,7 @@ export function HouseFinderPage({ device }: { device: DeviceType }) {
             void meta.refetch();
           }}
         />
-      </header>
+      </BarTag>
       {device === 'mobile' && (
         <div className='house-mobile-tabs'>{sectionNavigation}</div>
       )}

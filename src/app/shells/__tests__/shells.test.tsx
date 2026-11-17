@@ -79,6 +79,18 @@ describe('shell components', () => {
     expect(screen.getByText('© 2024 SLCN.')).toBeTruthy();
   });
 
+  it('keeps the global header on the house route and marks 더보기 current', () => {
+    renderWithProviders(<MainDesktopShell />, { route: '/main/house' });
+
+    expect(screen.getByRole('link', { name: 'SLCN 홈으로 이동' })).toBeTruthy();
+    expect(
+      screen
+        .getByRole('button', { name: '더보기' })
+        .getAttribute('data-current')
+    ).toBe('true');
+    expect(screen.queryByText('© 2024 SLCN.')).toBeNull();
+  });
+
   it('hides the film footer link only on the desktop home route', () => {
     renderWithProviders(<MainDesktopShell />, { route: '/main' });
 

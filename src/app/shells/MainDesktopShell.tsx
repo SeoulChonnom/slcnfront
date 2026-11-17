@@ -14,12 +14,13 @@ export function MainDesktopShell({
   className,
 }: MainDesktopShellProps) {
   const { pathname } = useLocation();
+  // The house finder hides the footer; it keeps the global header.
   const isHouseRoute = /^\/main\/house\/?$/.test(pathname);
   const frame = resolvePageFrame(pathname);
 
   return (
     <div className={cn('slcn-shell-desktop', className)}>
-      {!isHouseRoute && <DesktopHeader device='main' />}
+      <DesktopHeader device='main' />
       <main
         className='slcn-shell-desktop__main'
         data-frame={frame ?? undefined}

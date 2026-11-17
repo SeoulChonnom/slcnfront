@@ -165,7 +165,8 @@
    a desktop page a width, a centring margin, side padding or a top offset;
    pages inside <main> add none of their own. Below the frame width the frame
    goes fluid with a gutter: 48px, 32px under 834px, 20px under 641px.
-   <main> without data-frame (the house finder) is left unframed. */
+   <main> without data-frame (the house finder) is left unframed; house.css
+   sizes its content from the same tokens so it lands on the shell frame. */
 .slcn-shell-desktop__main {
   --page-gutter: var(--page-gutter-desktop);
 }

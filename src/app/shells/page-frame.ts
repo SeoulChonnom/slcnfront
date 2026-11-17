@@ -40,8 +40,11 @@ const FRAME_ROUTES: ReadonlyArray<readonly [PageFrame, string]> = [
 ];
 
 /**
- * Frame for a desktop pathname. The house finder is the one page that is not
- * framed yet (it brings its own full-bleed layout), so it returns `null`. An
+ * Frame for a desktop pathname. The house finder is the one page whose <main>
+ * is left unframed: its section dividers, data-asof strip and sticky bar are
+ * full-bleed, which a framed <main> would cut. It still sits on the shell
+ * frame (house.css sizes `.house-wrap` from the frame tokens), so it returns
+ * `null`. An
  * unknown path is redirected to the 404 page, so it takes that page's frame.
  */
 export function resolvePageFrame(pathname: string): PageFrame | null {
