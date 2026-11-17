@@ -11,7 +11,7 @@ type ShoesCatalogSectionProps = {
 export function ShoesCatalogSection({ device }: ShoesCatalogSectionProps) {
   const catalog = useShoeCatalog();
   const title = getDestinationLabel('shoes');
-  const showIntro = true;
+  const showIntro = catalog.length > 0;
 
   return (
     <section className='slcn-shoes-catalog-page'>

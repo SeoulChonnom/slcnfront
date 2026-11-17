@@ -224,17 +224,6 @@
   color: var(--color-ink);
 }
 
-.slcn-travel-detail__empty {
-  margin: 0;
-  padding: var(--space-6);
-  border: 1px dashed var(--color-hairline);
-  border-radius: var(--radius-md);
-  background: var(--color-canvas);
-  color: var(--color-body-secondary);
-  font-size: var(--text-body);
-  text-align: center;
-}
-
 /* ── Day cards ───────────────────────────────────────────────────────────── */
 .slcn-travel-day-list {
   display: flex;

@@ -45,6 +45,7 @@ export function InspectionAreaListSection({
     revisit,
     setRevisit,
     clearRevisitFilter,
+    clearAllFilters,
     sort,
     setSort,
   } = useAreaListFilters();
@@ -100,84 +101,90 @@ export function InspectionAreaListSection({
               질문 관리
             </LinkButton>
           ) : null}
-          <LinkButton
-            to={buildDeviceInspectionRegisterPath(device)}
-            className='slcn-inspection-area-list__register'
-          >
-            + 임장 계획하기
-          </LinkButton>
+          {isArchiveEmpty ? null : (
+            <LinkButton
+              to={buildDeviceInspectionRegisterPath(device)}
+              className='slcn-inspection-area-list__register'
+            >
+              + 임장 계획하기
+            </LinkButton>
+          )}
         </div>
       </div>
 
       {/* Mobile only. The header button is hidden below 833px, so without this
           there is no way to start a record on a phone. Sits above the bottom
           nav, which is fixed at 1rem plus the safe-area inset. */}
-      <LinkButton
-        to={buildDeviceInspectionRegisterPath(device)}
-        className='slcn-inspection-area-list__fab'
-        aria-label='임장 계획하기'
-      >
-        <span aria-hidden='true'>+</span>
-      </LinkButton>
+      {isArchiveEmpty ? null : (
+        <LinkButton
+          to={buildDeviceInspectionRegisterPath(device)}
+          className='slcn-inspection-area-list__fab'
+          aria-label='임장 계획하기'
+        >
+          <span aria-hidden='true'>+</span>
+        </LinkButton>
+      )}
 
-      <div className='slcn-inspection-area-list__toolbar'>
-        <SearchField
-          id='inspection-area-search'
-          label='임장 검색'
-          placeholder='지역, 단지, 매물, 태그로 찾기'
-          value={queryInput}
-          onChange={setQueryInput}
-        />
+      {isArchiveEmpty ? null : (
+        <div className='slcn-inspection-area-list__toolbar'>
+          <SearchField
+            id='inspection-area-search'
+            label='임장 검색'
+            placeholder='지역, 단지, 매물, 태그로 찾기'
+            value={queryInput}
+            onChange={setQueryInput}
+          />
 
-        <div className='slcn-inspection-area-list__filters'>
-          <fieldset className='slcn-inspection-area-list__chip-row'>
-            <legend className='slcn-visually-hidden'>재방문 의사 필터</legend>
-            <button
-              type='button'
-              className='slcn-inspection-area-list__filter'
-              aria-pressed={revisit === null}
-              onClick={clearRevisitFilter}
-            >
-              전체 {data?.revisitIntentCounts.total ?? 0}
-            </button>
-            {REVISIT_INTENT_ORDER.map((intent) => (
+          <div className='slcn-inspection-area-list__filters'>
+            <fieldset className='slcn-inspection-area-list__chip-row'>
+              <legend className='slcn-visually-hidden'>재방문 의사 필터</legend>
               <button
-                key={intent}
                 type='button'
                 className='slcn-inspection-area-list__filter'
-                aria-pressed={revisit === intent}
-                onClick={() => setRevisit(intent)}
+                aria-pressed={revisit === null}
+                onClick={clearRevisitFilter}
               >
-                {REVISIT_INTENT_META[intent].label}{' '}
-                {data?.revisitIntentCounts[intent] ?? 0}
+                전체 {data?.revisitIntentCounts.total ?? 0}
               </button>
-            ))}
-            <button
-              type='button'
-              className='slcn-inspection-area-list__filter'
-              aria-pressed={revisit === 'UNDECIDED'}
-              onClick={() => setRevisit('UNDECIDED')}
-            >
-              {REVISIT_INTENT_UNDECIDED_LABEL}{' '}
-              {data?.revisitIntentCounts.UNDECIDED ?? 0}
-            </button>
-          </fieldset>
-
-          <label className='slcn-inspection-area-list__sort'>
-            <span className='slcn-visually-hidden'>정렬</span>
-            <select
-              value={sort}
-              onChange={(event) => setSort(event.target.value as AreaSort)}
-            >
-              {SORT_OPTIONS.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
+              {REVISIT_INTENT_ORDER.map((intent) => (
+                <button
+                  key={intent}
+                  type='button'
+                  className='slcn-inspection-area-list__filter'
+                  aria-pressed={revisit === intent}
+                  onClick={() => setRevisit(intent)}
+                >
+                  {REVISIT_INTENT_META[intent].label}{' '}
+                  {data?.revisitIntentCounts[intent] ?? 0}
+                </button>
               ))}
-            </select>
-          </label>
+              <button
+                type='button'
+                className='slcn-inspection-area-list__filter'
+                aria-pressed={revisit === 'UNDECIDED'}
+                onClick={() => setRevisit('UNDECIDED')}
+              >
+                {REVISIT_INTENT_UNDECIDED_LABEL}{' '}
+                {data?.revisitIntentCounts.UNDECIDED ?? 0}
+              </button>
+            </fieldset>
+
+            <label className='slcn-inspection-area-list__sort'>
+              <span className='slcn-visually-hidden'>정렬</span>
+              <select
+                value={sort}
+                onChange={(event) => setSort(event.target.value as AreaSort)}
+              >
+                {SORT_OPTIONS.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
         </div>
-      </div>
+      )}
 
       {isPending ? <AreaListSkeleton /> : null}
 
@@ -197,8 +204,10 @@ export function InspectionAreaListSection({
           headingLevel={2}
           title='아직 임장 기록이 없습니다'
           description='지역을 하나 정해 걸어 보고, 돌아와서 그날의 인상과 본 매물을 남겨 두세요. 매물을 하나도 보지 않은 날도 기록할 수 있습니다.'
-          actionLabel='첫 임장 계획하기'
-          actionTo={buildDeviceInspectionRegisterPath(device)}
+          action={{
+            label: '첫 임장 계획하기',
+            to: buildDeviceInspectionRegisterPath(device),
+          }}
         />
       ) : null}
 
@@ -208,10 +217,9 @@ export function InspectionAreaListSection({
       !isArchiveEmpty &&
       displayedItems.length === 0 ? (
         <AreaListNoResults
-          device={device}
           keyword={q}
           hasRevisitFilter={hasActiveFilter}
-          onClearFilters={clearRevisitFilter}
+          onClear={clearAllFilters}
         />
       ) : null}
 

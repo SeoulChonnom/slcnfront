@@ -132,6 +132,78 @@ describe('TravelListSection', () => {
     expect(screen.queryByText('아직 남긴 여행이 없어요.')).toBeNull();
   });
 
+  it('with zero records shows the create action once and no search', () => {
+    useTravelListMock.mockReturnValue({
+      data: [],
+      isPending: false,
+      isError: false,
+      refetch: vi.fn(),
+    });
+
+    renderWithProviders(<TravelListSection device='main' />);
+
+    expect(
+      screen.getAllByRole('link', { name: /새 여행 기록하기/ })
+    ).toHaveLength(1);
+    expect(screen.queryByLabelText('여행 검색')).toBeNull();
+  });
+
+  it('with records shows search and the header action and no empty card', () => {
+    useTravelListMock.mockReturnValue({
+      data: travels,
+      isPending: false,
+      isError: false,
+      refetch: vi.fn(),
+    });
+
+    renderWithProviders(<TravelListSection device='main' />);
+
+    expect(screen.getByLabelText('여행 검색')).toBeTruthy();
+    expect(
+      screen.getAllByRole('link', { name: /새 여행 기록하기/ })
+    ).toHaveLength(1);
+    expect(screen.queryByText('아직 남긴 여행이 없어요.')).toBeNull();
+  });
+
+  it('offers clearing the search, not creating, when nothing matches', () => {
+    useTravelListMock.mockReturnValue({
+      data: travels,
+      isPending: false,
+      isError: false,
+      refetch: vi.fn(),
+    });
+
+    renderWithProviders(<TravelListSection device='main' />);
+
+    fireEvent.change(screen.getByLabelText('여행 검색'), {
+      target: { value: '존재하지 않는 지역' },
+    });
+
+    // Only the header keeps the create link; the empty state adds none.
+    expect(
+      screen.getAllByRole('link', { name: /새 여행 기록하기/ })
+    ).toHaveLength(1);
+    fireEvent.click(screen.getByRole('button', { name: '검색어 지우기' }));
+    expect(screen.getByText('부산 여행')).toBeTruthy();
+  });
+
+  it('renders the error state with a retry, not the empty state, when loading fails', () => {
+    const refetch = vi.fn();
+    useTravelListMock.mockReturnValue({
+      data: undefined,
+      isPending: false,
+      isError: true,
+      refetch,
+    });
+
+    renderWithProviders(<TravelListSection device='main' />);
+
+    expect(screen.queryByText('아직 남긴 여행이 없어요.')).toBeNull();
+    expect(screen.queryByLabelText('여행 검색')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: '다시 시도' }));
+    expect(refetch).toHaveBeenCalledTimes(1);
+  });
+
   it('shows the empty-archive state for an empty API response', () => {
     useTravelListMock.mockReturnValue({
       data: [],

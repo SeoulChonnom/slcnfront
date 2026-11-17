@@ -343,15 +343,6 @@
   margin-top: 0.5rem;
 }
 
-/* ── No-results actions (two independent CTAs) ────────────────────────── */
-
-.slcn-inspection-area-list__no-results-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-3);
-}
-
 /* ── Mobile (≤833px) — collapse to a single stacked column,
    hide the top "임장 계획하기" button (a bottom FAB owns that action once
    the FAB is added), single-row horizontal-scroll filter chips. ───────── */

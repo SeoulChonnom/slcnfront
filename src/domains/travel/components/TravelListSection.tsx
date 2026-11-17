@@ -65,6 +65,7 @@ export function TravelListSection({ device }: TravelListSectionProps) {
         .includes(normalizedQuery)
     );
   }, [data, query]);
+  const hasRecords = !isPending && !isError && (data?.length ?? 0) > 0;
   const travelYearGroups = useMemo(
     () => groupTravelsByYear(filteredTravels),
     [filteredTravels]
@@ -83,21 +84,23 @@ export function TravelListSection({ device }: TravelListSectionProps) {
         {getDestinationLabel('travel')}
       </h1>
 
-      <div className='slcn-travel-list-section__toolbar'>
-        <SearchField
-          className='slcn-travel-list-section__search-wrap'
-          label='여행 검색'
-          placeholder='날짜 · 여행 이름 · 지역으로 검색'
-          value={query}
-          onChange={setQuery}
-        />
-        <LinkButton
-          to={buildDeviceTravelRegisterPath(device)}
-          className='slcn-travel-list-section__register-btn'
-        >
-          + 새 여행 기록하기
-        </LinkButton>
-      </div>
+      {hasRecords ? (
+        <div className='slcn-travel-list-section__toolbar'>
+          <SearchField
+            className='slcn-travel-list-section__search-wrap'
+            label='여행 검색'
+            placeholder='날짜 · 여행 이름 · 지역으로 검색'
+            value={query}
+            onChange={setQuery}
+          />
+          <LinkButton
+            to={buildDeviceTravelRegisterPath(device)}
+            className='slcn-travel-list-section__register-btn'
+          >
+            + 새 여행 기록하기
+          </LinkButton>
+        </div>
+      ) : null}
 
       {isPending ? (
         <div
@@ -128,8 +131,10 @@ export function TravelListSection({ device }: TravelListSectionProps) {
         <EmptyState
           title='아직 남긴 여행이 없어요.'
           description='같이 다녀온 여행을 날짜별로 기록할 수 있어요.'
-          actionLabel='새 여행 기록하기'
-          actionTo={buildDeviceTravelRegisterPath(device)}
+          action={{
+            label: '새 여행 기록하기',
+            to: buildDeviceTravelRegisterPath(device),
+          }}
           headingLevel={2}
         />
       ) : null}
@@ -142,6 +147,8 @@ export function TravelListSection({ device }: TravelListSectionProps) {
         <EmptyState
           title='검색 결과가 없어요.'
           description='다른 이름이나 지역으로 찾아보세요.'
+          action={{ label: '검색어 지우기', onClick: () => setQuery('') }}
+          actionVariant='secondary'
           headingLevel={2}
         />
       ) : null}

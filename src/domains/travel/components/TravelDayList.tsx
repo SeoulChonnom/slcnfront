@@ -1,3 +1,4 @@
+import { EmptyNote } from '@/components/ui/EmptyState';
 import { TravelPlaceItem } from '@/domains/travel/components/TravelPlaceItem';
 import type { TravelDay } from '@/domains/travel/types';
 
@@ -26,9 +27,9 @@ function formatRailDate(displayDate: string): string {
 export function TravelDayList({ days }: TravelDayListProps) {
   if (days.length === 0) {
     return (
-      <p className='slcn-travel-detail__empty'>
+      <EmptyNote>
         아직 날짜별 기록이 없어요. 여행 수정에서 남겨 보세요.
-      </p>
+      </EmptyNote>
     );
   }
 

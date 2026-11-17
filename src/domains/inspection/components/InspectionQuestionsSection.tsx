@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { DeviceType } from '@/app/router/route-constants';
 import { Button } from '@/components/ui/Button';
+import { EmptyState } from '@/components/ui/EmptyState';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { ChevronIcon } from '@/domains/inspection/components/area-detail/icons';
 import { CategoryCreateForm } from '@/domains/inspection/components/questions/CategoryCreateForm';
@@ -92,6 +93,10 @@ export function InspectionQuestionsSection({
 
   const isPending = questionsQuery.isPending || categoriesQuery.isPending;
   const isError = questionsQuery.isError || categoriesQuery.isError;
+  // No enabled category: nothing for the header tools to act on, so the empty
+  // state (or the create-category form) carries the one action.
+  const isCollectionEmpty =
+    !isPending && !isError && enabledGroups.length === 0;
   const isOrderingCategories = focus?.kind === 'categories';
   const isAllCollapsed =
     enabledGroups.length > 0 &&
@@ -209,7 +214,7 @@ export function InspectionQuestionsSection({
                 분류 순서 저장
               </Button>
             </>
-          ) : (
+          ) : isCollectionEmpty ? null : (
             <>
               <Button
                 type='button'
@@ -276,18 +281,15 @@ export function InspectionQuestionsSection({
       ) : (
         <>
           {enabledGroups.length === 0 && focus?.kind !== 'create-category' ? (
-            <div className='slcn-inspection-questions-section__empty'>
-              <p>
-                질문은 분류 안에 만듭니다. 먼저 &lsquo;채광·환기&rsquo;처럼 묶을
-                분류를 하나 만들어 주세요.
-              </p>
-              <Button
-                type='button'
-                onClick={() => setFocus({ kind: 'create-category' })}
-              >
-                + 분류 추가
-              </Button>
-            </div>
+            <EmptyState
+              headingLevel={2}
+              title='아직 질문 분류가 없습니다'
+              description='질문은 분류 안에 만듭니다. 먼저 ‘채광·환기’처럼 묶을 분류를 하나 만들어 주세요.'
+              action={{
+                label: '+ 분류 추가',
+                onClick: () => setFocus({ kind: 'create-category' }),
+              }}
+            />
           ) : null}
 
           {enabledGroups.length > 1 ? (

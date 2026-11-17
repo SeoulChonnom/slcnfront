@@ -121,6 +121,18 @@ export function useAreaListFilters() {
     });
   }, [setSearchParams]);
 
+  // One update: two functional `setSearchParams` calls in the same tick would
+  // both start from the same snapshot and the second would undo the first.
+  const clearAllFilters = useCallback(() => {
+    setQueryInput('');
+    setSearchParams((previous) => {
+      const params = new URLSearchParams(previous);
+      params.delete('q');
+      params.delete('revisit');
+      return params;
+    });
+  }, [setSearchParams]);
+
   return useMemo(
     () => ({
       q,
@@ -132,6 +144,7 @@ export function useAreaListFilters() {
       sort,
       setSort,
       clearQuery,
+      clearAllFilters,
     }),
     [
       q,
@@ -142,6 +155,7 @@ export function useAreaListFilters() {
       sort,
       setSort,
       clearQuery,
+      clearAllFilters,
     ]
   );
 }

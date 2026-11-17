@@ -5,6 +5,7 @@ import {
   useRef,
   useState,
 } from 'react';
+import { EmptyNote } from '@/components/ui/EmptyState';
 import { TravelImage } from '@/domains/travel/components/TravelImage';
 import type {
   TravelDay,
@@ -145,9 +146,9 @@ export function TravelPhotoAlbum({
   if (photos.length === 0) {
     return (
       <div className='slcn-travel-album'>
-        <p className='slcn-travel-detail__empty'>
+        <EmptyNote>
           아직 사진이 없어요. 여행 수정에서 사진을 올릴 수 있어요.
-        </p>
+        </EmptyNote>
       </div>
     );
   }

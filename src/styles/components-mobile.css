@@ -428,13 +428,7 @@ grouped by day) ---- */
 }
 
 .slcn-shell-mobile .slcn-calendar-agenda__empty {
-  margin: 0;
-  padding: 1rem;
-  border-radius: var(--radius-md);
-  background: var(--color-surface-muted);
-  color: var(--color-body-secondary);
-  font-size: var(--text-caption);
-  text-align: center;
+  padding: 0.5rem 0;
 }
 
 .slcn-shell-mobile .slcn-calendar-agenda__list {
@@ -545,10 +539,11 @@ grouped by day) ---- */
   padding-top: var(--space-2);
 }
 
+/* The heading and the search each get a full-width row. */
 .slcn-home--mobile .slcn-home__retrieval-heading {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: end;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
   gap: var(--space-3);
 }
 

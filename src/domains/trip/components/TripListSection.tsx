@@ -49,6 +49,8 @@ export function TripListSection({ device }: TripListSectionProps) {
     );
   }, [data, query]);
 
+  const hasRecords = !isPending && !isError && (data?.length ?? 0) > 0;
+
   return (
     <section className='slcn-trip-list-section'>
       {/* The mobile top bar already shows this name directly above. */}
@@ -62,35 +64,37 @@ export function TripListSection({ device }: TripListSectionProps) {
         {getDestinationLabel('trip')}
       </h1>
 
-      <div className='slcn-trip-list-section__toolbar'>
-        <SearchField
-          className='slcn-trip-list-section__search-wrap'
-          label='나들이 검색'
-          placeholder='날짜 · 나들이 이름 · 유형으로 검색'
-          value={query}
-          onChange={setQuery}
-        />
-        {isAdmin ? (
-          <LinkButton
-            to={buildDeviceTripRegisterPath(device)}
-            className='slcn-trip-list-section__register-btn'
-          >
-            <svg
-              width='16'
-              height='16'
-              viewBox='0 0 24 24'
-              fill='none'
-              stroke='currentColor'
-              strokeWidth='2.2'
-              strokeLinecap='round'
-              aria-hidden='true'
+      {hasRecords ? (
+        <div className='slcn-trip-list-section__toolbar'>
+          <SearchField
+            className='slcn-trip-list-section__search-wrap'
+            label='나들이 검색'
+            placeholder='날짜 · 나들이 이름 · 유형으로 검색'
+            value={query}
+            onChange={setQuery}
+          />
+          {isAdmin ? (
+            <LinkButton
+              to={buildDeviceTripRegisterPath(device)}
+              className='slcn-trip-list-section__register-btn'
             >
-              <path d='M12 5v14M5 12h14' />
-            </svg>
-            새 나들이 기록하기
-          </LinkButton>
-        ) : null}
-      </div>
+              <svg
+                width='16'
+                height='16'
+                viewBox='0 0 24 24'
+                fill='none'
+                stroke='currentColor'
+                strokeWidth='2.2'
+                strokeLinecap='round'
+                aria-hidden='true'
+              >
+                <path d='M12 5v14M5 12h14' />
+              </svg>
+              새 나들이 기록하기
+            </LinkButton>
+          ) : null}
+        </div>
+      ) : null}
 
       {isPending ? (
         <div
@@ -119,8 +123,14 @@ export function TripListSection({ device }: TripListSectionProps) {
         <EmptyState
           title='아직 남긴 나들이가 없어요.'
           description='다녀온 기록을 적어 두면 다시 꺼내 볼 수 있어요.'
-          actionLabel={isAdmin ? '새 나들이 기록하기' : undefined}
-          actionTo={isAdmin ? buildDeviceTripRegisterPath(device) : undefined}
+          action={
+            isAdmin
+              ? {
+                  label: '새 나들이 기록하기',
+                  to: buildDeviceTripRegisterPath(device),
+                }
+              : undefined
+          }
           headingLevel={2}
         />
       ) : null}
@@ -130,28 +140,13 @@ export function TripListSection({ device }: TripListSectionProps) {
       data &&
       data.length > 0 &&
       filteredTrips.length === 0 ? (
-        <div className='slcn-trip-list-section__no-result'>
-          <div className='slcn-trip-list-section__no-result-icon'>
-            <svg
-              width='24'
-              height='24'
-              viewBox='0 0 24 24'
-              fill='none'
-              stroke='color-mix(in srgb, var(--color-border-strong) 84%, var(--color-ink) 16%)'
-              strokeWidth='2'
-              aria-hidden='true'
-            >
-              <circle cx='11' cy='11' r='7' />
-              <path d='M20 20l-3.2-3.2' />
-            </svg>
-          </div>
-          <h2 className='slcn-trip-list-section__no-result-title'>
-            검색 결과가 없어요
-          </h2>
-          <p className='slcn-trip-list-section__no-result-desc'>
-            &ldquo;{query}&rdquo; 와 맞는 나들이를 찾지 못했어요.
-          </p>
-        </div>
+        <EmptyState
+          title='검색 결과가 없어요.'
+          description={`“${query}”와 맞는 나들이를 찾지 못했어요.`}
+          action={{ label: '검색어 지우기', onClick: () => setQuery('') }}
+          actionVariant='secondary'
+          headingLevel={2}
+        />
       ) : null}
 
       {!isPending && !isError && filteredTrips.length > 0 ? (

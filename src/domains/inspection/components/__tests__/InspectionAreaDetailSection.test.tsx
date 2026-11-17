@@ -564,13 +564,13 @@ describe('InspectionAreaDetailSection', () => {
     expect(screen.getByText('단지 2곳 · 매물 3건')).toBeTruthy();
   });
 
-  it('shows the quiet dashed empty state for a zero-property visit and calls it a completed record', () => {
+  it('shows a one-line note for a zero-property visit and calls it a completed record', () => {
     const detail = makeDetail({
       selectedVisit: makeVisit({ properties: [] }),
     });
     setup(detail);
 
-    expect(screen.getByText('이 날은 매물을 보지 않았습니다')).toBeTruthy();
+    expect(screen.getByText(/이 날은 매물을 보지 않았습니다/)).toBeTruthy();
     expect(screen.getByText(/이 상태로도 완료된 기록입니다/)).toBeTruthy();
     expect(screen.queryByText('확인 매물')).toBeNull();
   });

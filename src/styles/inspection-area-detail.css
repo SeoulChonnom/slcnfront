@@ -354,22 +354,7 @@
 /* ---- Empty visit properties (§36 — not a defect) ---- */
 
 .slcn-inspection-area-detail-empty-properties {
-  border: 1px dashed var(--color-border-strong);
-  border-radius: var(--radius-lg);
-  padding: var(--space-8);
-  text-align: center;
-  color: var(--color-body-secondary);
-}
-
-.slcn-inspection-area-detail-empty-properties__title {
-  margin: 0 0 var(--space-2);
-  font-weight: var(--weight-strong);
-  color: var(--color-body);
-}
-
-.slcn-inspection-area-detail-empty-properties__body {
-  margin: 0;
-  font-size: var(--text-caption);
+  padding: var(--space-4) 0;
 }
 
 /* ---- Properties ---- */
@@ -639,27 +624,4 @@
   .slcn-inspection-area-detail-rail__item {
     transition: none;
   }
-}
-
-/* Area with no visits yet — the server sends selectedVisit: null. A quiet
-   dotted block, the same language the zero-property visit uses, because
-   neither is a failure. */
-.slcn-inspection-area-detail__no-visit {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--fr-block) var(--space-6);
-  border: 1px dashed var(--color-border-strong);
-  border-radius: var(--radius-lg);
-  text-align: center;
-}
-
-.slcn-inspection-area-detail__no-visit-title {
-  font-weight: var(--weight-strong);
-  color: var(--color-body);
-}
-
-.slcn-inspection-area-detail__no-visit-body {
-  color: var(--color-body-secondary);
 }

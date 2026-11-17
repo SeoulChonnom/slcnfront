@@ -1,6 +1,7 @@
 import type { DragEvent, SubmitEvent } from 'react';
 import { useId, useState } from 'react';
 import { Button } from '@/components/ui/Button';
+import { EmptyNote } from '@/components/ui/EmptyState';
 import {
   ChevronIcon,
   PlusIcon,
@@ -405,13 +406,11 @@ export function QuestionCategorySection({
         ) : null}
 
         {rows.length === 0 ? (
-          <div className='slcn-inspection-qcat__empty'>
-            <p>
-              {category.enabled
-                ? '아직 이 분류에 질문이 없습니다.'
-                : '이 분류에는 질문이 없습니다.'}
-            </p>
-          </div>
+          <EmptyNote className='slcn-inspection-qcat__empty'>
+            {category.enabled
+              ? '아직 이 분류에 질문이 없습니다.'
+              : '이 분류에는 질문이 없습니다.'}
+          </EmptyNote>
         ) : (
           <ul className='slcn-inspection-qlist'>
             {rows.map((question, index) => (

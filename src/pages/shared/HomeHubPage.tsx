@@ -1,23 +1,22 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { DeviceType } from '@/app/router/route-constants';
-import { SearchField } from '@/components/ui/SearchField';
-import { getScheduleKey, type ScheduleEvent } from '@/domains/calendar/types';
+import { EmptyState } from '@/components/ui/EmptyState';
+import { ErrorState } from '@/components/ui/ErrorState';
+import { HomeDayOutRegion } from '@/domains/home/components/HomeDayOutRegion';
+import { HomeRetrieval } from '@/domains/home/components/HomeRetrieval';
+import { HomeScheduleRegion } from '@/domains/home/components/HomeScheduleRegion';
+import { HomeSourceFailure } from '@/domains/home/components/HomeSourceFailure';
+import { HomeValue } from '@/domains/home/components/HomeValue';
 import { MemoryChronicleFeature } from '@/domains/home/components/MemoryChronicleFeature';
-import { TravelArchiveRow } from '@/domains/home/components/TravelArchiveRow';
 import { useHomeTimeline } from '@/domains/home/hooks/useHomeTimeline';
 import { filterTravelRecords } from '@/domains/home/retrieval';
-import type { HomeSourceState } from '@/domains/home/types';
-import { formatScheduleTime } from '@/domains/home/utils/home-dates';
 import { buildOptionalAssetImageUrl } from '@/lib/api/asset-url';
 import {
-  buildDeviceCalendarMonthPath,
   buildDeviceHousePath,
   buildDeviceTravelRegisterPath,
-  buildDeviceTripListPath,
 } from '@/lib/routing/route-builders';
 import { cn } from '@/lib/utils/cn';
-import '@/domains/house/styles/house-entry.css';
 
 type HomeHubPageProps = {
   device: DeviceType;
@@ -29,54 +28,10 @@ function getDdayCount() {
   return Math.floor((Date.now() - DDAY_START.getTime()) / 86_400_000) + 1;
 }
 
-function SourceFailure({
-  children,
-  source,
-}: {
-  children: string;
-  source: HomeSourceState<unknown>;
-}) {
-  return (
-    <p className='slcn-home__source-error' role='alert'>
-      <span>{children}</span>{' '}
-      <button type='button' onClick={source.retry}>
-        다시 시도
-      </button>
-    </p>
-  );
-}
-
-function ScheduleLink({
-  device,
-  schedule,
-}: {
-  device: DeviceType;
-  schedule: ScheduleEvent;
-}) {
-  const time = formatScheduleTime(schedule.start, schedule.allDay);
-
-  return (
-    <Link
-      to={buildDeviceCalendarMonthPath(device)}
-      className='slcn-home__schedule-link'
-      aria-label={`${schedule.title} 일정 보기`}
-    >
-      <time className='slcn-home__schedule-time' dateTime={schedule.start}>
-        {time ?? '일정'}
-      </time>
-      <span className='slcn-home__schedule-copy'>
-        <strong>{schedule.title}</strong>
-        {schedule.location ? <span>{schedule.location}</span> : null}
-      </span>
-    </Link>
-  );
-}
-
 export function HomeHubPage({ device }: HomeHubPageProps) {
   const model = useHomeTimeline();
   const [query, setQuery] = useState('');
   const [selectedYear, setSelectedYear] = useState<string | null>(null);
-  const ddayDays = getDdayCount();
   const travelSource = model.sources.travels;
   const scheduleSource = model.sources.schedules;
   const dayOutSource = model.sources.dayOuts;
@@ -89,33 +44,71 @@ export function HomeHubPage({ device }: HomeHubPageProps) {
     () => filteredTravels.filter((travel) => travel.id !== newestTravel?.id),
     [filteredTravels, newestTravel]
   );
-  const featureCoverUrl = buildOptionalAssetImageUrl(
-    newestTravel?.coverPhotoId,
-    'home-feature'
-  );
   const isFullError = model.isError;
   const isTravelLoading = travelSource.status === 'loading';
-  const hasArchiveFilter = Boolean(query.trim() || selectedYear);
+  const isTravelReady =
+    !isFullError && !isTravelLoading && !travelSource.isError;
+  // Zero records: the travel region collapses to the compact empty state and
+  // the regions that do have data lead the page.
+  const isTravelEmpty = isTravelReady && newestTravel === null;
+  const failedCount = [travelSource, scheduleSource, dayOutSource].filter(
+    (source) => source.isError
+  ).length;
+  // Several regions failing together report once, at the top.
+  const isSharedFailure = !isFullError && failedCount >= 2;
+
+  const secondary = isFullError ? null : (
+    <div
+      className={cn(
+        'slcn-home__secondary',
+        isTravelEmpty && 'slcn-home__secondary--lead'
+      )}
+    >
+      <HomeScheduleRegion
+        device={device}
+        source={scheduleSource}
+        schedules={model.nearestSchedules}
+        isFailureHidden={isSharedFailure}
+      />
+      <HomeDayOutRegion
+        device={device}
+        source={dayOutSource}
+        isFailureHidden={isSharedFailure}
+      />
+    </div>
+  );
 
   return (
     <section className={cn('slcn-home', `slcn-home--${device}`)}>
       <header className='slcn-home__intro'>
         <div>
-          <h1 className='slcn-home__title'>지난 여행</h1>
-          <p className='slcn-home__dday'>
-            만난 지 <strong className='slcn-num'>{ddayDays}</strong>일째
-          </p>
+          <h1
+            className={cn(
+              'slcn-home__title',
+              isTravelEmpty && 'slcn-visually-hidden'
+            )}
+          >
+            지난 여행
+          </h1>
+          <HomeValue prefix='만난 지' value={getDdayCount()} unit='일째' />
         </div>
       </header>
 
       {isFullError ? (
-        <section className='slcn-home__full-error' role='alert'>
-          <h2>여행 기록을 불러오지 못했어요.</h2>
-          <p>잠시 후 다시 시도해 주세요.</p>
-          <button type='button' onClick={model.retry}>
-            다시 시도
-          </button>
-        </section>
+        <div role='alert'>
+          <ErrorState
+            headingLevel={2}
+            title='여행 기록을 불러오지 못했어요.'
+            description='잠시 후 다시 시도해 주세요.'
+            onRetry={model.retry}
+          />
+        </div>
+      ) : null}
+
+      {isSharedFailure ? (
+        <HomeSourceFailure source={{ retry: model.retry }}>
+          일부 정보를 불러오지 못했어요.
+        </HomeSourceFailure>
       ) : null}
 
       {!isFullError && isTravelLoading ? (
@@ -130,185 +123,58 @@ export function HomeHubPage({ device }: HomeHubPageProps) {
         </div>
       ) : null}
 
-      {!isFullError && !isTravelLoading && travelSource.isError ? (
-        <SourceFailure source={travelSource}>
+      {!isFullError &&
+      !isTravelLoading &&
+      travelSource.isError &&
+      !isSharedFailure ? (
+        <HomeSourceFailure source={travelSource}>
           여행 기록을 불러오지 못했어요.
-        </SourceFailure>
+        </HomeSourceFailure>
       ) : null}
 
-      {!isFullError && !isTravelLoading && !travelSource.isError ? (
+      {isTravelEmpty ? secondary : null}
+
+      {isTravelEmpty ? (
+        <EmptyState
+          headingLevel={2}
+          title='아직 남긴 여행이 없어요.'
+          description='같이 다녀온 여행을 기록해 두면 다시 꺼내 볼 수 있어요.'
+          action={{
+            label: '첫 여행 기록하기',
+            to: buildDeviceTravelRegisterPath(device),
+          }}
+        />
+      ) : null}
+
+      {isTravelReady && newestTravel ? (
         <>
-          {newestTravel ? (
-            <MemoryChronicleFeature
-              travel={newestTravel}
-              device={device}
-              coverUrl={featureCoverUrl}
-            />
-          ) : (
-            <section className='slcn-home__empty-travels'>
-              <h2>아직 남긴 여행이 없어요.</h2>
-              <p>같이 다녀온 여행을 기록해 두면 다시 꺼내 볼 수 있어요.</p>
-              <Link to={buildDeviceTravelRegisterPath(device)}>
-                첫 여행 기록하기
-              </Link>
-            </section>
-          )}
-
-          <div className='slcn-home__retrieval'>
-            <div className='slcn-home__retrieval-heading'>
-              <h2>여행 기록 찾기</h2>
-              <SearchField
-                className='slcn-home__search'
-                label='여행 기록 검색'
-                placeholder='제목 · 지역 · 한 줄 기록'
-                value={query}
-                onChange={setQuery}
-              />
-            </div>
-
-            <nav className='slcn-home__years' aria-label='여행 연도'>
-              <button
-                type='button'
-                aria-pressed={selectedYear === null}
-                className={cn(
-                  'slcn-home__year',
-                  selectedYear === null && 'slcn-home__year--active'
-                )}
-                onClick={() => setSelectedYear(null)}
-              >
-                전체
-              </button>
-              {model.years.map((year) => (
-                <button
-                  key={year}
-                  type='button'
-                  aria-pressed={selectedYear === year}
-                  className={cn(
-                    'slcn-home__year',
-                    selectedYear === year && 'slcn-home__year--active'
-                  )}
-                  onClick={() => setSelectedYear(year)}
-                >
-                  {year}년
-                </button>
-              ))}
-            </nav>
-
-            {archiveTravels.length > 0 ? (
-              <ol className='slcn-home-archive' aria-label='여행 기록'>
-                {archiveTravels.map((travel) => (
-                  <TravelArchiveRow
-                    key={travel.id}
-                    travel={travel}
-                    device={device}
-                    coverUrl={buildOptionalAssetImageUrl(
-                      travel.coverPhotoId,
-                      'home-thumb'
-                    )}
-                  />
-                ))}
-              </ol>
-            ) : hasArchiveFilter ? (
-              <div className='slcn-home__zero-result'>
-                {filteredTravels.length > 0 ? (
-                  <p>가장 최근 여행이 검색 결과예요.</p>
-                ) : (
-                  <p>검색 결과가 없어요</p>
-                )}
-                {filteredTravels.length === 0 ? (
-                  <button
-                    type='button'
-                    onClick={() => {
-                      setQuery('');
-                      setSelectedYear(null);
-                    }}
-                  >
-                    검색 초기화
-                  </button>
-                ) : null}
-              </div>
-            ) : newestTravel ? (
-              <div className='slcn-home__zero-result'>
-                <p>더 오래된 여행은 아직 없어요.</p>
-              </div>
-            ) : null}
-          </div>
+          <MemoryChronicleFeature
+            travel={newestTravel}
+            device={device}
+            coverUrl={buildOptionalAssetImageUrl(
+              newestTravel.coverPhotoId,
+              'home-feature'
+            )}
+          />
+          <HomeRetrieval
+            device={device}
+            query={query}
+            onQueryChange={setQuery}
+            years={model.years}
+            selectedYear={selectedYear}
+            onYearChange={setSelectedYear}
+            filteredCount={filteredTravels.length}
+            archiveTravels={archiveTravels}
+            hasArchiveFilter={Boolean(query.trim() || selectedYear)}
+            onClearFilters={() => {
+              setQuery('');
+              setSelectedYear(null);
+            }}
+          />
         </>
       ) : null}
 
-      {!isFullError ? (
-        <div className='slcn-home__secondary'>
-          <section
-            className='slcn-home__schedule'
-            aria-labelledby='home-next-schedule'
-          >
-            <div className='slcn-home__secondary-heading'>
-              <h2 id='home-next-schedule'>다음 일정</h2>
-              <Link to={buildDeviceCalendarMonthPath(device)}>달력 보기</Link>
-            </div>
-            {scheduleSource.status === 'loading' ? (
-              <p className='slcn-home__secondary-empty' role='status'>
-                일정을 불러오는 중
-              </p>
-            ) : scheduleSource.isError ? (
-              <SourceFailure source={scheduleSource}>
-                일정 정보를 불러오지 못했어요.
-              </SourceFailure>
-            ) : model.nearestSchedules.length > 0 ? (
-              <ol className='slcn-home__schedule-list'>
-                {model.nearestSchedules.map((schedule) => (
-                  <li key={getScheduleKey(schedule)}>
-                    <ScheduleLink device={device} schedule={schedule} />
-                  </li>
-                ))}
-              </ol>
-            ) : (
-              <p className='slcn-home__secondary-empty'>
-                아직 예정된 일정이 없어요.{' '}
-                <Link to={buildDeviceCalendarMonthPath(device)}>
-                  달력에서 계획하기
-                </Link>
-              </p>
-            )}
-          </section>
-
-          <div className='slcn-home__side'>
-            <section
-              className='slcn-home__day-outs'
-              aria-labelledby='home-day-outs'
-            >
-              <div className='slcn-home__secondary-heading'>
-                <h2 id='home-day-outs'>나들이</h2>
-                <Link to={buildDeviceTripListPath(device)}>나들이 열기</Link>
-              </div>
-              {dayOutSource.status === 'loading' ? (
-                <p className='slcn-home__secondary-empty' role='status'>
-                  나들이 기록을 불러오는 중
-                </p>
-              ) : dayOutSource.isError ? (
-                <SourceFailure source={dayOutSource}>
-                  나들이 기록을 불러오지 못했어요.
-                </SourceFailure>
-              ) : (
-                <p className='slcn-home__secondary-empty'>
-                  {dayOutSource.data.length > 0
-                    ? `남긴 나들이 ${dayOutSource.data.length}개`
-                    : '아직 남긴 나들이가 없어요.'}
-                </p>
-              )}
-            </section>
-            <section className='slcn-home__house' aria-labelledby='home-house'>
-              <div className='slcn-home__secondary-heading'>
-                <h2 id='home-house'>내집찾기</h2>
-                <Link to={buildDeviceHousePath(device)}>내집찾기 열기</Link>
-              </div>
-              <p className='slcn-home__secondary-empty'>
-                예산으로 살 수 있는 서울 아파트를 지도에서 찾아요
-              </p>
-            </section>
-          </div>
-        </div>
-      ) : null}
+      {isTravelEmpty ? null : secondary}
 
       {isFullError ? (
         <Link

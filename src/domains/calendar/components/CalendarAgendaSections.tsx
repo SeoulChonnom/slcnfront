@@ -1,6 +1,7 @@
 import type { EventApi, EventInput } from '@fullcalendar/core';
 import dayjs from 'dayjs';
 import { useEffect, useMemo, useRef } from 'react';
+import { EmptyNote } from '@/components/ui/EmptyState';
 import { getTodayDateKey } from '@/domains/calendar/utils/calendar-date';
 
 type CalendarAgendaSectionsProps = {
@@ -155,9 +156,9 @@ export function CalendarAgendaSections({
 
   if (sections.length === 0) {
     return (
-      <p className='slcn-calendar-agenda__empty'>
+      <EmptyNote className='slcn-calendar-agenda__empty'>
         이 기간에는 등록된 일정이 없어요.
-      </p>
+      </EmptyNote>
     );
   }
 
@@ -172,9 +173,9 @@ export function CalendarAgendaSections({
           <h2 className='slcn-calendar-agenda__heading'>{section.heading}</h2>
 
           {section.events.length === 0 ? (
-            <p className='slcn-calendar-agenda__empty'>
+            <EmptyNote className='slcn-calendar-agenda__empty'>
               오늘 등록된 일정이 없어요.
-            </p>
+            </EmptyNote>
           ) : (
             <ul className='slcn-calendar-agenda__list'>
               {section.events.map((event) => (
