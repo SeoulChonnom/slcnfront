@@ -80,7 +80,7 @@ export function VisitPanel({
           </LinkButton>
           <Button
             type='button'
-            variant='ghost'
+            variant='danger-quiet'
             size='sm'
             onClick={() => setIsConfirmingDelete(true)}
           >

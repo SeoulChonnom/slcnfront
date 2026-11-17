@@ -76,7 +76,7 @@ export function AreaEditModal({ isOpen, area, onClose }: AreaEditModalProps) {
           </p>
         ) : null}
         <div className='slcn-inspection-area-edit-modal__actions'>
-          <Button type='button' variant='secondary' onClick={onClose}>
+          <Button type='button' variant='ghost' onClick={onClose}>
             취소
           </Button>
           <Button

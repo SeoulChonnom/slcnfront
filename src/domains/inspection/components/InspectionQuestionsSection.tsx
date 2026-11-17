@@ -195,7 +195,7 @@ export function InspectionQuestionsSection({
             <>
               <Button
                 type='button'
-                variant='secondary'
+                variant='ghost'
                 onClick={cancelCategoryOrder}
                 disabled={reorderCategoriesMutation.isPending}
               >

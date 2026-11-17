@@ -190,7 +190,7 @@ export function CalendarEventModal({ editor }: CalendarEventModalProps) {
           <div className='slcn-calendar-modal__actions'>
             {event && onDelete ? (
               <Button
-                variant='danger'
+                variant='danger-quiet'
                 type='button'
                 disabled={isSubmitting}
                 onClick={() => {
@@ -201,7 +201,7 @@ export function CalendarEventModal({ editor }: CalendarEventModalProps) {
               </Button>
             ) : null}
             <Button
-              variant='secondary'
+              variant='ghost'
               type='button'
               disabled={isSubmitting}
               onClick={onClose}

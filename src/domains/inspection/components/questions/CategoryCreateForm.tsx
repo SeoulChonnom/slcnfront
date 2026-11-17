@@ -117,7 +117,7 @@ export function CategoryCreateForm({
         <div className='slcn-inspection-qcat__actions'>
           <Button
             type='button'
-            variant='secondary'
+            variant='ghost'
             size='sm'
             onClick={onDone}
             disabled={createMutation.isPending}

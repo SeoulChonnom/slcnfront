@@ -131,14 +131,6 @@ export function InspectionPropertyDetailSection({
           </div>
         </div>
         <div className='slcn-inspection-property-detail__head-actions'>
-          <Button
-            type='button'
-            variant='ghost'
-            size='sm'
-            onClick={() => setIsDeleteOpen(true)}
-          >
-            삭제
-          </Button>
           <LinkButton
             variant='secondary'
             size='sm'
@@ -151,6 +143,14 @@ export function InspectionPropertyDetailSection({
           >
             매물 수정
           </LinkButton>
+          <Button
+            type='button'
+            variant='danger-quiet'
+            size='sm'
+            onClick={() => setIsDeleteOpen(true)}
+          >
+            삭제
+          </Button>
         </div>
       </header>
 

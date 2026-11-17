@@ -270,7 +270,7 @@ export function QuestionCategorySection({
             <div className='slcn-inspection-qcat__actions'>
               <Button
                 type='button'
-                variant='secondary'
+                variant='ghost'
                 size='sm'
                 onClick={cancelRename}
                 disabled={renameMutation.isPending}
@@ -321,7 +321,7 @@ export function QuestionCategorySection({
                 <>
                   <Button
                     type='button'
-                    variant='secondary'
+                    variant='ghost'
                     size='sm'
                     onClick={cancelReorder}
                     disabled={reorderMutation.isPending}

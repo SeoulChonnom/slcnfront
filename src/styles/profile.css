@@ -1002,8 +1002,7 @@
   letter-spacing: 0.1em;
 }
 
-.slcn-mobile-profile-page__edit,
-.slcn-mobile-profile-page__logout {
+.slcn-mobile-profile-page__edit {
   display: flex;
   width: 100%;
   align-items: center;
@@ -1011,9 +1010,6 @@
   background: var(--color-canvas-pure);
   font-size: var(--text-body);
   font-weight: var(--weight-strong);
-}
-
-.slcn-mobile-profile-page__edit {
   min-height: 66px;
   gap: 13px;
   margin-bottom: 26px;
@@ -1055,18 +1051,10 @@
   stroke-width: 2.2;
 }
 
+/* Appearance comes from the danger-quiet Button variant; only the icon and
+   the gap above it are page-specific. */
 .slcn-mobile-profile-page__logout {
-  min-height: 53px;
-  justify-content: center;
   gap: 9px;
-  padding: 15px;
-  border: 1px solid var(--color-error-border);
-  color: var(--color-error);
-}
-
-.slcn-mobile-profile-page__logout:hover,
-.slcn-mobile-profile-page__logout:focus-visible {
-  background: var(--color-error-surface);
 }
 
 .slcn-mobile-profile-page__logout svg {

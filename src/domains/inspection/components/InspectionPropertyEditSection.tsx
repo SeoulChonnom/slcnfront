@@ -704,7 +704,10 @@ function PropertyEditor({
         ) : null}
 
         <div className='slcn-inspection-property-edit__actions'>
-          <Button variant='danger' onClick={() => setIsDeleteConfirmOpen(true)}>
+          <Button
+            variant='danger-quiet'
+            onClick={() => setIsDeleteConfirmOpen(true)}
+          >
             매물 삭제
           </Button>
           <span className='slcn-inspection-property-edit__actions-spacer' />

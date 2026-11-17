@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom';
+import { Button } from '@/components/ui/Button';
 import { ThemeChoice } from '@/components/ui/ThemeChoice';
 import { useLogout } from '@/domains/auth/hooks/useLogout';
 import { useAuthStore } from '@/domains/auth/store/auth-store';
@@ -83,8 +84,9 @@ export function ProfilePage() {
       <p className='slcn-mobile-profile-page__section-label'>화면</p>
       <ThemeChoice className='slcn-mobile-profile-page__theme' />
 
-      <button
-        type='button'
+      <Button
+        variant='danger-quiet'
+        fullWidth
         className='slcn-mobile-profile-page__logout'
         disabled={logoutMutation.isPending}
         onClick={() => void handleLogout()}
@@ -93,7 +95,7 @@ export function ProfilePage() {
           <path d='M15 17l5-5-5-5M20 12H9M11 4H6a2 2 0 00-2 2v12a2 2 0 002 2h5' />
         </svg>
         {logoutMutation.isPending ? '로그아웃 중…' : '로그아웃'}
-      </button>
+      </Button>
     </div>
   );
 }

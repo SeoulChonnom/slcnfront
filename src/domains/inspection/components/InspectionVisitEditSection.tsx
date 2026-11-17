@@ -276,12 +276,14 @@ export function InspectionVisitEditSection({
         ) : null}
 
         <div className='slcn-inspection-property-edit__actions'>
-          <Button variant='danger' onClick={() => setIsDeleteConfirmOpen(true)}>
+          <Button
+            variant='danger-quiet'
+            onClick={() => setIsDeleteConfirmOpen(true)}
+          >
             임장 기록 삭제
           </Button>
           <span className='slcn-inspection-property-edit__actions-spacer' />
           <Button
-            variant='secondary'
             loading={statusMutation.isPending}
             onClick={() => void handleToggleStatus()}
           >

@@ -326,7 +326,7 @@ function RecommendOrderBody({ visitId, properties, onClose }: PanelBodyProps) {
       <div className='slcn-recommend-order__actions'>
         {recommendation ? (
           <Button
-            variant='primary'
+            variant='secondary'
             onClick={handleApply}
             disabled={alreadyShortest || reorder.isPending || showUndo}
           >

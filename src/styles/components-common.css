@@ -69,6 +69,24 @@
   box-shadow: none;
 }
 
+/* The destructive entry point on a page, form or row (DESIGN.md 8.5). The
+   filled danger button lives only inside the confirmation it opens. */
+.slcn-button[data-variant="danger-quiet"] {
+  background: transparent;
+  color: var(--color-error);
+  box-shadow: none;
+}
+
+.slcn-button[data-variant="danger-quiet"]:hover:not([data-disabled="true"]) {
+  background: var(--color-error-surface);
+}
+
+/* A destructive action sits apart from the primary and the edit action, at
+   the far end of a modal's action row. */
+.slcn-calendar-modal__actions > .slcn-button[data-variant="danger-quiet"] {
+  margin-right: auto;
+}
+
 .slcn-button[data-disabled="true"] {
   cursor: not-allowed;
   opacity: 0.6;

@@ -478,7 +478,7 @@ export function QuestionFormModal(props: QuestionFormModalProps) {
           <div className='slcn-inspection-question-form__actions'>
             <Button
               type='button'
-              variant='secondary'
+              variant='ghost'
               onClick={resetAndClose}
               disabled={isSaving}
             >
