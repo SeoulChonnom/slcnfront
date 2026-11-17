@@ -3336,6 +3336,15 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   height: 15rem;
 }
 
+.slcn-home__house-recovery {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-accent-muted);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
 .slcn-home__more {
   display: flex;
   flex-wrap: wrap;
