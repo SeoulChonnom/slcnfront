@@ -157,8 +157,8 @@
     color-mix(in srgb, var(--color-canvas-pure) 68%, transparent);
   border-radius: var(--radius-lg);
   background: color-mix(in srgb, var(--color-canvas) 62%, transparent);
-  backdrop-filter: blur(16px) saturate(1.7) url(#slcnLiquidGlass);
   -webkit-backdrop-filter: blur(18px) saturate(1.7);
+  backdrop-filter: blur(18px) saturate(1.7);
   box-shadow:
     inset 0 1px 1px
     color-mix(in srgb, var(--color-canvas-pure) 85%, transparent),
@@ -170,6 +170,21 @@
        never raise its alpha past its own value. See report. */
     0
     20px 46px rgb(150 110 130 / 26%);
+}
+
+@supports (backdrop-filter: url(#slcnLiquidGlass)) {
+  .slcn-profile-popover__surface {
+    backdrop-filter: blur(18px) saturate(1.7) url(#slcnLiquidGlass);
+  }
+}
+
+@supports not (
+    (backdrop-filter: blur(1px)) or
+    (-webkit-backdrop-filter: blur(1px))
+  ) {
+  .slcn-profile-popover__surface {
+    background: color-mix(in srgb, var(--color-canvas) 90%, transparent);
+  }
 }
 
 .slcn-profile-popover__identity {
@@ -296,8 +311,8 @@
     color-mix(in srgb, var(--color-canvas-pure) 72%, transparent);
   border-radius: var(--radius-xl);
   background: color-mix(in srgb, var(--color-canvas-pure) 90%, transparent);
-  backdrop-filter: blur(20px) saturate(1.5) url(#slcnLiquidGlass);
   -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  backdrop-filter: blur(22px) saturate(1.5);
   box-shadow:
     inset 0 1px 1px
     color-mix(in srgb, var(--color-canvas-pure) 90%, transparent),
@@ -309,6 +324,12 @@
     0
     30px 70px var(--color-cast-glass);
   animation: slcn-profile-pop 240ms ease both;
+}
+
+@supports (backdrop-filter: url(#slcnLiquidGlass)) {
+  .slcn-modal.slcn-profile-dialog {
+    backdrop-filter: blur(22px) saturate(1.5) url(#slcnLiquidGlass);
+  }
 }
 
 .slcn-profile-dialog--verify {
@@ -930,8 +951,8 @@
     color-mix(in srgb, var(--color-canvas-pure) 65%, transparent);
   border-radius: var(--radius-lg);
   background: color-mix(in srgb, var(--color-canvas) 55%, transparent);
-  backdrop-filter: blur(14px) saturate(1.6) url(#slcnLiquidGlass);
   -webkit-backdrop-filter: blur(16px) saturate(1.6);
+  backdrop-filter: blur(16px) saturate(1.6);
   box-shadow:
     inset 0 1px 1px
     color-mix(in srgb, var(--color-canvas-pure) 80%, transparent),
@@ -940,6 +961,21 @@
        0.18 * 88.89% = 0.16002. */
     0
     10px 26px color-mix(in srgb, var(--color-shadow-warm) 88.89%, transparent);
+}
+
+@supports (backdrop-filter: url(#slcnLiquidGlass)) {
+  .slcn-mobile-profile-card {
+    backdrop-filter: blur(16px) saturate(1.6) url(#slcnLiquidGlass);
+  }
+}
+
+@supports not (
+    (backdrop-filter: blur(1px)) or
+    (-webkit-backdrop-filter: blur(1px))
+  ) {
+  .slcn-mobile-profile-card {
+    background: color-mix(in srgb, var(--color-canvas) 90%, transparent);
+  }
 }
 
 .slcn-mobile-profile-card h1 {

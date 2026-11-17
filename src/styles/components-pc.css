@@ -16,8 +16,8 @@
   padding: 0.875rem 1.625rem;
   border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--color-canvas) 50%, transparent);
-  backdrop-filter: blur(3px) saturate(1.5) url(#slcnLiquidGlass);
-  -webkit-backdrop-filter: blur(6px) saturate(1.5);
+  -webkit-backdrop-filter: blur(14px) saturate(1.5);
+  backdrop-filter: blur(14px) saturate(1.5);
   border: 1px solid
     color-mix(in srgb, var(--color-canvas-pure) 55%, transparent);
   box-shadow:
@@ -26,6 +26,26 @@
     inset 0 -2px 3px
     color-mix(in srgb, var(--color-canvas-pure) 30%, transparent),
     0 8px 26px color-mix(in srgb, var(--color-icon-muted) 16%, transparent);
+}
+
+/* Seoul Glass legibility (DESIGN.md section 6): the plain blur above is the
+   floor in every engine. The SVG refraction is layered on only where the
+   engine accepts url() in backdrop-filter, and keeps the same blur. It lives
+   in @supports because a same-rule second declaration is collapsed by the
+   production CSS minifier, which then drops the plain blur. */
+@supports (backdrop-filter: url(#slcnLiquidGlass)) {
+  .slcn-desktop-header__inner {
+    backdrop-filter: blur(14px) saturate(1.5) url(#slcnLiquidGlass);
+  }
+}
+
+@supports not (
+    (backdrop-filter: blur(1px)) or
+    (-webkit-backdrop-filter: blur(1px))
+  ) {
+  .slcn-desktop-header__inner {
+    background: color-mix(in srgb, var(--color-canvas) 90%, transparent);
+  }
 }
 
 .slcn-desktop-header__home {
