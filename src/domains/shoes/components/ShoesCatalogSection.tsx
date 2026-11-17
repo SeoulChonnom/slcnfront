@@ -1,4 +1,5 @@
 import type { DeviceType } from '@/app/router/route-constants';
+import { getDestinationLabel } from '@/components/layout/navigation-items';
 import { Card } from '@/components/ui/Card';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { ShoeBrandSection } from '@/domains/shoes/components/ShoeBrandSection';
@@ -10,17 +11,20 @@ type ShoesCatalogSectionProps = {
 
 export function ShoesCatalogSection({ device }: ShoesCatalogSectionProps) {
   const catalog = useShoeCatalog();
+  const title = getDestinationLabel('shoes');
   const showIntro = true;
 
   return (
     <section className='slcn-shoes-catalog-page'>
-      {showIntro ? (
+      {device === 'main' ? (
         <Card className='slcn-shoes-catalog-page__intro' tone='pink' blob>
-          <h1 className='slcn-shoes-catalog-page__title'>
-            서울 촌놈's 신발 추천
-          </h1>
+          <h1 className='slcn-shoes-catalog-page__title'>{title}</h1>
         </Card>
-      ) : null}
+      ) : (
+        // The mobile top bar already shows this name directly above, and the
+        // intro card holds nothing else, so only the heading stays.
+        <h1 className='slcn-visually-hidden'>{title}</h1>
+      )}
 
       {catalog.length ? (
         <nav

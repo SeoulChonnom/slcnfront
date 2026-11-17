@@ -43,6 +43,13 @@
   font-size: var(--text-caption);
 }
 
+/* On mobile the heading is visually hidden (the top bar shows the name), so
+   the subline is the first line and needs no gap above it. */
+.slcn-inspection-area-list[data-device="mobile"]
+  .slcn-inspection-area-list__subline {
+  margin-top: 0;
+}
+
 /* ── Toolbar: search + filter chips + sort ────────────────────────────── */
 
 .slcn-inspection-area-list__toolbar {

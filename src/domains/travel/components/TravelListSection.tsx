@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import type { DeviceType } from '@/app/router/route-constants';
+import { getDestinationLabel } from '@/components/layout/navigation-items';
 import { LinkButton } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { ErrorState } from '@/components/ui/ErrorState';
@@ -70,7 +71,16 @@ export function TravelListSection({ device }: TravelListSectionProps) {
 
   return (
     <section className='slcn-travel-list-section'>
-      <h1 className='slcn-travel-list-section__title'>여행 기록</h1>
+      {/* The mobile top bar already shows this name directly above. */}
+      <h1
+        className={
+          device === 'mobile'
+            ? 'slcn-visually-hidden'
+            : 'slcn-travel-list-section__title'
+        }
+      >
+        {getDestinationLabel('travel')}
+      </h1>
 
       <div className='slcn-travel-list-section__toolbar'>
         <div className='slcn-travel-list-section__search-wrap'>

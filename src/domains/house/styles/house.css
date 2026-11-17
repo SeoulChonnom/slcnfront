@@ -83,11 +83,9 @@
   height: 28px;
 }
 .slcn-house .house-header__title {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
+  flex-shrink: 0;
+  font-size: var(--text-body);
+  font-weight: var(--weight-strong);
 }
 .slcn-house .house-header__area {
   display: flex;

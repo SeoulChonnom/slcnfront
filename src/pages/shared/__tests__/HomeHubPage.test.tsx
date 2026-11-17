@@ -198,9 +198,7 @@ describe('HomeHubPage Memory Chronicle', () => {
     expect(within(archive).getByText('강릉의 늦여름')).toBeTruthy();
     expect(within(archive).queryByText('남산 야경')).toBeNull();
     expect(
-      screen
-        .getByRole('link', { name: /나들이 기록으로 가기/ })
-        .getAttribute('href')
+      screen.getByRole('link', { name: /나들이 열기/ }).getAttribute('href')
     ).toBe('/main/map');
   });
 
@@ -318,7 +316,9 @@ describe('HomeHubPage Memory Chronicle', () => {
   it('keeps only the external Film Art link in the secondary links on both devices', () => {
     const { unmount } = renderHome(createModel(), 'main');
 
-    const desktopLinks = screen.getByRole('navigation', { name: '바깥 링크' });
+    const desktopLinks = screen.getByRole('navigation', {
+      name: '관련 사이트',
+    });
     expect(within(desktopLinks).getAllByRole('link')).toHaveLength(1);
     expect(
       within(desktopLinks)
@@ -334,7 +334,7 @@ describe('HomeHubPage Memory Chronicle', () => {
 
     unmount();
     renderHome(createModel(), 'mobile');
-    const mobileLinks = screen.getByRole('navigation', { name: '바깥 링크' });
+    const mobileLinks = screen.getByRole('navigation', { name: '관련 사이트' });
     expect(
       within(mobileLinks)
         .getByRole('link', { name: "Choi's Film Art" })

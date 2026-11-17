@@ -1,4 +1,5 @@
 import type { DeviceType } from '@/app/router/route-constants';
+import { getDestinationLabel } from '@/components/layout/navigation-items';
 import { LinkButton } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { ErrorState } from '@/components/ui/ErrorState';
@@ -67,7 +68,16 @@ export function InspectionAreaListSection({
     <section className='slcn-inspection-area-list' data-device={device}>
       <div className='slcn-inspection-area-list__head'>
         <div className='slcn-inspection-area-list__head-text'>
-          <h1 className='slcn-inspection-area-list__title'>임장</h1>
+          {/* The mobile top bar already shows this name directly above. */}
+          <h1
+            className={
+              device === 'mobile'
+                ? 'slcn-visually-hidden'
+                : 'slcn-inspection-area-list__title'
+            }
+          >
+            {getDestinationLabel('inspection')}
+          </h1>
           {data ? (
             <p className='slcn-inspection-area-list__subline'>
               {data.totals.areaCount}개 지역을 {data.totals.visitCount}번

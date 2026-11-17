@@ -24,7 +24,7 @@ export function TripDetailSection({ tripDetail }: TripDetailSectionProps) {
 
   return (
     <section className='slcn-trip-detail-section'>
-      <h1 className='slcn-trip-detail-section__title'>서울 촌놈 나들이 경로</h1>
+      <h1 className='slcn-trip-detail-section__title'>나들이 경로</h1>
 
       {hasSecondMap ? (
         <TripMapSwitcher

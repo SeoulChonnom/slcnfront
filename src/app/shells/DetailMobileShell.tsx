@@ -1,6 +1,12 @@
 import type { PropsWithChildren } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { MobileTopBar } from '@/components/layout/MobileTopBar';
+import { getDestinationForPath } from '@/components/layout/navigation-items';
+import {
+  TRAVEL_EDIT_TITLE,
+  TRAVEL_REGISTER_TITLE,
+} from '@/domains/travel/utils/travel-titles';
+import { TRIP_REGISTER_TITLE } from '@/domains/trip/utils/trip-titles';
 import {
   buildDeviceProfilePath,
   buildDeviceRootPath,
@@ -14,7 +20,7 @@ type DetailMobileShellProps = PropsWithChildren<{
   title?: string;
 }>;
 
-function getDetailMobileTitle(pathname: string) {
+export function getDetailMobileTitle(pathname: string) {
   if (pathname.startsWith('/mobile/profile/edit')) {
     return '사용자 정보 수정';
   }
@@ -27,27 +33,22 @@ function getDetailMobileTitle(pathname: string) {
     return '마이페이지';
   }
 
+  /* Authoring screens carry their desktop page title; every other screen
+     of this shell (outing detail, shoe detail) is named after its
+     destination. */
   if (pathname.startsWith('/mobile/map/register')) {
-    return '기록하기';
-  }
-
-  if (pathname.startsWith('/mobile/map/')) {
-    return '나들이 경로';
+    return TRIP_REGISTER_TITLE;
   }
 
   if (pathname.startsWith('/mobile/travel/register')) {
-    return '새 여행';
+    return TRAVEL_REGISTER_TITLE;
   }
 
   if (pathname.startsWith('/mobile/travel/') && pathname.endsWith('/edit')) {
-    return '여행 수정';
+    return TRAVEL_EDIT_TITLE;
   }
 
-  if (pathname.startsWith('/mobile/')) {
-    return '신발 상세';
-  }
-
-  return 'DETAIL';
+  return getDestinationForPath(pathname, 'mobile')?.label ?? 'DETAIL';
 }
 
 function getDetailMobileBackHref(pathname: string) {

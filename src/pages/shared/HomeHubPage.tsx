@@ -291,9 +291,7 @@ export function HomeHubPage({ device }: HomeHubPageProps) {
             >
               <div className='slcn-home__secondary-heading'>
                 <h2 id='home-day-outs'>나들이</h2>
-                <Link to={buildDeviceTripListPath(device)}>
-                  나들이 기록으로 가기
-                </Link>
+                <Link to={buildDeviceTripListPath(device)}>나들이 열기</Link>
               </div>
               {dayOutSource.status === 'loading' ? (
                 <p className='slcn-home__secondary-empty' role='status'>
@@ -333,8 +331,8 @@ export function HomeHubPage({ device }: HomeHubPageProps) {
         </Link>
       ) : null}
 
-      <nav className='slcn-home__more' aria-label='바깥 링크'>
-        <span className='slcn-home__more-label'>바깥 링크</span>
+      <nav className='slcn-home__more' aria-label='관련 사이트'>
+        <span className='slcn-home__more-label'>관련 사이트</span>
         <div className='slcn-home__more-links'>
           <a href='http://naver.me/52RjLNuT' target='_blank' rel='noreferrer'>
             Choi&apos;s Film Art

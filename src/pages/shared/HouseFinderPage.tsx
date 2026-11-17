@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import type { DeviceType } from '@/app/router/route-constants';
 import logo from '@/assets/img/SLCN.webp';
+import { getDestinationLabel } from '@/components/layout/navigation-items';
 import { AreaToggle } from '@/domains/house/components/AreaToggle';
 import { BudgetSection } from '@/domains/house/components/BudgetSection';
 import { CompareSection } from '@/domains/house/components/CompareSection';
@@ -140,11 +141,13 @@ export function HouseFinderPage({ device }: { device: DeviceType }) {
           <Link
             className='house-brand'
             to={buildDeviceRootPath(device)}
-            aria-label='서울 촌놈 홈'
+            aria-label='SLCN 홈으로 이동'
           >
             <img src={logo} alt='SLCN' />
           </Link>
-          <h1 className='house-header__title'>내집찾기</h1>
+          <h1 className='house-header__title'>
+            {getDestinationLabel('house')}
+          </h1>
           {device === 'main' && sectionNavigation}
           <div className='house-header__area'>
             <span className='house-header__area-label'>평형</span>

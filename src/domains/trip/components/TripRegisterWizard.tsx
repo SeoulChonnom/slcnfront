@@ -9,6 +9,7 @@ import { TripRegisterStepMaps } from '@/domains/trip/components/TripRegisterStep
 import { TripRegisterStepQuiz } from '@/domains/trip/components/TripRegisterStepQuiz';
 import { useTripRegisterForm } from '@/domains/trip/hooks/useTripRegisterForm';
 import type { TripRegisterWizardValues } from '@/domains/trip/utils/trip-form-data';
+import { TRIP_REGISTER_TITLE } from '@/domains/trip/utils/trip-titles';
 import { buildDeviceTripListPath } from '@/lib/routing/route-builders';
 
 type TripRegisterWizardProps = {
@@ -163,9 +164,11 @@ export function TripRegisterWizard({
   return (
     <section className='slcn-trip-register-wizard'>
       {device === 'main' ? (
-        <h1 className='slcn-trip-register-wizard__title'>새 나들이 기록하기</h1>
+        <h1 className='slcn-trip-register-wizard__title'>
+          {TRIP_REGISTER_TITLE}
+        </h1>
       ) : (
-        <h1 className='slcn-visually-hidden'>새 나들이 기록하기</h1>
+        <h1 className='slcn-visually-hidden'>{TRIP_REGISTER_TITLE}</h1>
       )}
       <Card className='slcn-trip-register-wizard__card'>
         <ol

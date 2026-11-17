@@ -103,6 +103,38 @@ export function getNavigationDestinations(
   ];
 }
 
+/** The one name of a destination, for page titles that must say it verbatim. */
+export function getDestinationLabel(id: NavigationItem['id']): string {
+  const item = getNavigationDestinations('main').find((it) => it.id === id);
+  if (!item) {
+    throw new Error(`Unknown navigation destination: ${id}`);
+  }
+  return item.label;
+}
+
+/**
+ * The destination a route belongs to, or undefined for routes outside every
+ * destination (profile, login). The mobile top bar derives its title from it,
+ * so a destination is never named by a second hand-written table.
+ */
+export function getDestinationForPath(
+  pathname: string,
+  device: DeviceType
+): NavigationItem | undefined {
+  const destinations = getNavigationDestinations(device);
+  return (
+    destinations.find(
+      (item) =>
+        item.placement === 'primary' &&
+        matchPath({ path: item.to, end: item.end ?? false }, pathname) !== null
+    ) ??
+    destinations.find(
+      (item) =>
+        item.placement === 'more' && isMoreItemCurrent(item, pathname, device)
+    )
+  );
+}
+
 export function getPrimaryNavigationItems(device: DeviceType) {
   return getNavigationDestinations(device).filter(
     (item) => item.placement === 'primary'

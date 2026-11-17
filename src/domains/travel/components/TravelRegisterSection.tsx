@@ -22,6 +22,10 @@ import type {
   TravelFileBoxItemCdo,
   TravelPlaceUdo,
 } from '@/domains/travel/types';
+import {
+  TRAVEL_EDIT_TITLE,
+  TRAVEL_REGISTER_TITLE,
+} from '@/domains/travel/utils/travel-titles';
 import { getUploadErrorMessage } from '@/lib/api/upload-limits';
 import {
   buildDeviceTravelDetailPath,
@@ -294,7 +298,7 @@ export function TravelRegisterSection({
   // data instead of empty values.
   const formReady = !isEdit || Boolean(existingTravel);
 
-  const title = isEdit ? '여행 수정' : '새 여행 기록하기';
+  const title = isEdit ? TRAVEL_EDIT_TITLE : TRAVEL_REGISTER_TITLE;
   const subtitle = isEdit
     ? '기본 정보를 수정하면 날짜별 기록 칸이 자동으로 조정돼요.'
     : '기본 정보를 입력하면 날짜별 기록 칸이 자동으로 만들어져요.';
