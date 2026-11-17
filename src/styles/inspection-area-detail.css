@@ -6,10 +6,6 @@
   display: flex;
   flex-direction: column;
   gap: var(--fr-block);
-  max-width: 64rem;
-  margin-inline: auto;
-  padding-inline: var(--space-6);
-  padding-block: var(--space-8);
   /* 한글을 어절 단위로 줄바꿈하되, 긴 URL 등은 넘치지 않게 끊는다. */
   overflow-wrap: break-word;
   word-break: keep-all;
@@ -579,9 +575,12 @@
 
 @media (max-width: 833px) {
   .slcn-inspection-area-detail {
+    gap: var(--fr-block);
+  }
+
+  .slcn-inspection-area-detail[data-device="mobile"] {
     padding-inline: var(--space-4);
     padding-block: var(--space-6);
-    gap: var(--fr-block);
   }
 
   .slcn-inspection-area-detail__head {

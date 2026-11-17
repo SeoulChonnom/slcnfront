@@ -1327,17 +1327,6 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   gap: 1.5rem;
 }
 
-/* Wizard-only: cap the form column at DESIGN.md's narrow (760px) container
-   width instead of stretching to the shell's full width like the list/detail
-   siblings above -- a one-line text input should not read edge to edge on a
-   wide desktop viewport. Centering keeps the h1 aligned with the card since
-   both are constrained the same way. 760px is far wider than any mobile
-   viewport, so this is inert on mobile. */
-.slcn-trip-register-wizard {
-  max-width: 47.5rem;
-  margin-inline: auto;
-}
-
 /* ---- stripe background pattern ---- */
 .slcn-stripe {
   background-image: repeating-linear-gradient(
@@ -2543,12 +2532,6 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 .slcn-shoe-detail-page {
   display: grid;
   gap: 1.5rem;
-}
-
-.slcn-shoes-catalog-page__intro {
-  position: relative;
-  overflow: hidden;
-  padding: 1.625rem;
 }
 
 .slcn-shoe-detail-hero__eyebrow,

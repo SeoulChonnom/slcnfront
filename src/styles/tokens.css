@@ -204,6 +204,19 @@
   --space-section: 5rem;
   --space-section-lg: 7rem;
 
+  /* Page frames (DESIGN.md section 5, The Page Frame Rule). A desktop page
+     takes exactly one of these widths, chosen by its template type in
+     src/app/shells/page-frame.ts and applied by one rule set in
+     components-pc.css. A page never sets a width, side padding or top offset
+     of its own. */
+  --frame-text: 47.5rem; /* 760px: forms, wizards, error pages */
+  --frame-standard: 67.5rem; /* 1080px: detail pages, admin tables */
+  --frame-shell: 77.5rem; /* 1240px: lists, catalogs, calendar, home */
+  --page-top: 2rem; /* sticky header bottom to the page's first line */
+  --page-gutter-mobile: 1.25rem; /* 20px */
+  --page-gutter-tablet: 2rem; /* 32px */
+  --page-gutter-desktop: 3rem; /* 48px */
+
   /* Elevation */
   --shadow-floating: 0 8px 30px rgba(27, 27, 27, 0.08);
   --shadow-image: 3px 5px 30px rgba(27, 27, 27, 0.18);

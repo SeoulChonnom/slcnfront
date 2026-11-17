@@ -2,9 +2,9 @@
    공통 토큰과 프리미티브(별·재방문 마크·DRAFT 배지·태그 칩)는 inspection.css에 있다.
    이 파일에는 이 화면에만 쓰는 레이아웃만 둔다. */
 
-.slcn-inspection-questions-section {
-  max-width: 64rem;
-  margin: 0 auto;
+/* The desktop page frame owns width, side padding and top offset (DESIGN.md
+   section 5); only the mobile shell keeps its own padding. */
+.slcn-inspection-questions-section[data-device="mobile"] {
   padding: var(--fr-block) var(--space-5) var(--fr-block-lg);
 }
 
@@ -857,7 +857,7 @@
    ============================================================ */
 
 @media (max-width: 833px) {
-  .slcn-inspection-questions-section {
+  .slcn-inspection-questions-section[data-device="mobile"] {
     padding: var(--space-5) var(--space-5) var(--fr-block-lg);
   }
 

@@ -9,13 +9,17 @@
 
 .slcn-inspection-register,
 .slcn-inspection-property-edit {
-  max-width: 50rem;
-  margin-inline: auto;
-  padding-inline: var(--space-4);
-  padding-block: var(--fr-block);
   display: flex;
   flex-direction: column;
   gap: var(--fr-block);
+}
+
+/* The desktop page frame owns width, side padding and top offset (DESIGN.md
+   section 5); only the mobile shell keeps its own padding. */
+.slcn-inspection-register[data-device="mobile"],
+.slcn-inspection-property-edit[data-device="mobile"] {
+  padding-inline: var(--space-4);
+  padding-block: var(--fr-block);
 }
 
 .slcn-inspection-register__title {
@@ -715,11 +719,6 @@
 }
 
 @media (max-width: 832px) {
-  .slcn-inspection-register,
-  .slcn-inspection-property-edit {
-    padding-inline: var(--space-4);
-  }
-
   .slcn-inspection-register__card {
     padding: var(--space-4);
     gap: var(--space-6);

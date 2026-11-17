@@ -7,41 +7,18 @@ slcn-travel-day-editor
 
 /* ── Section wrapper ──────────────────────────────────────── */
 
-/* The desktop and mobile shells (.slcn-shell-desktop__main,
-   .slcn-shell-mobile__main / .slcn-shell-detail-mobile__main) already own
-   the page frame -- max-width, centering, and top/bottom padding. This
-   section used to repeat all three, doubling the padding on both axes and,
-   on mobile, shrinking the usable content width well below the shell's own
-   gutter. The section now contributes only what the shell cannot know: a
-   readable measure for a form. DESIGN.md's frontmatter documents
-   layout.content-text: 760px and layout.content-standard: 1080px, but
-   neither is wired up as a CSS custom property yet, so the literals below
-   are those two documented values used directly rather than inventing a
-   token layer for this pass. */
+/* The desktop page frame (components-pc.css, text frame 760px) and the mobile
+   shell own width, centring and the top/bottom padding; this section adds
+   none of its own. From tablet up the gap between blocks widens. */
 .slcn-travel-register-section {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
 }
 
-/* Tablet and up (DESIGN.md §12): enough width to justify a fixed reading
-   measure instead of stretching edge to edge. */
 @media (min-width: 641px) {
   .slcn-travel-register-section {
-    max-width: 760px;
-    margin: 0 auto;
     gap: 2rem;
-  }
-}
-
-/* Desktop and up: widen to the standard content measure so paired fields
-   (see the name/date rows and the day editor's place fields) have room to
-   sit side by side instead of leaving the extra width empty. Content-wide
-   (1440px) is reserved for images per DESIGN.md's layout model -- a form is
-   text content, so it stops growing here even on wide desktop. */
-@media (min-width: 1069px) {
-  .slcn-travel-register-section {
-    max-width: 1080px;
   }
 }
 
@@ -531,8 +508,8 @@ slcn-travel-day-editor
   flex: 1;
 }
 
-/* On a phone the primary should take the room the row has. On a 1080px
-   content column it should not: `fullWidth` stretched 저장하기 to 985px,
+/* On a phone the primary should take the room the row has. On a wide
+   desktop column it should not: `fullWidth` stretched 저장하기 across the row,
    which is the phone treatment enlarged rather than a desktop decision.
    Cap it and let the pair sit at the trailing edge, where the eye already
    ends after reading the form. */
@@ -738,38 +715,11 @@ slcn-travel-day-editor
 
 /* ── Place primary row (장소명 + 카테고리) ───────────────────── */
 
-/* Stacked by default, matching the rest of the place row at phone widths.
-   At desktop the day list stays single-column (a 7-day trip is a lot of
-   scroll already; multiplying columns of day cards would only add more
-   ways to lose place), but *inside* one place row there is real spare
-   width once the section widens to content-standard -- 장소명 and its
-   category chips read naturally as one row, with 메모 on its own line below
-   (see the place-fields grid override further down for its column). */
+/* Stacked at every width: the form sits in the 760px text frame, so 장소명,
+   its category chips and 메모 read as one column, as they always did on
+   tablet. */
 .slcn-travel-day-editor__place-primary-row {
   display: grid;
   grid-template-columns: 1fr;
   gap: 0.5rem;
-}
-
-/* >=1069px: 장소명 keeps its own column measure (minmax(12rem, 20rem)), but
-   메모 previously fell outside this grid entirely -- it is place-fields'
-   OTHER child, not primary-row's, so it inherited the full row width and
-   measured 936px wide in a populated card (3.2x the 290px name field it
-   annotates). Promoting place-fields itself to the grid and dissolving
-   primary-row's own box with display:contents lets 장소명 and the category
-   chips fall into row 1 exactly as before, while 메모 (place-fields' next
-   child, in DOM order) auto-places into row 2 column 1 -- directly under
-   the field it is a note on, at the same measure, rather than stretched
-   across chip space it has nothing to do with. */
-@media (min-width: 1069px) {
-  .slcn-travel-day-editor__place-fields {
-    display: grid;
-    grid-template-columns: minmax(12rem, 20rem) 1fr;
-    align-items: start;
-    gap: 0.75rem 1rem;
-  }
-
-  .slcn-travel-day-editor__place-primary-row {
-    display: contents;
-  }
 }
