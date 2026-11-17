@@ -295,12 +295,6 @@
   border-top: 1px solid var(--color-ink);
 }
 
-.slcn-inspection-qcat-create__label {
-  color: var(--color-ink);
-  font-size: var(--text-caption);
-  font-weight: var(--weight-strong);
-}
-
 .slcn-inspection-qcat-create__row {
   display: flex;
   flex-wrap: wrap;

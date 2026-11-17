@@ -8,6 +8,7 @@ import {
   useRef,
   useState,
 } from 'react';
+import { RequiredMark } from '@/components/ui/RequiredMark';
 import { cn } from '@/lib/utils/cn';
 
 export type FileDropzoneProps = Omit<
@@ -22,6 +23,12 @@ export type FileDropzoneProps = Omit<
    * again as the dropzone's field label.
    */
   hideLabel?: boolean;
+  /**
+   * Makes the drop target taller. Only for the required one of two dropzones
+   * on the same form (a cover photo beside an optional album); the look is
+   * otherwise identical everywhere.
+   */
+  prominent?: boolean;
   prompt?: string;
   hint?: string;
   error?: string;
@@ -129,6 +136,7 @@ export const FileDropzone = forwardRef<HTMLInputElement, FileDropzoneProps>(
     {
       label,
       hideLabel,
+      prominent,
       prompt,
       hint,
       error,
@@ -316,6 +324,7 @@ export const FileDropzone = forwardRef<HTMLInputElement, FileDropzoneProps>(
         data-dragging={dragging ? 'true' : undefined}
         data-error={error ? 'true' : undefined}
         data-disabled={disabled ? 'true' : undefined}
+        data-prominent={prominent ? 'true' : undefined}
       >
         <label
           htmlFor={inputId}
@@ -326,7 +335,7 @@ export const FileDropzone = forwardRef<HTMLInputElement, FileDropzoneProps>(
           )}
         >
           {label}
-          {required ? <span aria-hidden='true'> *</span> : null}
+          {required ? <RequiredMark /> : null}
         </label>
         <label
           htmlFor={inputId}

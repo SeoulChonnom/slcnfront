@@ -66,7 +66,6 @@ export function AreaEditModal({ isOpen, area, onClose }: AreaEditModalProps) {
         <TextareaField
           id={descriptionId}
           label='지역 설명'
-          rows={3}
           value={description}
           onChange={(event) => setDescription(event.target.value)}
         />

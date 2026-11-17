@@ -218,15 +218,6 @@
   padding-top: var(--space-4);
 }
 
-.slcn-home--main .slcn-home__search {
-  gap: var(--space-1);
-  font-size: var(--text-caption);
-}
-
-.slcn-home--main .slcn-home__search > span {
-  line-height: 1.1;
-}
-
 .slcn-home--main .slcn-home__years {
   margin-top: var(--space-4);
   padding-bottom: var(--space-1);

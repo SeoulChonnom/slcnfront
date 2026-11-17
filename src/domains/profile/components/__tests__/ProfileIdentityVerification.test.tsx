@@ -48,6 +48,9 @@ describe('ProfileIdentityVerification', () => {
     const password = screen.getByLabelText('현재 비밀번호');
 
     expect(password.getAttribute('type')).toBe('password');
+    // Nothing to reveal until something is typed.
+    expect(screen.queryByRole('button', { name: '비밀번호 표시' })).toBeNull();
+    await user.type(password, 'secret');
     await user.click(screen.getByRole('button', { name: '비밀번호 표시' }));
     expect(password.getAttribute('type')).toBe('text');
     await user.click(screen.getByRole('button', { name: '비밀번호 숨기기' }));

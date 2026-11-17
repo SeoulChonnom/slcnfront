@@ -241,12 +241,6 @@ slcn-travel-day-editor
   cursor: pointer;
 }
 
-/* ── Required mark ────────────────────────────────────────── */
-
-.slcn-travel-register-form__card .slcn-field__label span[aria-hidden] {
-  color: var(--color-accent-muted);
-}
-
 /* ── Duration stepper row ─────────────────────────────────── */
 
 /* Stacked by default: the meta text (label + helper) sits above the
@@ -271,19 +265,6 @@ slcn-travel-day-editor
   flex-direction: column;
   gap: 0.125rem;
   min-width: 0;
-}
-
-.slcn-travel-register-form__duration-label {
-  font-size: var(--text-caption);
-  font-weight: var(--weight-strong);
-  color: var(--color-ink);
-  line-height: 1.4;
-}
-
-.slcn-travel-register-form__duration-helper {
-  font-size: var(--text-caption);
-  color: var(--color-body-secondary);
-  line-height: 1.4;
 }
 
 .slcn-travel-register-form__duration-stepper {
@@ -389,8 +370,6 @@ slcn-travel-day-editor
 }
 
 .slcn-travel-register-form__section-sub {
-  font-size: var(--text-caption);
-  color: var(--color-body-secondary);
   margin: 0;
   line-height: 1.5;
 }

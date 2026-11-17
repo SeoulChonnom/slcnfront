@@ -126,11 +126,7 @@
 }
 
 .slcn-field__label {
-  font-size: var(--text-caption);
-  font-weight: var(--weight-strong);
-  line-height: 1.5;
   letter-spacing: normal;
-  color: var(--color-ink);
 }
 
 .slcn-field__control {
@@ -194,14 +190,25 @@
   color: var(--color-error);
 }
 
+/* Grows with its content (DESIGN.md 8.7). The min-height is what shows the
+   field's purpose: six 1.5rem lines plus padding for a memo, four for a list
+   of points (data-lines="list"). Where field-sizing is unsupported the
+   min-height is the whole box, so nothing renders as a three-line window. */
 .slcn-field__textarea {
-  min-height: 9rem;
+  field-sizing: content;
+  min-height: 11rem;
   width: 100%;
   padding: 1rem;
   border: 1px solid var(--color-hairline);
   border-radius: var(--radius-lg);
   background: var(--color-surface);
+  line-height: 1.5;
+  resize: vertical;
   outline: none;
+}
+
+.slcn-field__textarea[data-lines="list"] {
+  min-height: 8rem;
 }
 
 .slcn-field__textarea[data-disabled="true"] {
@@ -1114,14 +1121,14 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 }
 
 /* Secondary to the swatch: the hex value is a non-colour confirmation of
-   the selection (§13), not a co-equal input, so it reads smaller, lighter
-   and unbolded next to the swatch button. */
+   the selection (§13), so it stays lighter and unbolded next to the swatch
+   button. It is typed into, so it is still 16px (§8.7). */
 .slcn-calendar-manage-modal__color-code {
   width: 100%;
   min-width: 0;
   border: none;
   background: transparent;
-  font-size: var(--text-caption);
+  font-size: var(--text-body);
   font-weight: var(--weight-body);
   color: var(--color-body-muted);
   letter-spacing: 0.02em;
@@ -1378,41 +1385,8 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 
 .slcn-trip-list-section__search-wrap,
 .slcn-travel-list-section__search-wrap {
-  position: relative;
   flex: 1 1 20rem;
   max-width: 32.5rem;
-}
-
-.slcn-trip-list-section__search-icon,
-.slcn-travel-list-section__search-icon {
-  position: absolute;
-  left: 0.9375rem;
-  top: 50%;
-  transform: translateY(-50%);
-  pointer-events: none;
-}
-
-.slcn-trip-list-section__search-input,
-.slcn-travel-list-section__search-input {
-  width: 100%;
-  min-height: 3rem;
-  padding: 0 1rem 0 2.75rem;
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-md);
-  background: var(--color-canvas-pure);
-  font-size: var(--text-body);
-  font-family: var(--font-body);
-  outline: none;
-  transition:
-    border-color var(--duration-fast) ease,
-    box-shadow var(--duration-fast) ease;
-}
-
-.slcn-trip-list-section__search-input:focus,
-.slcn-travel-list-section__search-input:focus {
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px
-    color-mix(in srgb, var(--color-primary) 22%, transparent);
 }
 
 .slcn-trip-list-section__grid {
@@ -1933,12 +1907,6 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   gap: 0.5rem;
 }
 
-.slcn-radio-group__field-label {
-  font-size: var(--text-caption);
-  font-weight: var(--weight-strong);
-  color: var(--color-ink);
-}
-
 .slcn-radio-group {
   display: grid;
   gap: 0.75rem;
@@ -1993,8 +1961,6 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 .slcn-radio-group__description {
   display: block;
   margin-top: 0.25rem;
-  font-size: var(--text-caption);
-  color: var(--color-body-secondary);
 }
 
 /* Matches the removed Tailwind `mt-1` utility that used to sit on the
@@ -2101,12 +2067,6 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   width: 100%;
 }
 
-.slcn-file-dropzone__field-label {
-  font-size: var(--text-caption);
-  font-weight: var(--weight-strong);
-  color: var(--color-ink);
-}
-
 .slcn-file-dropzone__label {
   display: flex;
   flex-direction: column;
@@ -2144,11 +2104,6 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   color: var(--color-ink);
 }
 
-.slcn-file-dropzone__hint {
-  font-size: var(--text-caption);
-  color: var(--color-body-secondary);
-}
-
 /* Drag feedback: the drop target has to say it is armed, or a drag that
    silently does nothing is indistinguishable from a broken one. */
 .slcn-file-dropzone__label[data-dragging="true"] {
@@ -2165,19 +2120,6 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 .slcn-file-dropzone__label[data-disabled="true"] {
   cursor: not-allowed;
   opacity: 0.6;
-}
-
-/* The wizard restyles the dropzone, so its drag and error states have to be
-   restated at the same specificity or the base rules never land. */
-.slcn-trip-register-wizard .slcn-file-dropzone__label[data-dragging="true"] {
-  border-style: solid;
-  border-color: var(--color-primary);
-  background-color: var(--color-surface-soft);
-  background-image: none;
-}
-
-.slcn-trip-register-wizard .slcn-file-dropzone__label[data-error="true"] {
-  border-color: var(--color-error);
 }
 
 /* The focusable control is the native file input, but it is visually
@@ -2201,6 +2143,13 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   .slcn-file-dropzone__input:focus-visible {
     outline: none;
   }
+}
+
+/* The one size difference between dropzones: where a form has two, the
+   required one (the cover photo) is taller than the optional one (the album).
+   Set with FileDropzone's `prominent` prop; nothing else restyles the zone. */
+.slcn-file-dropzone[data-prominent="true"] .slcn-file-dropzone__label {
+  min-height: 12rem;
 }
 
 /* The chosen file, shown rather than named: this is a photography-first
@@ -2309,14 +2258,6 @@ which lands their still-clickable numbers near 1.5:1. Keep them
    dropzone and radio primitives. These live below every base rule they
    override so the cascade reads top-down and no rule needs a
    noDescendingSpecificity suppression to sit where it does. ---- */
-.slcn-trip-register-wizard .slcn-field__label,
-.slcn-trip-register-wizard .slcn-file-dropzone__field-label,
-.slcn-trip-register-wizard .slcn-radio-group__field-label {
-  font-size: var(--text-caption);
-  font-weight: var(--weight-strong);
-  margin-bottom: -0.0625rem;
-}
-
 .slcn-trip-register-wizard .slcn-field__control {
   /* A deliberate one step darker than the base control's --color-hairline,
      carried over from the prototype this screen was fitted to. DESIGN.md's
@@ -2332,42 +2273,6 @@ which lands their still-clickable numbers near 1.5:1. Keep them
    border on :focus-within as well drew a second box around the first. */
 .slcn-trip-register-wizard .slcn-field__control[data-error="true"] {
   border-color: var(--color-error);
-}
-
-.slcn-trip-register-wizard .slcn-field__input {
-  font-size: var(--text-body);
-  padding: 0.6875rem 0;
-}
-
-.slcn-trip-register-wizard .slcn-file-dropzone__label {
-  min-height: auto;
-  padding: 2.125rem;
-  /* Chromium resolves 1.5px to a used value of 1px at deviceScaleFactor 1
-     and 2 alike, so the declared width was never actually rendered --
-     written as 1px so the source matches what paints. */
-  border: 1px dashed var(--color-border-strong);
-  border-radius: var(--radius-lg);
-  background-color: transparent;
-  background-image: repeating-linear-gradient(
-    135deg,
-    var(--color-surface-muted) 0,
-    var(--color-surface-muted) 10px,
-    var(--color-stripe-highlight) 10px,
-    var(--color-stripe-highlight) 20px
-  );
-}
-
-.slcn-trip-register-wizard .slcn-file-dropzone__icon {
-  color: var(--color-icon-soft);
-}
-
-.slcn-trip-register-wizard .slcn-file-dropzone__title {
-  font-weight: var(--weight-strong);
-  word-break: keep-all;
-}
-
-.slcn-trip-register-wizard .slcn-file-dropzone__hint {
-  color: var(--color-body-secondary);
 }
 
 .slcn-trip-register-wizard .slcn-radio-group--inline .slcn-radio-group__option {
@@ -3200,49 +3105,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 }
 
 .slcn-home__search {
-  position: relative;
-  display: grid;
-  gap: var(--space-2);
   min-width: min(21rem, 100%);
-  color: var(--color-body-muted);
-  font-size: var(--text-caption);
-}
-
-.slcn-home__search input {
-  width: 100%;
-  min-height: 2.75rem;
-  padding: 0 2.75rem 0 0;
-  border: 0;
-  border-bottom: 1px solid var(--color-border-strong);
-  border-radius: 0;
-  outline: 0;
-  background: transparent;
-  color: var(--color-ink);
-  caret-color: var(--color-accent-muted);
-}
-
-.slcn-home__search input::placeholder {
-  color: var(--color-body-muted);
-  opacity: 1;
-}
-
-.slcn-home__search input:focus-visible {
-  border-bottom-color: var(--color-focus-ring);
-  box-shadow: 0 2px 0 var(--color-focus-ring);
-}
-
-.slcn-home__search-clear {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  min-width: 2.75rem;
-  min-height: 2.75rem;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--color-accent-muted);
-  font-size: var(--text-caption);
-  font-weight: var(--weight-strong);
 }
 
 .slcn-home__years {
@@ -3276,7 +3139,6 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 }
 
 .slcn-home__year:focus-visible,
-.slcn-home__search-clear:focus-visible,
 .slcn-home__empty-travels a:focus-visible,
 .slcn-home__full-error button:focus-visible,
 .slcn-home__zero-result button:focus-visible,

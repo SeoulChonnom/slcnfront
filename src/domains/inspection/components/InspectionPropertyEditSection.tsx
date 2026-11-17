@@ -6,6 +6,7 @@ import { Card } from '@/components/ui/Card';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { FormActionBar } from '@/components/ui/FormActionBar';
+import { RequiredMark } from '@/components/ui/RequiredMark';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { TextField } from '@/components/ui/TextField';
 import type { AddressCandidate } from '@/domains/geo/api/geo-schemas';
@@ -567,7 +568,8 @@ function PropertyEditor({
 
         <div>
           <span className='slcn-field__label'>
-            관심도 <span aria-hidden='true'>*</span>
+            관심도
+            <RequiredMark />
           </span>
           <InterestStarsInput
             value={fields.interestLevel}
@@ -578,7 +580,7 @@ function PropertyEditor({
         <label className='slcn-field'>
           <span className='slcn-field__label'>메모</span>
           <textarea
-            className='slcn-field__textarea slcn-inspection-register-textarea'
+            className='slcn-field__textarea'
             value={fields.memo}
             maxLength={REVIEW_DRAFT_MEMO_MAX_LENGTH}
             readOnly={isDrafting}
@@ -611,7 +613,8 @@ function PropertyEditor({
           <label className='slcn-field'>
             <span className='slcn-field__label'>장점</span>
             <textarea
-              className='slcn-field__textarea slcn-inspection-register-textarea'
+              className='slcn-field__textarea'
+              data-lines='list'
               value={fields.pros}
               readOnly={isDrafting}
               data-drafted={drafted.has('pros') || undefined}
@@ -623,7 +626,8 @@ function PropertyEditor({
           <label className='slcn-field'>
             <span className='slcn-field__label'>단점</span>
             <textarea
-              className='slcn-field__textarea slcn-inspection-register-textarea'
+              className='slcn-field__textarea'
+              data-lines='list'
               value={fields.cons}
               readOnly={isDrafting}
               data-drafted={drafted.has('cons') || undefined}

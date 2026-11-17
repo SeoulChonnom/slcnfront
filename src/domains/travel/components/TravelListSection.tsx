@@ -4,6 +4,7 @@ import { getDestinationLabel } from '@/components/layout/navigation-items';
 import { LinkButton } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { ErrorState } from '@/components/ui/ErrorState';
+import { SearchField } from '@/components/ui/SearchField';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { TravelCard } from '@/domains/travel/components/TravelCard';
 import { useTravelList } from '@/domains/travel/hooks/useTravelList';
@@ -83,29 +84,13 @@ export function TravelListSection({ device }: TravelListSectionProps) {
       </h1>
 
       <div className='slcn-travel-list-section__toolbar'>
-        <div className='slcn-travel-list-section__search-wrap'>
-          <svg
-            className='slcn-travel-list-section__search-icon'
-            width='18'
-            height='18'
-            viewBox='0 0 24 24'
-            fill='none'
-            stroke='color-mix(in srgb, var(--color-border-strong) 75%, var(--color-ink) 25%)'
-            strokeWidth='2'
-            aria-hidden='true'
-          >
-            <circle cx='11' cy='11' r='7' />
-            <path d='M20 20l-3.2-3.2' />
-          </svg>
-          <input
-            type='search'
-            className='slcn-travel-list-section__search-input'
-            placeholder='날짜 · 여행 이름 · 지역으로 검색'
-            aria-label='여행 검색'
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-          />
-        </div>
+        <SearchField
+          className='slcn-travel-list-section__search-wrap'
+          label='여행 검색'
+          placeholder='날짜 · 여행 이름 · 지역으로 검색'
+          value={query}
+          onChange={setQuery}
+        />
         <LinkButton
           to={buildDeviceTravelRegisterPath(device)}
           className='slcn-travel-list-section__register-btn'

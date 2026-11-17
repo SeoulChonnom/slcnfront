@@ -42,6 +42,14 @@ select {
   font: inherit;
 }
 
+/* Typed text is 16px on every device: a smaller size makes iOS Safari zoom
+   the page on focus (DESIGN.md 8.7). Placeholders follow the input. */
+input,
+textarea,
+select {
+  font-size: var(--text-body);
+}
+
 /* Browsers render these at 700; only the 400 and 600 files are loaded. */
 strong,
 b,

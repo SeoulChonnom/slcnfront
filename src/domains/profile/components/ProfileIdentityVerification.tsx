@@ -118,13 +118,15 @@ export function ProfileIdentityVerification({
             mutation.reset();
           }}
         />
-        <button
-          type='button'
-          aria-label={showPassword ? '비밀번호 숨기기' : '비밀번호 표시'}
-          onClick={() => setShowPassword((visible) => !visible)}
-        >
-          <EyeIcon hidden={showPassword} />
-        </button>
+        {hasPassword ? (
+          <button
+            type='button'
+            aria-label={showPassword ? '비밀번호 숨기기' : '비밀번호 표시'}
+            onClick={() => setShowPassword((visible) => !visible)}
+          >
+            <EyeIcon hidden={showPassword} />
+          </button>
+        ) : null}
       </div>
       {errorMessage ? (
         <div id={errorId} className='slcn-profile-alert' role='alert'>

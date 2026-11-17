@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { DeviceType } from '@/app/router/route-constants';
+import { SearchField } from '@/components/ui/SearchField';
 import { getScheduleKey, type ScheduleEvent } from '@/domains/calendar/types';
 import { MemoryChronicleFeature } from '@/domains/home/components/MemoryChronicleFeature';
 import { TravelArchiveRow } from '@/domains/home/components/TravelArchiveRow';
@@ -156,26 +157,13 @@ export function HomeHubPage({ device }: HomeHubPageProps) {
           <div className='slcn-home__retrieval'>
             <div className='slcn-home__retrieval-heading'>
               <h2>여행 기록 찾기</h2>
-              <label className='slcn-home__search' id='home-travel-search'>
-                <span>여행 기록 검색</span>
-                <input
-                  type='search'
-                  value={query}
-                  aria-label='여행 기록 검색'
-                  placeholder='제목 · 지역 · 한 줄 기록'
-                  onChange={(event) => setQuery(event.target.value)}
-                />
-                {query ? (
-                  <button
-                    type='button'
-                    className='slcn-home__search-clear'
-                    aria-label='검색 초기화'
-                    onClick={() => setQuery('')}
-                  >
-                    초기화
-                  </button>
-                ) : null}
-              </label>
+              <SearchField
+                className='slcn-home__search'
+                label='여행 기록 검색'
+                placeholder='제목 · 지역 · 한 줄 기록'
+                value={query}
+                onChange={setQuery}
+              />
             </div>
 
             <nav className='slcn-home__years' aria-label='여행 연도'>

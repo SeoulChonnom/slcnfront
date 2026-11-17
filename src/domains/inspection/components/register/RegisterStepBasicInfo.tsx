@@ -166,7 +166,7 @@ export function RegisterStepBasicInfo(props: RegisterStepBasicInfoProps) {
       <label className='slcn-field'>
         <span className='slcn-field__label'>전체 메모</span>
         <textarea
-          className='slcn-field__textarea slcn-inspection-register-textarea'
+          className='slcn-field__textarea'
           value={values.memo}
           maxLength={REVIEW_DRAFT_MEMO_MAX_LENGTH}
           readOnly={isDrafting}
@@ -202,7 +202,8 @@ export function RegisterStepBasicInfo(props: RegisterStepBasicInfoProps) {
             <label className='slcn-field'>
               <span className='slcn-field__label'>장점</span>
               <textarea
-                className='slcn-field__textarea slcn-inspection-register-textarea'
+                className='slcn-field__textarea'
+                data-lines='list'
                 value={values.pros}
                 readOnly={isDrafting}
                 data-drafted={drafted.has('pros') || undefined}
@@ -212,7 +213,8 @@ export function RegisterStepBasicInfo(props: RegisterStepBasicInfoProps) {
             <label className='slcn-field'>
               <span className='slcn-field__label'>단점</span>
               <textarea
-                className='slcn-field__textarea slcn-inspection-register-textarea'
+                className='slcn-field__textarea'
+                data-lines='list'
                 value={values.cons}
                 readOnly={isDrafting}
                 data-drafted={drafted.has('cons') || undefined}

@@ -1,5 +1,5 @@
 import { screen } from '@testing-library/react';
-import { TextField } from '@/components/ui/TextField';
+import { TextareaField, TextField } from '@/components/ui/TextField';
 import { renderWithProviders } from '@/test/helpers/render';
 
 describe('TextField', () => {
@@ -29,5 +29,19 @@ describe('TextField', () => {
 
     expect(input.getAttribute('aria-invalid')).toBe('true');
     expect(screen.getByText('비밀번호를 입력해 주세요.')).toBeTruthy();
+  });
+
+  it('opens a textarea at memo height unless it is a list of points', () => {
+    renderWithProviders(
+      <>
+        <TextareaField label='메모' />
+        <TextareaField label='장점' lines='list' />
+      </>
+    );
+
+    expect(screen.getByLabelText('메모').getAttribute('data-lines')).toBeNull();
+    expect(screen.getByLabelText('장점').getAttribute('data-lines')).toBe(
+      'list'
+    );
   });
 });

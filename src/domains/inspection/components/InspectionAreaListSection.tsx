@@ -3,6 +3,7 @@ import { getDestinationLabel } from '@/components/layout/navigation-items';
 import { LinkButton } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { ErrorState } from '@/components/ui/ErrorState';
+import { SearchField } from '@/components/ui/SearchField';
 import { useAuthStore } from '@/domains/auth/store/auth-store';
 import { AreaListNoResults } from '@/domains/inspection/components/area-list/AreaListNoResults';
 import { AreaListRow } from '@/domains/inspection/components/area-list/AreaListRow';
@@ -118,34 +119,13 @@ export function InspectionAreaListSection({
       </LinkButton>
 
       <div className='slcn-inspection-area-list__toolbar'>
-        <div className='slcn-inspection-area-list__search'>
-          <svg
-            className='slcn-inspection-area-list__search-icon'
-            width='18'
-            height='18'
-            viewBox='0 0 24 24'
-            fill='none'
-            stroke='currentColor'
-            strokeWidth='2'
-            aria-hidden='true'
-          >
-            <circle cx='11' cy='11' r='7' />
-            <path d='M20 20l-3.2-3.2' />
-          </svg>
-          <label
-            className='slcn-visually-hidden'
-            htmlFor='inspection-area-search'
-          >
-            임장 검색
-          </label>
-          <input
-            id='inspection-area-search'
-            type='search'
-            placeholder='지역, 단지, 매물, 태그로 찾기'
-            value={queryInput}
-            onChange={(event) => setQueryInput(event.target.value)}
-          />
-        </div>
+        <SearchField
+          id='inspection-area-search'
+          label='임장 검색'
+          placeholder='지역, 단지, 매물, 태그로 찾기'
+          value={queryInput}
+          onChange={setQueryInput}
+        />
 
         <div className='slcn-inspection-area-list__filters'>
           <fieldset className='slcn-inspection-area-list__chip-row'>

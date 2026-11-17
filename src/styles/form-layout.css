@@ -1,6 +1,7 @@
-/* Authoring-screen parts shared by every form (DESIGN.md 8.15): the step
-   indicator and the action bar. Components: src/components/ui/StepIndicator.tsx
-   and FormActionBar.tsx. */
+/* Authoring-screen parts shared by every form (DESIGN.md 8.7, 8.15): the
+   step indicator, the action bar, field labels, the required mark, helper
+   text and the search field. Components: src/components/ui/StepIndicator.tsx,
+   FormActionBar.tsx, RequiredMark.tsx and SearchField.tsx. */
 
 /* ============================================================
    Step indicator -- numbered steps joined by a connector line
@@ -197,4 +198,131 @@ button.slcn-step-indicator__item:hover:not(:disabled) {
 
 .slcn-card {
   --slcn-action-bar-bg: var(--color-surface);
+}
+
+/* ============================================================
+   Field label -- {components.form-label}: caption-strong in Ink
+   ============================================================ */
+
+/* One rule for every authoring form and modal form. The login page's label
+   (components-common.css) is owned by its own task. */
+.slcn-field__label,
+.slcn-radio-group__field-label,
+.slcn-file-dropzone__field-label,
+.slcn-profile-field-label,
+.slcn-inspection-qcat-create__label,
+.slcn-travel-register-form__duration-label {
+  color: var(--color-ink);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-strong);
+  line-height: 1.5;
+}
+
+/* ============================================================
+   Required mark -- `*` in accent-muted, rendered by RequiredMark
+   ============================================================ */
+
+.slcn-required-mark {
+  color: var(--color-accent-muted);
+}
+
+/* ============================================================
+   Helper text -- caption in body-secondary, one style
+   ============================================================ */
+
+.slcn-field__message[data-kind="hint"],
+.slcn-file-dropzone__hint,
+.slcn-radio-group__description,
+.slcn-trip-register-step__hint,
+.slcn-inspection-register-step__hint,
+.slcn-inspection-register-answer__description,
+.slcn-profile-edit-card__helper,
+.slcn-profile-image-editor__helper,
+.slcn-travel-register-form__duration-helper,
+.slcn-travel-register-form__section-sub {
+  color: var(--color-body-secondary);
+  font-size: var(--text-caption);
+}
+
+/* ============================================================
+   Search field -- one pill with a leading icon (SearchField.tsx)
+   ============================================================ */
+
+.slcn-search-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.slcn-search-field__icon {
+  position: absolute;
+  inset-inline-start: var(--space-4);
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--color-body-muted);
+  pointer-events: none;
+}
+
+.slcn-search-field__input {
+  width: 100%;
+  min-width: 0;
+  min-height: 3rem;
+  padding: 0 var(--space-4) 0 3rem;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-pill);
+  background: var(--color-canvas-pure);
+  color: var(--color-ink);
+  font-size: var(--text-body);
+  appearance: none;
+}
+
+/* The clear control below replaces the browser's own, which differs per engine. */
+.slcn-search-field__input::-webkit-search-cancel-button {
+  appearance: none;
+  display: none;
+}
+
+.slcn-search-field__input::placeholder {
+  color: var(--color-body-muted);
+  opacity: 1;
+}
+
+.slcn-search-field__input:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.slcn-search-field[data-filled="true"] .slcn-search-field__input {
+  padding-inline-end: 3rem;
+}
+
+/* The glyph stays small; the 44px box is the hit area (DESIGN.md 13). */
+.slcn-search-field__clear {
+  position: absolute;
+  inset-inline-end: 0.125rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-body-secondary);
+  cursor: pointer;
+}
+
+.slcn-search-field__clear:hover {
+  color: var(--color-ink);
+}
+
+.slcn-search-field__clear:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -2px;
+}
+
+.slcn-search-field__clear svg {
+  width: 1rem;
+  height: 1rem;
 }

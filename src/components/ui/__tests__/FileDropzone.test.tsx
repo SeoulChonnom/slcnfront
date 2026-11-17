@@ -173,4 +173,17 @@ describe('FileDropzone', () => {
     expect(onFileSelect).not.toHaveBeenCalled();
     expect(dropTarget.getAttribute('data-dragging')).toBeNull();
   });
+
+  it('marks only a prominent dropzone, as the single size modifier', () => {
+    const { container } = render(
+      <>
+        <FileDropzone label='대표 사진' prominent onFileSelect={vi.fn()} />
+        <FileDropzone label='사진 앨범' onFileSelect={vi.fn()} />
+      </>
+    );
+    const zones = container.querySelectorAll('.slcn-file-dropzone');
+
+    expect(zones[0].getAttribute('data-prominent')).toBe('true');
+    expect(zones[1].hasAttribute('data-prominent')).toBe(false);
+  });
 });

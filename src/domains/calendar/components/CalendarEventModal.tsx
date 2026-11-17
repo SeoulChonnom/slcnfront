@@ -102,7 +102,6 @@ export function CalendarEventModal({ editor }: CalendarEventModalProps) {
                   body: changeEvent.target.value,
                 });
               }}
-              rows={4}
             />
             <TextField
               label='장소'

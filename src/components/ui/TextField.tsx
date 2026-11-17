@@ -5,6 +5,7 @@ import {
   type TextareaHTMLAttributes,
   useId,
 } from 'react';
+import { RequiredMark } from '@/components/ui/RequiredMark';
 
 export type TextFieldProps = InputHTMLAttributes<HTMLInputElement> & {
   label?: string;
@@ -31,7 +32,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
         {label ? (
           <label htmlFor={inputId} className='slcn-field__label'>
             <span>{label}</span>
-            {required ? <span aria-hidden='true'> *</span> : null}
+            {required ? <RequiredMark /> : null}
           </label>
         ) : null}
         <div
@@ -70,13 +71,19 @@ export type TextareaFieldProps = TextareaHTMLAttributes<HTMLTextAreaElement> & {
   label?: string;
   hint?: string;
   error?: string;
+  /**
+   * How much room the field opens with: `memo` (about six lines, the default)
+   * for free text, `list` (about four) for a short list of points. Either way
+   * the field grows with its content.
+   */
+  lines?: 'memo' | 'list';
 };
 
 export const TextareaField = forwardRef<
   HTMLTextAreaElement,
   TextareaFieldProps
 >(function TextareaField(
-  { label, hint, error, required, disabled, id, ...props },
+  { label, hint, error, lines, required, disabled, id, ...props },
   ref
 ) {
   const fallbackId = useId();
@@ -90,7 +97,7 @@ export const TextareaField = forwardRef<
       {label ? (
         <label htmlFor={inputId} className='slcn-field__label'>
           <span>{label}</span>
-          {required ? <span aria-hidden='true'> *</span> : null}
+          {required ? <RequiredMark /> : null}
         </label>
       ) : null}
       <textarea
@@ -103,6 +110,7 @@ export const TextareaField = forwardRef<
         className='slcn-field__textarea'
         data-disabled={disabled}
         data-error={Boolean(error)}
+        data-lines={lines}
         {...props}
       />
       {error ? (

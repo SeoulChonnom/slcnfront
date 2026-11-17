@@ -458,8 +458,6 @@
 .slcn-profile-field-label {
   display: block;
   margin-bottom: 8px;
-  font-size: var(--text-caption);
-  font-weight: var(--weight-strong);
 }
 
 .slcn-profile-password-field {
@@ -478,7 +476,7 @@
 
 .slcn-profile-password-field input {
   height: 45px;
-  padding: 0 44px 0 14px;
+  padding: 0 48px 0 14px;
   border-radius: var(--radius-md);
   font-size: var(--text-body);
 }
@@ -502,10 +500,10 @@
 .slcn-profile-password-field > button {
   position: absolute;
   top: 50%;
-  right: 8px;
+  right: 2px;
   display: grid;
-  width: 30px;
-  height: 30px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   transform: translateY(-50%);
   place-items: center;
@@ -748,8 +746,6 @@
 
 .slcn-profile-image-editor__helper {
   margin: 9px 0 0;
-  color: var(--color-body-secondary);
-  font-size: var(--text-caption);
 }
 
 .slcn-profile-image-editor__uploading,
@@ -822,8 +818,6 @@
 
 .slcn-profile-edit-card__helper {
   margin: 8px 0 0;
-  color: var(--color-body-secondary);
-  font-size: var(--text-caption);
 }
 
 .slcn-profile-edit-card__helper--password {
@@ -1118,7 +1112,6 @@
 
 .slcn-profile-verify-form[data-device="mobile"] .slcn-profile-field-label {
   margin-bottom: 9px;
-  font-size: var(--text-caption);
 }
 
 .slcn-profile-verify-form[data-device="mobile"] .slcn-profile-password-field {
@@ -1129,7 +1122,7 @@
   .slcn-profile-password-field
   input {
   height: 51px;
-  padding: 0 46px 0 15px;
+  padding: 0 48px 0 15px;
   border-radius: var(--radius-md);
   font-size: var(--text-body);
 }
@@ -1137,9 +1130,9 @@
 .slcn-profile-verify-form[data-device="mobile"]
   .slcn-profile-password-field
   > button {
-  right: 9px;
-  width: 34px;
-  height: 34px;
+  right: 2px;
+  width: 44px;
+  height: 44px;
 }
 
 .slcn-profile-verify-form[data-device="mobile"] .slcn-profile-alert {

@@ -1,3 +1,4 @@
+import { RequiredMark } from '@/components/ui/RequiredMark';
 import type { QuestionChoiceInput } from '@/domains/inspection/types';
 
 type QuestionChoiceEditorProps = {
@@ -46,7 +47,8 @@ export function QuestionChoiceEditor({
   return (
     <div className='slcn-inspection-choice-editor'>
       <span className='slcn-field__label'>
-        선택지<span aria-hidden='true'> *</span>
+        선택지
+        <RequiredMark />
       </span>
       <ul className='slcn-inspection-choice-editor__list'>
         {choices.map((choice, index) => (
