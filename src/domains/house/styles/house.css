@@ -136,7 +136,7 @@
   border: 0;
   border-radius: var(--radius-pill);
   background: transparent;
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   font-size: var(--text-caption);
   font-weight: var(--weight-strong);
 }
@@ -260,11 +260,11 @@
 }
 .slcn-house .house-section__desc {
   font-size: var(--text-caption);
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
 }
 .slcn-house .house-fine {
   font-size: var(--text-fine);
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
 }
 .slcn-house .house-tag {
   display: inline-flex;
@@ -305,7 +305,7 @@
 .slcn-house .house-disclaimer p + p {
   margin-top: var(--space-2);
   font-size: var(--text-fine);
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
 }
 
 @media (max-width: 900px) {

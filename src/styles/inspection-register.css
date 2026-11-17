@@ -33,11 +33,11 @@
 
 .slcn-inspection-property-edit__breadcrumb {
   font-size: var(--text-caption);
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-inspection-property-edit__breadcrumb a {
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   text-decoration: underline;
 }
 
@@ -69,7 +69,7 @@
   border: none;
   border-radius: var(--radius-sm);
   font-size: var(--text-caption);
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   cursor: pointer;
 }
 
@@ -132,7 +132,7 @@
 
 .slcn-inspection-register__next-reason {
   font-size: var(--text-fine);
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-inspection-register__error {
@@ -158,12 +158,12 @@
 }
 
 .slcn-inspection-register-step__lead {
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   font-size: var(--text-caption);
 }
 
 .slcn-inspection-register-step__hint {
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   font-size: var(--text-fine);
 }
 
@@ -232,7 +232,7 @@
 
 .slcn-inspection-register-area-result__desc {
   grid-column: 1;
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   font-size: var(--text-fine);
 }
 
@@ -342,7 +342,7 @@
   align-items: center;
   gap: var(--space-2);
   font-size: var(--text-fine);
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-inspection-register-tags__suggestions button {
@@ -590,7 +590,7 @@
 .slcn-inspection-register-answer__description {
   margin: 0;
   font-size: var(--text-fine);
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-inspection-register-answer__badge {
@@ -674,7 +674,7 @@
 
 .slcn-inspection-review-draft__status {
   margin: 0;
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   font-size: var(--text-fine);
   word-break: keep-all;
   text-wrap: pretty;
@@ -813,7 +813,7 @@
 .slcn-recommend-order__note {
   margin: 0;
   font-size: var(--text-caption);
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-recommend-order__body {

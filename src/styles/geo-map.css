@@ -26,7 +26,7 @@
   flex: 1 1 auto;
   min-width: 0;
   font-size: var(--text-caption);
-  color: var(--color-ink-muted);
+  color: var(--color-body-muted);
 }
 
 .slcn-visit-route__toggle {
@@ -85,7 +85,7 @@
 .slcn-visit-route__empty {
   margin: 0;
   font-size: var(--text-caption);
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-route-map {
@@ -110,7 +110,7 @@
 
 .slcn-route-map__attribution {
   font-size: var(--text-caption);
-  color: var(--color-ink-muted);
+  color: var(--color-body-muted);
   text-align: end;
 }
 
@@ -210,5 +210,5 @@
 .slcn-visit-route__notice {
   margin: 0;
   font-size: var(--text-caption);
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
 }

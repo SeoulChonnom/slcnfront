@@ -429,7 +429,7 @@
 
 .slcn-profile-verify-form__description {
   margin: 0 0 20px;
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   font-size: var(--text-caption);
   line-height: 1.6;
 }
@@ -618,7 +618,7 @@
 
 .slcn-profile-edit-form__intro p {
   margin: 0 0 20px;
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   font-size: var(--text-caption);
 }
 
@@ -727,7 +727,7 @@
 
 .slcn-profile-image-editor__helper {
   margin: 9px 0 0;
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   font-size: var(--text-fine);
 }
 
@@ -739,7 +739,7 @@
 }
 
 .slcn-profile-image-editor__uploading {
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-profile-image-editor__error {
@@ -801,7 +801,7 @@
 
 .slcn-profile-edit-card__helper {
   margin: 8px 0 0;
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   font-size: var(--text-fine);
 }
 

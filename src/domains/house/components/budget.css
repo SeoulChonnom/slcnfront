@@ -63,7 +63,7 @@
 }
 .slcn-house .field__hint {
   font-size: var(--text-fine);
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
 }
 .slcn-house .field__error {
   font-size: var(--text-fine);
@@ -115,7 +115,7 @@
 .slcn-house .result-hero__label {
   display: block;
   font-size: var(--text-caption);
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   margin-bottom: 2px;
 }
 .slcn-house .result-hero__value {
@@ -132,7 +132,7 @@
 .slcn-house .result-hero__note {
   margin-left: auto;
   font-size: var(--text-caption);
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   max-width: 17rem;
   text-align: right;
 }
@@ -286,21 +286,21 @@
   justify-content: space-between;
 }
 .slcn-house .funds__breakdown dt {
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
 }
 .slcn-house .funds__breakdown dd {
   font-weight: var(--weight-strong);
 }
 .slcn-house .rate-note {
   font-size: var(--text-caption);
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
 }
 .slcn-house .rate-note strong {
   color: var(--color-body);
 }
 .slcn-house .policy-line {
   font-size: var(--text-fine);
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
 }
 
 /* ── 탐색 범위 띠 → 지도 필터로 이어지는 대표 순간 ─────────────────── */

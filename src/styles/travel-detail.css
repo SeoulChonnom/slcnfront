@@ -74,7 +74,7 @@
 .slcn-travel-detail__back {
   border: 0;
   background: transparent;
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-travel-detail__back:hover {
@@ -174,7 +174,7 @@
 
 .slcn-travel-detail__dates {
   font-size: var(--text-caption);
-  color: var(--color-ink-muted);
+  color: var(--color-body-muted);
 }
 
 .slcn-travel-detail__title {
@@ -188,7 +188,7 @@
 .slcn-travel-detail__one-line {
   margin: 0;
   font-size: var(--text-body-lg);
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
 }
 
 /* ── Sections ────────────────────────────────────────────────────────────── */
@@ -232,7 +232,7 @@
   border: 1px dashed var(--color-hairline);
   border-radius: var(--radius-md);
   background: var(--color-canvas);
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
   font-size: var(--text-body);
   text-align: center;
 }
@@ -275,7 +275,7 @@
 .slcn-travel-day__rail-date {
   font-size: var(--text-fine);
   line-height: 1.4;
-  color: var(--color-ink-muted);
+  color: var(--color-body-muted);
 }
 
 .slcn-travel-day__body {
@@ -295,7 +295,7 @@
 .slcn-travel-day__memo {
   margin: 0;
   font-size: var(--text-body);
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-travel-day__places {
@@ -310,7 +310,7 @@
 .slcn-travel-day__no-place {
   margin: 0;
   font-size: var(--text-caption);
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
 }
 
 /* ── Place rows ──────────────────────────────────────────────────────────── */
@@ -361,7 +361,7 @@
   padding: 0.15rem 0.55rem;
   border-radius: var(--radius-pill);
   background: var(--color-surface-muted);
-  color: var(--color-ink-muted);
+  color: var(--color-body-muted);
   font-size: var(--text-fine);
   font-weight: var(--weight-strong);
 }
@@ -369,7 +369,7 @@
 .slcn-travel-place__memo {
   margin: 0;
   font-size: var(--text-caption);
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-travel-place__photos {
@@ -413,7 +413,7 @@
   border: 1px solid var(--color-hairline);
   border-radius: var(--radius-pill);
   background: var(--color-canvas-pure);
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
   font-size: var(--text-nav);
   font-weight: var(--weight-strong);
   cursor: pointer;
@@ -499,7 +499,7 @@
   margin: 0;
   font-size: var(--text-nav);
   font-weight: var(--weight-strong);
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-travel-review__card-text {

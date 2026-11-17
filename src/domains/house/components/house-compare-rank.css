@@ -66,7 +66,7 @@
 .slcn-house .house-tray__lead {
   margin: 0;
   padding-bottom: 12px;
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   font-size: 13px;
 }
 .slcn-house .house-compare-slot {
@@ -126,7 +126,7 @@
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   font: inherit;
 }
 .slcn-house .house-compare-area button[aria-pressed="true"] {
@@ -139,7 +139,7 @@
   align-content: center;
   text-align: center;
   border-style: dashed;
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   background: transparent;
   font-size: 13px;
 }
@@ -178,7 +178,7 @@
 .slcn-house .house-compare-table tbody th {
   font-size: 13px;
   font-weight: 600;
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
 }
 .slcn-house .house-compare-table tbody tr:last-child th,
 .slcn-house .house-compare-table tbody tr:last-child td {
@@ -231,7 +231,7 @@
   margin: 16px 0;
   padding: 40px 20px;
   text-align: center;
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   border-radius: 12px;
   background: var(--color-surface-muted);
 }
@@ -249,7 +249,7 @@
   border: 0;
   border-bottom: 3px solid transparent;
   background: transparent;
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   font: inherit;
   font-weight: 600;
 }
@@ -273,7 +273,7 @@
 .slcn-house .house-ranking-head {
   padding: 0 16px 8px;
   font-size: 12px;
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
 }
 .slcn-house .house-ranking-head > :nth-child(5) {
   text-align: right;
@@ -346,7 +346,7 @@
   padding: 16px 16px 0;
   border-top: 1px solid var(--color-border);
   font-size: 13px;
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
 }
 .slcn-house .house-ranking-foot strong {
   color: var(--color-body);

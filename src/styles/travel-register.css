@@ -62,7 +62,7 @@ slcn-travel-day-editor
   background: transparent;
   font-size: var(--text-caption);
   font-weight: var(--weight-body);
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
   cursor: pointer;
   transition: color var(--duration-fast) ease;
   width: fit-content;
@@ -93,7 +93,7 @@ slcn-travel-day-editor
 
 .slcn-travel-register-section__subtitle {
   font-size: var(--text-caption);
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
   margin: 0.25rem 0 0;
   line-height: 1.5;
 }
@@ -140,7 +140,7 @@ slcn-travel-day-editor
 .slcn-travel-register-form__draft-text {
   flex: 1 1 14rem;
   margin: 0;
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   font-size: var(--text-nav);
   line-height: 1.5;
   word-break: keep-all;
@@ -169,7 +169,7 @@ slcn-travel-day-editor
 
 .slcn-travel-register-form__draft-actions
   .slcn-travel-register-form__draft-discard {
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   font-weight: var(--weight-body);
 }
 
@@ -247,7 +247,7 @@ slcn-travel-day-editor
   right: 0.875rem;
   top: 50%;
   transform: translateY(-50%);
-  color: var(--color-ink-muted);
+  color: var(--color-body-muted);
   pointer-events: none;
   display: flex;
   align-items: center;
@@ -305,7 +305,7 @@ slcn-travel-day-editor
 
 .slcn-travel-register-form__duration-helper {
   font-size: var(--text-fine);
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
   line-height: 1.4;
 }
 
@@ -413,7 +413,7 @@ slcn-travel-day-editor
 
 .slcn-travel-register-form__section-sub {
   font-size: var(--text-nav);
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
   margin: 0;
   line-height: 1.5;
 }
@@ -432,7 +432,7 @@ slcn-travel-day-editor
 
 .slcn-travel-register-form__days-hint {
   font-size: var(--text-caption);
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
   text-align: center;
   padding: 1.5rem;
   border: 1px dashed var(--color-hairline);
@@ -481,7 +481,7 @@ slcn-travel-day-editor
   padding: 0;
   border: none;
   background: transparent;
-  color: var(--color-ink-muted);
+  color: var(--color-body-muted);
   font-size: var(--text-body-lg);
   line-height: 1;
   cursor: pointer;
@@ -585,7 +585,7 @@ slcn-travel-day-editor
 .slcn-travel-day-editor__date {
   font-size: var(--text-caption);
   font-weight: var(--weight-body);
-  color: var(--color-ink-muted);
+  color: var(--color-body-muted);
 }
 
 /* ── Place rows ───────────────────────────────────────────── */
@@ -616,7 +616,7 @@ slcn-travel-day-editor
   height: 1.5rem;
   border-radius: var(--radius-full);
   background: var(--color-surface-soft);
-  color: var(--color-ink-muted);
+  color: var(--color-body-muted);
   font-size: var(--text-fine);
   font-weight: var(--weight-strong);
   display: flex;
@@ -656,7 +656,7 @@ slcn-travel-day-editor
   border: 1px solid var(--color-hairline);
   border-radius: var(--radius-full);
   background: transparent;
-  color: var(--color-ink-muted);
+  color: var(--color-body-muted);
   font-size: var(--text-body-lg);
   line-height: 1;
   cursor: pointer;
@@ -694,7 +694,7 @@ slcn-travel-day-editor
   border: 1px solid var(--color-hairline);
   border-radius: var(--radius-pill);
   background: var(--color-surface-pearl);
-  color: var(--color-ink-muted);
+  color: var(--color-body-muted);
   font-size: var(--text-fine);
   font-weight: var(--weight-strong);
   cursor: pointer;

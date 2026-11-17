@@ -158,7 +158,7 @@
 
 .slcn-field__input::placeholder,
 .slcn-field__textarea::placeholder {
-  color: var(--color-ink-soft);
+  color: var(--color-body-muted);
 }
 
 .slcn-field__message {
@@ -168,7 +168,7 @@
 }
 
 .slcn-field__message[data-kind="hint"] {
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-field__message[data-kind="error"] {
@@ -492,7 +492,7 @@ input[type="number"]::-webkit-inner-spin-button {
   font-size: var(--text-caption);
   line-height: 1.7;
   text-align: center;
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
   /* Korean breaks per syllable by default, so a dialog that names what is
      about to be lost split "브라우저" across two lines. Wrap between words. */
   word-break: keep-all;
@@ -650,7 +650,7 @@ input[type="number"]::-webkit-inner-spin-button {
   /* Off-state is carried by the dropped fill, not by dimming the label:
      opacity below ~0.7 pushes this text under 4.5:1. */
   background: transparent;
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-calendar-toolbar__chip-dot {
@@ -839,7 +839,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 .slcn-calendar-modal__notice {
   margin: 0;
   font-size: var(--text-caption);
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-calendar-modal__field {
@@ -864,7 +864,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   background: var(--color-canvas-pure);
   font-size: var(--text-nav);
   font-weight: var(--weight-strong);
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
   cursor: pointer;
   transition:
     border-color 0.15s ease,
@@ -1105,7 +1105,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   background: transparent;
   font-size: var(--text-nav);
   font-weight: var(--weight-body);
-  color: var(--color-ink-muted);
+  color: var(--color-body-muted);
   letter-spacing: 0.02em;
   outline: none;
 }
@@ -1142,7 +1142,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 }
 
 .slcn-calendar-manage-modal__toggle--sub:where(:has(input:disabled)) span {
-  color: var(--color-ink-muted);
+  color: var(--color-body-muted);
 }
 
 .slcn-route-page__title {
@@ -1154,7 +1154,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 .slcn-route-page__description {
   margin-top: 0.5rem;
   max-width: 42rem;
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-shell-desktop {
@@ -1238,7 +1238,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   font-weight: var(--weight-body);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-route-page__actions,
@@ -1292,7 +1292,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   border: none;
   border-radius: var(--radius-pill);
   background: transparent;
-  color: var(--color-ink-soft);
+  color: var(--color-body-muted);
   font-size: var(--text-body-lg);
   line-height: 1;
   transition:
@@ -1440,7 +1440,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 
 .slcn-trip-list-section__no-result-desc {
   margin: 0;
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   font-size: var(--text-caption);
 }
 
@@ -1526,7 +1526,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 .slcn-trip-card__desc {
   margin: 0 0 0.25rem;
   font-size: var(--text-nav);
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   line-height: 1.55;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -1569,7 +1569,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 .slcn-trip-quiz-modal .slcn-modal__description {
   margin-top: 0.35rem;
   font-size: var(--text-nav);
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-trip-quiz-modal__question {
@@ -1632,7 +1632,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   flex: none;
   margin-inline-end: auto;
   padding: 0 var(--space-3);
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   font-size: var(--text-caption);
   font-weight: var(--weight-strong);
 }
@@ -1660,7 +1660,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 .slcn-trip-register-wizard__draft-text {
   flex: 1 1 14rem;
   margin: 0;
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   font-size: var(--text-nav);
   line-height: 1.5;
   word-break: keep-all;
@@ -1697,7 +1697,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
    equal twin of the action that keeps it. */
 .slcn-trip-register-wizard__draft-actions
   .slcn-trip-register-wizard__draft-discard {
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   font-weight: var(--weight-body);
 }
 
@@ -1771,7 +1771,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 .slcn-trip-quiz-modal__note-state {
   font-size: var(--text-caption);
   font-weight: var(--weight-strong);
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-trip-quiz-modal__note-title {
@@ -1877,7 +1877,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 .slcn-trip-detail-section__drive-copy {
   margin-top: 0.25rem;
   font-size: var(--text-caption);
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-trip-register-wizard__step-indicator {
@@ -1908,7 +1908,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   background: var(--color-canvas-pure);
   font-size: var(--text-caption);
   font-weight: var(--weight-strong);
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
 }
 
 /* Connector line drawn inside the flex gap, so the three pills read as one
@@ -1986,7 +1986,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 .slcn-trip-register-step__hint,
 .slcn-trip-register-step__file-name {
   margin: 0;
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   font-size: var(--text-nav);
   word-break: keep-all;
   text-wrap: pretty;
@@ -2064,7 +2064,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   justify-content: center;
   padding: 2rem;
   text-align: center;
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-radio-group-field {
@@ -2134,7 +2134,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   display: block;
   margin-top: 0.25rem;
   font-size: var(--text-caption);
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
 }
 
 /* Matches the removed Tailwind `mt-1` utility that used to sit on the
@@ -2215,7 +2215,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 .slcn-error-state__description {
   max-width: 28rem;
   margin: 0.75rem auto 0;
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-empty-state__action,
@@ -2286,7 +2286,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 
 .slcn-file-dropzone__hint {
   font-size: var(--text-nav);
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
 }
 
 /* Drag feedback: the drop target has to say it is armed, or a drag that
@@ -2507,7 +2507,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 }
 
 .slcn-trip-register-wizard .slcn-file-dropzone__hint {
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-trip-register-wizard .slcn-radio-group--inline .slcn-radio-group__option {
@@ -2581,7 +2581,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   margin-top: 0.875rem;
   font-size: var(--text-body);
   line-height: 1.5;
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-shoes-catalog-page__brand-nav {
@@ -2600,7 +2600,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   background: var(--color-surface);
   font-size: var(--text-caption);
   font-weight: var(--weight-strong);
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   text-decoration: none;
 }
 
@@ -2629,7 +2629,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   margin: 0;
   font-size: var(--text-nav);
   line-height: 1.6;
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-shoes-brand-section {
@@ -2681,7 +2681,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   margin-top: 0;
   font-size: var(--text-caption);
   line-height: 1.5;
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-shoe-detail-page__reviews-title {
@@ -2763,7 +2763,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 .slcn-shoe-card__desc {
   font-size: var(--text-nav);
   line-height: 1.5;
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-shoe-card__footer {
@@ -2803,7 +2803,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   gap: 0.375rem;
   font-size: var(--text-caption);
   font-weight: var(--weight-strong);
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   text-decoration: none;
 }
 
@@ -2820,7 +2820,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   border-radius: var(--radius-md);
   padding: 0.8125rem 1.125rem;
   font-size: var(--text-nav);
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-shoe-detail-page__fallback {
@@ -2967,7 +2967,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   justify-content: center;
   min-height: 14rem;
   font-size: var(--text-body);
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
 }
 
 /* Theme choice. Three options in one row: the group reads as a single
@@ -2997,7 +2997,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   border: 0;
   border-radius: var(--radius-md);
   background: transparent;
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   font-family: inherit;
   font-size: var(--text-caption);
   font-weight: var(--weight-body);
@@ -3297,7 +3297,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 .slcn-home__empty-travels p,
 .slcn-home__full-error p {
   margin: var(--space-3) 0 0;
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   line-height: 1.6;
 }
 
@@ -3514,7 +3514,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 
 .slcn-home__zero-result p {
   margin: 0;
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-home__zero-result button {
@@ -3597,7 +3597,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 .slcn-home__secondary-empty,
 .slcn-home__source-error {
   margin: var(--space-4) 0 0;
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   font-size: var(--text-caption);
   line-height: 1.6;
 }
@@ -3675,7 +3675,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   font-size: var(--text-nav);
   text-decoration: underline;
   text-decoration-color: var(--color-border-strong);

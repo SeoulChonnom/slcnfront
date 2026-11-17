@@ -38,7 +38,7 @@ Travel List — slcn-travel-list-section & slcn-travel-card
   border-bottom: 1px solid var(--color-border);
   font-size: var(--text-lead);
   font-weight: var(--weight-strong);
-  color: var(--color-ink-muted);
+  color: var(--color-body-muted);
   letter-spacing: -0.01em;
 }
 
@@ -166,7 +166,7 @@ Travel List — slcn-travel-list-section & slcn-travel-card
 
 .slcn-travel-card__date-range {
   font-size: var(--text-nav);
-  color: var(--color-ink-muted);
+  color: var(--color-body-muted);
   line-height: 1.5;
 }
 
@@ -188,7 +188,7 @@ Travel List — slcn-travel-list-section & slcn-travel-card
 .slcn-travel-card__desc {
   margin: 0;
   font-size: var(--text-caption);
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
   line-height: 1.55;
   display: -webkit-box;
   -webkit-line-clamp: 1;

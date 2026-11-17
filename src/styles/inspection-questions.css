@@ -25,7 +25,7 @@
 .slcn-inspection-questions-section__subtitle {
   margin-top: var(--space-2);
   max-width: var(--fr-measure);
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   font-size: var(--text-caption);
   word-break: keep-all;
 }
@@ -49,7 +49,7 @@
   gap: var(--space-4);
   padding: var(--fr-block) 0;
   border-top: 1px solid var(--color-hairline);
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   font-size: var(--text-body);
   word-break: keep-all;
 }
@@ -57,7 +57,7 @@
 .slcn-inspection-questions-section__hint {
   margin-bottom: var(--space-4);
   max-width: var(--fr-measure);
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   font-size: var(--text-caption);
   word-break: keep-all;
 }
@@ -170,7 +170,7 @@
 }
 
 .slcn-inspection-qcat__link[data-tone="quiet"] {
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   font-weight: var(--weight-body);
 }
 
@@ -236,7 +236,7 @@
   gap: var(--space-2) var(--space-3);
   margin-bottom: var(--space-3);
   max-width: var(--fr-measure);
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   font-size: var(--text-caption);
   word-break: keep-all;
 }
@@ -250,7 +250,7 @@
   padding: var(--space-5);
   border: 1px dashed var(--color-border-strong);
   border-radius: var(--radius-md);
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   font-size: var(--text-caption);
 }
 
@@ -309,7 +309,7 @@
 }
 
 .slcn-inspection-qcat-create__hint {
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   font-size: var(--text-fine);
   word-break: keep-all;
 }
@@ -396,7 +396,7 @@
   align-items: center;
   gap: var(--space-2) var(--space-3);
   min-height: 2.75rem;
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   font-size: var(--text-caption);
   font-weight: var(--weight-strong);
   list-style: none;
@@ -436,7 +436,7 @@
   grid-template-columns: 2.75rem minmax(0, 1fr) 6.5rem 4.5rem 7rem 5.5rem;
   gap: var(--space-4);
   padding: 0 0 var(--space-2);
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   font-size: var(--text-fine);
 }
 
@@ -667,7 +667,7 @@
 
 .slcn-inspection-qversions__error {
   margin-top: var(--space-2);
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   font-size: var(--text-fine);
 }
 
@@ -734,7 +734,7 @@
   padding: 0;
   border: none;
   background: transparent;
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   font-size: var(--text-caption);
   text-decoration: underline;
   text-underline-offset: 2px;

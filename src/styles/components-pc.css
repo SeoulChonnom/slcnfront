@@ -61,7 +61,7 @@
 .slcn-desktop-header__nav-link {
   font-size: var(--text-body);
   font-weight: var(--weight-strong);
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   background: transparent;
   padding: 0.5rem 0.875rem;
   border-radius: var(--radius-pill);

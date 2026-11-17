@@ -6,6 +6,12 @@
 
   --color-ink: #1b1b1b;
   --color-body: #1b1b1b;
+  /* Text tiers (DESIGN.md section 3): --color-body is Primary, then
+     Secondary for sentence-length text (descriptions, hints, read-only
+     labels, inactive navigation) and Muted for one-line metadata (dates,
+     counts, units, captions, placeholders). Each clears 4.5:1 on canvas,
+     white, soft-pink, and surface-muted. */
+  --color-body-secondary: #544c50;
   --color-body-muted: #6f666a;
   /* Seoul Pink darkened until label text clears 4.5:1 on paper, pearl, and
      soft-pink surfaces alike. Use this for accent TEXT; --color-primary stays
@@ -22,7 +28,8 @@
      and §13 for the source discussion. */
   --color-focus-ring: var(--color-accent-muted);
   --color-body-on-dark: #ffffff;
-  --color-body-muted-on-dark: #d8ced2;
+  --color-body-secondary-on-dark: #bdb3b7;
+  --color-body-muted-on-dark: #989094;
 
   --color-canvas: #fff8f8;
   --color-canvas-pure: #ffffff;
@@ -129,8 +136,6 @@
   --color-brand-pink-strong: #ff7fb8;
   --color-brand-pink-soft: #ffe8ef;
   --color-surface: #ffffff;
-  --color-ink-muted: #6f666a;
-  --color-ink-soft: #6f666a;
 
   /* Semantic. Each state is a verified fill + on-fill text + subtle
      surface (light tint) + on-surface text triad, checked against WCAG
@@ -268,12 +273,14 @@
   --color-surface-muted: #211d20;
   --color-surface: #242124;
 
-  /* Text. Ink and paper trade places. */
+  /* Text. Ink and paper trade places. Secondary and Muted step down from
+     white so title, description, and caption read as three levels; Muted
+     (#989094) clears 4.5:1 on the four plain surfaces above only, so text on
+     a tinted wash must be Secondary or brighter. */
   --color-ink: #ffffff;
   --color-body: #ffffff;
-  --color-body-muted: #d8ced2;
-  --color-ink-muted: #d8ced2;
-  --color-ink-soft: #d8ced2;
+  --color-body-secondary: #bdb3b7;
+  --color-body-muted: #989094;
   --color-on-dark: #ffffff;
 
   /* Seoul Pink needs no darkening on ink: it measures 7.80/8.35/9.03:1 on

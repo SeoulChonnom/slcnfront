@@ -39,7 +39,7 @@
 
 .slcn-inspection-area-list__subline {
   margin-top: var(--space-2);
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   font-size: var(--text-caption);
 }
 
@@ -109,7 +109,7 @@
   cursor: pointer;
   background: var(--color-canvas-pure);
   border: 1px solid var(--color-border-strong);
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   font-size: var(--text-caption);
   white-space: nowrap;
   transition: border-color var(--duration-fast) var(--easing-standard);
@@ -258,7 +258,7 @@
 .slcn-inspection-area-row__desc {
   margin-top: 0.1875rem;
   font-size: var(--text-caption);
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-inspection-area-row__quote {
@@ -269,7 +269,7 @@
 }
 
 .slcn-inspection-area-row__quote--empty {
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-inspection-area-row__tags {
@@ -306,7 +306,7 @@
 .slcn-inspection-area-row__top-label {
   display: block;
   font-size: var(--text-fine);
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-inspection-area-row__top-complex {
