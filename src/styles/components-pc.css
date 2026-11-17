@@ -44,7 +44,7 @@
 }
 
 .slcn-desktop-header__brand-name {
-  font-size: var(--text-lead);
+  font-size: var(--text-body);
   font-weight: var(--weight-strong);
   letter-spacing: -0.01em;
 }
@@ -87,7 +87,7 @@
   align-items: center;
   justify-content: center;
   font-weight: var(--weight-strong);
-  font-size: var(--text-nav);
+  font-size: var(--text-caption);
   color: var(--color-accent-muted);
 }
 
@@ -129,7 +129,7 @@
 }
 
 .slcn-footer__caption {
-  font-size: var(--text-nav);
+  font-size: var(--text-fine);
   font-weight: var(--weight-body);
   color: var(--color-body-muted);
 }
@@ -171,7 +171,7 @@
 
 .slcn-home--main .slcn-home__search {
   gap: var(--space-1);
-  font-size: 0.6875rem;
+  font-size: var(--text-caption);
 }
 
 .slcn-home--main .slcn-home__search > span {

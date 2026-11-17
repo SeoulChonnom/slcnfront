@@ -40,6 +40,13 @@ select {
   font: inherit;
 }
 
+/* Browsers render these at 700; only the 400 and 600 files are loaded. */
+strong,
+b,
+th {
+  font-weight: var(--weight-strong);
+}
+
 img,
 svg {
   display: block;

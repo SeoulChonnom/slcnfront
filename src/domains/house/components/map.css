@@ -30,14 +30,14 @@
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-pill);
   background: var(--color-surface-soft);
-  font-size: var(--text-nav);
-  font-weight: 600;
+  font-size: var(--text-caption);
+  font-weight: var(--weight-strong);
   font-variant-numeric: tabular-nums;
 }
 .slcn-house .house-map-filter small {
   font-size: var(--text-fine);
   color: var(--color-body-muted);
-  font-weight: 400;
+  font-weight: var(--weight-body);
 }
 .slcn-house .house-find-grid {
   display: grid;
@@ -66,8 +66,8 @@
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-pill);
   background: var(--color-canvas-pure);
-  font-size: var(--text-fine);
-  font-weight: 600;
+  font-size: var(--text-caption);
+  font-weight: var(--weight-strong);
 }
 .slcn-house .house-map__controls {
   position: absolute;
@@ -86,7 +86,7 @@
   border: 0;
   background: transparent;
   font: inherit;
-  font-size: var(--text-display-sm);
+  font-size: var(--text-tagline);
   cursor: pointer;
   color: var(--color-ink);
 }
@@ -131,8 +131,8 @@
   border: 1px solid var(--color-ink);
   border-radius: var(--radius-sm);
   font: inherit;
-  font-size: var(--text-nav);
-  font-weight: 700;
+  font-size: var(--text-fine);
+  font-weight: var(--weight-strong);
   font-variant-numeric: tabular-nums;
   cursor: pointer;
   white-space: nowrap;
@@ -178,7 +178,7 @@
   border-top: 1px solid var(--color-border);
 }
 .slcn-house .house-map-fallback strong {
-  font-size: var(--text-lead);
+  font-size: var(--text-body);
 }
 .slcn-house .house-map-fallback p {
   margin-top: 8px;
@@ -216,7 +216,7 @@
   border-bottom: 1px solid var(--color-border);
 }
 .slcn-house .house-candidates__head strong {
-  font-size: var(--text-lead);
+  font-size: var(--text-body);
   font-variant-numeric: tabular-nums;
 }
 .slcn-house .house-candidates__body {
@@ -258,7 +258,7 @@
 }
 .slcn-house .house-summary-list strong {
   white-space: nowrap;
-  font-size: var(--text-nav);
+  font-size: var(--text-caption);
   font-variant-numeric: tabular-nums;
 }
 .slcn-house .house-summary-list strong span {
@@ -291,18 +291,18 @@
 }
 .slcn-house .house-candidate__name {
   font-size: var(--text-body);
-  font-weight: 600;
+  font-weight: var(--weight-strong);
   min-width: 0;
 }
 .slcn-house .house-candidate__name small {
   display: block;
   color: var(--color-body-muted);
   font-size: var(--text-fine);
-  font-weight: 400;
+  font-weight: var(--weight-body);
 }
 .slcn-house .house-candidate__price {
-  font-size: var(--text-lead);
-  font-weight: 700;
+  font-size: var(--text-body);
+  font-weight: var(--weight-strong);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
@@ -316,12 +316,12 @@
 .slcn-house .house-candidate__add {
   padding: 0 10px;
   min-height: 36px;
-  font-size: var(--text-fine);
+  font-size: var(--text-caption);
 }
 .slcn-house .house-candidates__limit {
   margin: 0;
   padding: 12px 16px;
-  font-size: var(--text-fine);
+  font-size: var(--text-caption);
   line-height: 1.6;
   border-top: 1px solid var(--color-border);
   color: var(--color-body-secondary);
@@ -357,7 +357,8 @@
   gap: 8px;
 }
 .slcn-house .house-info-card h3 {
-  font-size: var(--text-lead);
+  font-size: var(--text-body);
+  font-weight: var(--weight-strong);
   margin: 0 0 4px;
 }
 .slcn-house .house-info-card p {
@@ -373,19 +374,19 @@
   background: transparent;
   color: var(--color-ink);
   font: inherit;
-  font-size: var(--text-display-sm);
+  font-size: var(--text-tagline);
   cursor: pointer;
 }
 .slcn-house .house-info-card__price {
   font-size: var(--text-display-md);
-  font-weight: 700;
+  font-weight: var(--weight-strong);
   font-variant-numeric: tabular-nums;
 }
 .slcn-house .house-info-card__facts {
   display: grid;
   gap: 4px;
   margin: 0;
-  font-size: var(--text-fine);
+  font-size: var(--text-caption);
 }
 .slcn-house .house-info-card__facts div {
   display: flex;
@@ -408,7 +409,7 @@
   background: var(--color-ink);
   color: var(--color-canvas-pure);
   transform: translateX(-50%);
-  font-size: var(--text-nav);
+  font-size: var(--text-caption);
 }
 @media (max-width: 1100px) {
   .slcn-house .house-find-grid {
@@ -424,7 +425,7 @@
     gap: 8px;
   }
   .slcn-house .house-map-filter {
-    font-size: var(--text-fine);
+    font-size: var(--text-caption);
     gap: 8px;
   }
   .slcn-house .house-map-filter small {
@@ -461,7 +462,7 @@
     font-size: var(--text-display-md);
   }
   .slcn-house .house-info-card__facts {
-    font-size: var(--text-fine);
+    font-size: var(--text-caption);
   }
   .slcn-house .house-candidates {
     position: relative;
@@ -514,7 +515,7 @@
     padding: 16px 0;
   }
   .slcn-house .house-map-fallback strong {
-    font-size: var(--text-lead);
+    font-size: var(--text-body);
   }
   .slcn-house .house-candidate-list li {
     gap: 8px;
@@ -527,6 +528,6 @@
     font-size: var(--text-caption);
   }
   .slcn-house .house-candidate__price {
-    font-size: var(--text-body-lg);
+    font-size: var(--text-body);
   }
 }

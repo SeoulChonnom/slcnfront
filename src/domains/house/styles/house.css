@@ -252,7 +252,7 @@
   margin-bottom: var(--space-5);
 }
 .slcn-house .house-section__title {
-  font-size: var(--text-display-sm);
+  font-size: var(--text-tagline);
   font-weight: var(--weight-strong);
   letter-spacing: -0.01em;
   line-height: 1.25;
@@ -263,7 +263,7 @@
   color: var(--color-body-secondary);
 }
 .slcn-house .house-fine {
-  font-size: var(--text-fine);
+  font-size: var(--text-caption);
   color: var(--color-body-secondary);
 }
 .slcn-house .house-tag {
@@ -304,7 +304,7 @@
 }
 .slcn-house .house-disclaimer p + p {
   margin-top: var(--space-2);
-  font-size: var(--text-fine);
+  font-size: var(--text-caption);
   color: var(--color-body-secondary);
 }
 
@@ -336,14 +336,14 @@
     height: auto;
     overflow: visible;
     clip-path: none;
-    font-size: var(--text-lead);
+    font-size: var(--text-body);
     font-weight: var(--weight-strong);
   }
   .slcn-house .house-copy {
     grid-column: 3;
     grid-row: 1;
     padding-inline: var(--space-3);
-    font-size: var(--text-nav);
+    font-size: var(--text-caption);
   }
   .slcn-house .house-header__area {
     grid-column: 1 / -1;
@@ -368,7 +368,7 @@
     gap: 0;
   }
   .slcn-house .house-anchor-nav button {
-    font-size: var(--text-nav);
+    font-size: var(--text-caption);
     padding-inline: var(--space-3);
   }
   .slcn-house .house-asof .house-wrap {
@@ -385,10 +385,10 @@
     margin-bottom: var(--space-4);
   }
   .slcn-house .house-section__title {
-    font-size: var(--text-lead);
+    font-size: var(--text-tagline);
   }
   .slcn-house .house-section__desc {
-    font-size: var(--text-nav);
+    font-size: var(--text-caption);
   }
   .slcn-house .house-notice {
     bottom: calc(96px + env(safe-area-inset-bottom));

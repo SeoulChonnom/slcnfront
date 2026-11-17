@@ -47,7 +47,7 @@
   border: 0;
   background: transparent;
   outline: 0;
-  font-size: var(--text-body-lg);
+  font-size: var(--text-body);
   font-variant-numeric: tabular-nums;
   text-align: right;
   padding: 0;
@@ -62,11 +62,11 @@
   white-space: nowrap;
 }
 .slcn-house .field__hint {
-  font-size: var(--text-fine);
+  font-size: var(--text-caption);
   color: var(--color-body-secondary);
 }
 .slcn-house .field__error {
-  font-size: var(--text-fine);
+  font-size: var(--text-caption);
   color: var(--color-error);
 }
 .slcn-house .field.is-error .field__control {
@@ -119,13 +119,13 @@
   margin-bottom: 2px;
 }
 .slcn-house .result-hero__value {
-  font-size: 4rem;
+  font-size: var(--text-display-xl);
   line-height: 1;
   font-weight: var(--weight-strong);
   letter-spacing: -0.03em;
 }
 .slcn-house .result-hero__value small {
-  font-size: 1.75rem;
+  font-size: var(--text-display-md);
   letter-spacing: -0.01em;
   margin-left: 2px;
 }
@@ -176,7 +176,7 @@
 .slcn-house .verdict .rule {
   display: block;
   color: var(--color-body-muted);
-  font-size: var(--text-fine);
+  font-size: var(--text-caption);
   line-height: 1.2;
 }
 .slcn-house .verdict tbody th {
@@ -299,7 +299,7 @@
   color: var(--color-body);
 }
 .slcn-house .policy-line {
-  font-size: var(--text-fine);
+  font-size: var(--text-caption);
   color: var(--color-body-secondary);
 }
 
@@ -320,7 +320,7 @@
   font-weight: var(--weight-strong);
 }
 .slcn-house .range-band__value {
-  font-size: var(--text-display-sm);
+  font-size: var(--text-tagline);
   font-weight: var(--weight-strong);
   line-height: 1.2;
   letter-spacing: -0.01em;
@@ -477,7 +477,7 @@
     gap: 12px;
   }
   .slcn-house .range-band__value {
-    font-size: 24px;
+    font-size: var(--text-tagline);
   }
   .slcn-house .range-band__track {
     margin: 4px 28px 30px;

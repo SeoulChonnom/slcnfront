@@ -153,7 +153,7 @@
 
 .slcn-inspection-draft-badge__reason {
   margin: 0;
-  font-size: var(--text-fine);
+  font-size: var(--text-caption);
   color: var(--color-body-muted);
 }
 

@@ -130,7 +130,7 @@
 }
 
 .slcn-inspection-area-detail-rail__date {
-  font-size: var(--text-body-lg);
+  font-size: var(--text-body);
   font-weight: var(--weight-strong);
   font-variant-numeric: tabular-nums;
   color: var(--color-ink);
@@ -170,14 +170,14 @@
   border-radius: var(--radius-pill);
   background: none;
   color: var(--color-body-muted);
-  font-size: var(--text-fine);
+  font-size: var(--text-caption);
   white-space: nowrap;
   cursor: pointer;
 }
 
 .slcn-inspection-area-detail-rail__load-more-status {
   padding: var(--space-2) var(--space-4);
-  font-size: var(--text-fine);
+  font-size: var(--text-caption);
   color: var(--color-body-muted);
 }
 
@@ -211,7 +211,7 @@
 }
 
 .slcn-inspection-area-detail-panel__quote {
-  font-size: var(--text-display-sm);
+  font-size: var(--text-tagline);
   font-weight: var(--weight-strong);
   color: var(--color-ink);
   max-width: var(--fr-measure);
@@ -302,7 +302,7 @@
 }
 
 .slcn-inspection-area-detail-gallery-section__title {
-  font-size: var(--text-lead);
+  font-size: var(--text-tagline);
   font-weight: var(--weight-strong);
   margin: 0;
 }
@@ -342,7 +342,7 @@
 
 .slcn-inspection-area-detail-gallery__item figcaption {
   margin-top: var(--space-2);
-  font-size: var(--text-fine);
+  font-size: var(--text-caption);
   color: var(--color-body-muted);
 }
 
@@ -398,7 +398,7 @@
 }
 
 .slcn-inspection-area-detail-properties__title {
-  font-size: var(--text-lead);
+  font-size: var(--text-tagline);
   font-weight: var(--weight-strong);
   margin: 0;
 }
@@ -433,7 +433,7 @@
 }
 
 .slcn-inspection-area-detail-complex__name {
-  font-size: var(--text-body-lg);
+  font-size: var(--text-body);
   font-weight: var(--weight-strong);
   margin: 0;
 }
@@ -667,7 +667,7 @@
 }
 
 .slcn-inspection-area-detail__no-visit-title {
-  font-weight: 600;
+  font-weight: var(--weight-strong);
   color: var(--color-body);
 }
 

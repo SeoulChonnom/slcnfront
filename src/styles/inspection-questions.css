@@ -211,7 +211,7 @@
   border-radius: var(--radius-sm);
   background: var(--color-canvas-pure);
   color: var(--color-ink);
-  font-size: var(--text-lead);
+  font-size: var(--text-body);
   font-weight: var(--weight-strong);
 }
 
@@ -310,7 +310,7 @@
 
 .slcn-inspection-qcat-create__hint {
   color: var(--color-body-secondary);
-  font-size: var(--text-fine);
+  font-size: var(--text-caption);
   word-break: keep-all;
 }
 
@@ -341,7 +341,7 @@
 
 .slcn-inspection-qcat-order__name {
   color: var(--color-ink);
-  font-size: var(--text-body-lg);
+  font-size: var(--text-body);
   font-weight: var(--weight-strong);
   word-break: keep-all;
 }
@@ -419,7 +419,7 @@
 
 .slcn-inspection-qcat-archive__hint {
   font-weight: var(--weight-body);
-  font-size: var(--text-fine);
+  font-size: var(--text-caption);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -551,7 +551,7 @@
 .slcn-inspection-qrow__sub {
   margin-top: 0.1875rem;
   color: var(--color-body-muted);
-  font-size: var(--text-fine);
+  font-size: var(--text-caption);
 }
 
 .slcn-inspection-qrow__history-toggle {
@@ -560,7 +560,7 @@
   border: none;
   background: transparent;
   color: var(--color-accent-muted);
-  font-size: var(--text-fine);
+  font-size: var(--text-caption);
   font-weight: var(--weight-strong);
   cursor: pointer;
 }
@@ -619,7 +619,7 @@
   grid-column: 2 / -1;
   margin-top: var(--space-2);
   color: var(--color-error);
-  font-size: var(--text-fine);
+  font-size: var(--text-caption);
   font-weight: var(--weight-strong);
 }
 
@@ -668,7 +668,7 @@
 .slcn-inspection-qversions__error {
   margin-top: var(--space-2);
   color: var(--color-body-secondary);
-  font-size: var(--text-fine);
+  font-size: var(--text-caption);
 }
 
 /* ---- Loading skeleton — same grid shape as a real row, no spinner ---- */

@@ -175,31 +175,22 @@
   --weight-body: 400;
   --weight-strong: 600;
 
-  /* Type sizes, one token per distinct step on the DESIGN.md section 4 ramp.
-     The ramp was documented there in prose but had no implementation: every
-     font-size in the app was a literal, 234 of them across seven
-     stylesheets. Named for the step's primary role, so steps that share a
-     size collapse to one token -- body and body-strong are both 15px and
-     differ only in --weight-*, as do caption, caption-strong and
-     button-utility at 14px.
+  /* Type sizes: six steps, one token per distinct size (DESIGN.md section 4).
+     Hierarchy comes from size, weight and colour together, so two sizes never
+     sit a single pixel apart. Steps that share a size share a token and differ
+     only in --weight-*: body and body-strong at 16px, caption and
+     caption-strong at 14px.
 
-     Sizes are rem so they scale with the user's root font-size; the px
-     values below are what they resolve to at the 16px default and are the
-     numbers DESIGN.md quotes. --text-display-xl has no fixed-size consumer
-     today (it exists as the upper endpoint of the home hero's fluid clamp),
-     and is defined here so the ramp is complete rather than truncated at
-     its second step. */
+     Sizes are rem so they scale with the user's root font-size; the px values
+     below are what they resolve to at the 16px default. --text-display-xl is
+     the upper endpoint of the home hero's fluid clamp (the only fluid size,
+     clamp(1.75rem, 3.4vw, 2.5rem)) and the budget result figure. */
   --text-display-xl: 2.5rem; /* 40px */
-  --text-display-lg: 2.125rem; /* 34px */
-  --text-display-md: 1.75rem; /* 28px */
-  --text-display-sm: 1.5rem; /* 24px */
-  --text-tagline: 1.3125rem; /* 21px */
-  --text-lead: 1.125rem; /* 18px */
-  --text-body-lg: 1rem; /* 16px */
-  --text-body: 0.9375rem; /* 15px */
+  --text-display-md: 1.75rem; /* 28px: page title */
+  --text-tagline: 1.3125rem; /* 21px: section title */
+  --text-body: 1rem; /* 16px */
   --text-caption: 0.875rem; /* 14px */
-  --text-nav: 0.8125rem; /* 13px */
-  --text-fine: 0.75rem; /* 12px */
+  --text-fine: 0.75rem; /* 12px: date, count, unit, badge, tab label */
 
   /* Spacing */
   --space-1: 0.25rem;
