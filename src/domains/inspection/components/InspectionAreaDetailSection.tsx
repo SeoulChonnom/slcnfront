@@ -12,6 +12,10 @@ import {
   VisitRail,
 } from '@/domains/inspection/components/area-detail/VisitRail';
 import { useInspectionAreaDetail } from '@/domains/inspection/hooks/inspection-queries';
+import {
+  buildAreaCountParts,
+  formatAreaCountPart,
+} from '@/domains/inspection/utils/area-summary';
 import { formatVisitedAtDate } from '@/domains/inspection/utils/inspection-format';
 import {
   buildDeviceInspectionAreaListPath,
@@ -101,6 +105,18 @@ export function InspectionAreaDetailSection({
     propertyCount: visit.propertyCount,
   }));
 
+  const subline = [
+    area.description,
+    ...buildAreaCountParts(area, { includePlanned: true }).map(
+      formatAreaCountPart
+    ),
+    area.firstVisitedAt
+      ? `첫 임장 ${formatVisitedAtDate(area.firstVisitedAt)}`
+      : null,
+  ]
+    .filter(Boolean)
+    .join(' · ');
+
   return (
     <section className='slcn-inspection-area-detail' data-device={device}>
       <nav
@@ -115,18 +131,9 @@ export function InspectionAreaDetailSection({
       <div className='slcn-inspection-area-detail__head'>
         <div className='slcn-inspection-area-detail__head-text'>
           <h1 className='slcn-inspection-area-detail__title'>{area.name}</h1>
-          <p className='slcn-inspection-area-detail__subline'>
-            {[
-              area.description,
-              `임장 ${area.visitCount}회`,
-              `누적 매물 ${area.totalPropertyCount}건`,
-              area.firstVisitedAt
-                ? `첫 임장 ${formatVisitedAtDate(area.firstVisitedAt)}`
-                : null,
-            ]
-              .filter(Boolean)
-              .join(' · ')}
-          </p>
+          {subline ? (
+            <p className='slcn-inspection-area-detail__subline'>{subline}</p>
+          ) : null}
         </div>
         <div className='slcn-inspection-area-detail__head-actions'>
           <Button

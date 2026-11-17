@@ -1,10 +1,7 @@
 import { Link } from 'react-router-dom';
 import type { DeviceType } from '@/app/router/route-constants';
 import {
-  formatDraftReason,
-  formatFirstVisitedAt,
   formatPlannedVisitMetaline,
-  formatVisitedAtWeekday,
   pickTopPropertyView,
 } from '@/domains/inspection/components/area-list/format-area-row';
 import { InterestStars } from '@/domains/inspection/components/InterestStars';
@@ -13,42 +10,49 @@ import { TagChips } from '@/domains/inspection/components/TagChips';
 import { VisitPhaseBadge } from '@/domains/inspection/components/VisitPhaseBadge';
 import type { InspectionArea } from '@/domains/inspection/types';
 import {
-  formatPropertyName,
-  formatVisitedAtDate,
-  formatVisitedAtTime,
-} from '@/domains/inspection/utils/inspection-format';
+  type AreaCountPart,
+  buildAreaCountParts,
+} from '@/domains/inspection/utils/area-summary';
+import { formatVisitedAtDate } from '@/domains/inspection/utils/inspection-format';
+import {
+  formatPropertyTitle,
+  hasPropertyUnit,
+} from '@/domains/inspection/utils/property-title';
 import { getVisitPhase } from '@/domains/inspection/utils/visit-phase';
 import { buildAssetImageUrl } from '@/lib/api/asset-url';
 import { buildDeviceInspectionAreaDetailPath } from '@/lib/routing/route-builders';
 
 const MAX_THUMBNAILS = 2;
 
-function AreaVisitDots({ area }: { area: InspectionArea }) {
-  const count = area.visitCount;
+/**
+ * "다음 임장 11.20 외 1건" → { label: "다음 임장", value: "11.20 외 1건" }.
+ * The formatter's label is always the first two words.
+ */
+function splitPlannedVisit(phrase: string): AreaCountPart {
+  const [first, second, ...rest] = phrase.split(' ');
 
-  return (
-    <div className='slcn-inspection-area-row__visits'>
-      <span className='slcn-inspection-area-row__visits-count'>
-        {count}
-        <small>회</small>
-      </span>
-      {count > 0 ? (
-        <span
-          className='slcn-inspection-area-row__visits-dots'
-          aria-hidden='true'
-        >
-          {Array.from({ length: count }, (_, index) => (
-            <i key={`visit-dot-${index}`} data-latest={index === 0} />
-          ))}
-        </span>
-      ) : null}
-      {area.lastVisitedAt ? (
-        <span className='slcn-inspection-area-row__visits-last'>
-          최근 {formatVisitedAtDate(area.lastVisitedAt).slice(5)}
-        </span>
-      ) : null}
-    </div>
-  );
+  return { label: `${first} ${second}`, value: rest.join(' ') };
+}
+
+/**
+ * Metadata that follows the name, each figure with its own label so no line
+ * has to be guessed. Whatever the area does not have is left out, and a zero
+ * is never listed (DESIGN.md §8.16, The Absent Value Rule).
+ */
+function buildMetaItems(area: InspectionArea): AreaCountPart[] {
+  const counts = buildAreaCountParts(area);
+  const visits = counts.find((part) => part.label === '임장');
+  const others = counts.filter((part) => part.label !== '임장');
+  const planned = formatPlannedVisitMetaline(area, new Date());
+
+  return [
+    visits,
+    area.lastVisitedAt
+      ? { label: '최근 임장', value: formatVisitedAtDate(area.lastVisitedAt) }
+      : null,
+    planned ? splitPlannedVisit(planned) : null,
+    ...others,
+  ].filter((item): item is AreaCountPart => Boolean(item));
 }
 
 function AreaThumbnails({ area }: { area: InspectionArea }) {
@@ -69,11 +73,8 @@ function AreaThumbnails({ area }: { area: InspectionArea }) {
         />
       ))}
       {overflow > 0 ? (
-        <span
-          className='slcn-inspection-area-row__thumb slcn-inspection-area-row__thumb--more'
-          aria-hidden='true'
-        >
-          +{overflow}
+        <span className='slcn-inspection-area-row__thumbs-more'>
+          사진 {overflow}장 더
         </span>
       ) : null}
     </div>
@@ -83,70 +84,31 @@ function AreaThumbnails({ area }: { area: InspectionArea }) {
 function AreaTopProperty({ area }: { area: InspectionArea }) {
   const top = pickTopPropertyView(area);
 
+  if (!top) return <AreaThumbnails area={area} />;
+
+  const hasUnit = hasPropertyUnit(top);
+
   return (
     <div className='slcn-inspection-area-row__top'>
       <span className='slcn-inspection-area-row__top-label'>
         최고 관심 매물
       </span>
-      {top ? (
-        <>
-          <span className='slcn-inspection-area-row__top-complex'>
-            {top.complexName}
-          </span>
-          <span className='slcn-inspection-area-row__top-name'>
-            {formatPropertyName(top.name)}
-          </span>
-          <InterestStars
-            level={top.interestLevel}
-            className='slcn-inspection-area-row__top-rating'
-          />
-        </>
-      ) : (
-        <span className='slcn-inspection-area-row__top-name slcn-inspection-area-row__top-name--empty'>
-          아직 없음
+      {hasUnit ? (
+        <span className='slcn-inspection-area-row__top-complex'>
+          {top.complexName}
         </span>
-      )}
+      ) : null}
+      <span className='slcn-inspection-area-row__top-name'>
+        {formatPropertyTitle({ ...top, areaName: area.name })}
+      </span>
+      {top.interestLevel !== null ? (
+        <InterestStars
+          level={top.interestLevel}
+          className='slcn-inspection-area-row__top-rating'
+        />
+      ) : null}
       <AreaThumbnails area={area} />
     </div>
-  );
-}
-
-function formatLastVisitMetaline(area: InspectionArea): string | null {
-  if (!area.lastVisitedAt) return null;
-
-  const date = formatVisitedAtDate(area.lastVisitedAt);
-  const weekday = formatVisitedAtWeekday(area.lastVisitedAt);
-  const time = formatVisitedAtTime(area.lastVisitedAt);
-  return [date, weekday, time].filter(Boolean).join(' ');
-}
-
-function AreaSecondMetaline({ area }: { area: InspectionArea }) {
-  const isDraft = area.latestVisit?.status === 'DRAFT';
-
-  if (isDraft) {
-    return (
-      <span className='slcn-inspection-area-row__metaline'>
-        누적 매물 <strong>{area.totalPropertyCount}</strong>건 ·{' '}
-        {formatDraftReason(area)}
-      </span>
-    );
-  }
-
-  if (area.totalPropertyCount === 0) {
-    return (
-      <span className='slcn-inspection-area-row__metaline'>
-        본 매물 없음 · 지역만 확인
-      </span>
-    );
-  }
-
-  const firstVisitedAt = formatFirstVisitedAt(area);
-
-  return (
-    <span className='slcn-inspection-area-row__metaline'>
-      누적 매물 <strong>{area.totalPropertyCount}</strong>건
-      {firstVisitedAt ? <> · 첫 임장 {firstVisitedAt}</> : null}
-    </span>
   );
 }
 
@@ -157,16 +119,14 @@ type AreaListRowProps = {
 
 export function AreaListRow({ area, device }: AreaListRowProps) {
   const latestPhase = area.latestVisit ? getVisitPhase(area.latestVisit) : null;
-  const lastVisitMetaline = formatLastVisitMetaline(area);
-  const plannedMetaline = formatPlannedVisitMetaline(area, new Date());
+  const metaItems = buildMetaItems(area);
+  const revisitIntent = area.latestVisit?.revisitIntent ?? null;
 
   return (
     <Link
       to={buildDeviceInspectionAreaDetailPath(device, area.areaId)}
       className='slcn-inspection-hairline-row slcn-inspection-area-row'
     >
-      <AreaVisitDots area={area} />
-
       <div className='slcn-inspection-area-row__main'>
         <h2 className='slcn-inspection-area-row__name'>
           {area.name}
@@ -180,38 +140,30 @@ export function AreaListRow({ area, device }: AreaListRowProps) {
         {area.description ? (
           <p className='slcn-inspection-area-row__desc'>{area.description}</p>
         ) : null}
+        {revisitIntent || metaItems.length > 0 ? (
+          <div className='slcn-inspection-area-row__meta'>
+            <RevisitIntentMark intent={revisitIntent} variant='pill' />
+            {metaItems.map((item) => (
+              <span key={item.label} className='slcn-inspection-area-row__fact'>
+                <span className='slcn-inspection-area-row__fact-label'>
+                  {item.label}
+                </span>{' '}
+                <span className='slcn-inspection-area-row__fact-value'>
+                  {item.value}
+                </span>
+              </span>
+            ))}
+          </div>
+        ) : null}
         {area.latestVisit?.oneLineReview ? (
           <p className='slcn-inspection-area-row__quote'>
             &ldquo;{area.latestVisit.oneLineReview}&rdquo;
           </p>
-        ) : (
-          <p className='slcn-inspection-area-row__quote slcn-inspection-area-row__quote--empty'>
-            한줄평을 아직 쓰지 않았습니다.
-          </p>
-        )}
+        ) : null}
         <TagChips
           tags={area.latestVisit?.tags ?? []}
           className='slcn-inspection-area-row__tags'
         />
-      </div>
-
-      <div className='slcn-inspection-area-row__meta'>
-        <RevisitIntentMark intent={area.latestVisit?.revisitIntent ?? null} />
-        {lastVisitMetaline ? (
-          <span className='slcn-inspection-area-row__metaline'>
-            최근 임장 {lastVisitMetaline}
-          </span>
-        ) : (
-          <span className='slcn-inspection-area-row__metaline'>
-            임장 기록이 아직 없습니다
-          </span>
-        )}
-        {plannedMetaline ? (
-          <span className='slcn-inspection-area-row__metaline'>
-            {plannedMetaline}
-          </span>
-        ) : null}
-        <AreaSecondMetaline area={area} />
       </div>
 
       <AreaTopProperty area={area} />

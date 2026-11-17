@@ -225,7 +225,6 @@ export function VisitRouteSection({
                     <span className='slcn-visit-route__name'>
                       {entry.title}
                     </span>
-                    <span className='slcn-visit-route__leg'>위치 미지정</span>
                   </li>
                 );
               const index = shownStops.indexOf(stop);
@@ -256,15 +255,11 @@ export function VisitRouteSection({
             })}
           </ol>
         ) : null}
-        {shownStops.length === 0 ? (
-          <p className='slcn-visit-route__empty'>
-            위치가 저장된 매물이 아직 없어요.
-          </p>
-        ) : null}
-
+        {/* Missing locations are reported once for the whole region, not on
+            every row and again as a sentence (DESIGN.md §8.16). */}
         {unlocatedCount > 0 ? (
           <p className='slcn-visit-route__unlocated'>
-            위치 미지정 {unlocatedCount}건
+            위치가 없는 매물 {unlocatedCount}건
           </p>
         ) : null}
       </div>

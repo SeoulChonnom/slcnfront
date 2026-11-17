@@ -121,7 +121,6 @@
 
 .slcn-inspection-area-detail-rail__ord {
   font-size: var(--text-fine);
-  font-weight: var(--weight-strong);
   white-space: nowrap;
 }
 
@@ -140,21 +139,10 @@
   white-space: nowrap;
 }
 
-/* Icon-only revisit mark inside the compact rail row — the label stays for
-   screen readers (screen_design.md §4.1's sr-only rule) but is hidden
-   visually here so it doesn't compete with the date/count text. */
-.slcn-inspection-area-detail-rail__revisit
-  .slcn-inspection-revisit-mark
-  > span:last-child {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+/* The status chip keeps its label (a bare glyph is not a status) and sits in
+   the tab at the same fine-print size as the line above it. */
+.slcn-inspection-area-detail-rail__item .slcn-inspection-revisit-mark {
+  font-size: var(--text-fine);
 }
 
 .slcn-inspection-area-detail-rail__more {
@@ -194,9 +182,11 @@
   flex-wrap: wrap;
 }
 
+/* The visit's date is the value this panel is about, so it leads. */
 .slcn-inspection-area-detail-panel__datetime {
-  font-size: var(--text-caption);
-  color: var(--color-body-muted);
+  font-size: var(--text-body);
+  font-weight: var(--weight-strong);
+  color: var(--color-ink);
   font-variant-numeric: tabular-nums;
 }
 
@@ -240,11 +230,16 @@
   margin: 0;
 }
 
+.slcn-inspection-area-detail-proscons[data-columns="1"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* A label, so it recedes: caption size, regular weight. */
 .slcn-inspection-area-detail-proscons__label {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  font-weight: var(--weight-strong);
+  font-size: var(--text-caption);
   padding-bottom: var(--space-2);
   border-bottom: 1px solid var(--color-hairline);
   margin-bottom: var(--space-3);
@@ -279,11 +274,6 @@
 .slcn-inspection-area-detail-proscons li {
   font-size: var(--text-body);
   line-height: 1.6;
-}
-
-.slcn-inspection-area-detail-proscons__empty {
-  color: var(--color-body-secondary);
-  font-size: var(--text-caption);
 }
 
 /* ---- Gallery ---- */
@@ -483,7 +473,7 @@
 }
 
 .slcn-inspection-area-detail-prop__line {
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   font-size: var(--text-caption);
   overflow: hidden;
   text-overflow: ellipsis;

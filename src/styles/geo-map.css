@@ -69,7 +69,6 @@
 
 .slcn-visit-route__number {
   min-width: 2rem;
-  font-weight: var(--weight-strong);
   color: var(--color-accent-muted);
 }
 

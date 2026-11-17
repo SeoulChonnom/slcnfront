@@ -13,8 +13,13 @@ import {
   useAreaListFilters,
 } from '@/domains/inspection/components/area-list/area-list-filters';
 import { useInspectionAreaList } from '@/domains/inspection/hooks/inspection-queries';
-import type { AreaSort, RevisitIntent } from '@/domains/inspection/types';
-import { REVISIT_INTENT_META } from '@/domains/inspection/utils/inspection-format';
+import type { AreaSort } from '@/domains/inspection/types';
+import { formatAreaTotals } from '@/domains/inspection/utils/area-summary';
+import {
+  REVISIT_INTENT_META,
+  REVISIT_INTENT_ORDER,
+  REVISIT_INTENT_UNDECIDED_LABEL,
+} from '@/domains/inspection/utils/revisit-intent';
 import {
   buildDeviceInspectionQuestionsPath,
   buildDeviceInspectionRegisterPath,
@@ -29,8 +34,6 @@ const SORT_OPTIONS: { value: AreaSort; label: string }[] = [
   { value: 'VISIT_COUNT', label: '임장 많은 순' },
   { value: 'TOP_INTEREST', label: '최고 관심도순' },
 ];
-
-const REVISIT_FILTER_ORDER: RevisitIntent[] = ['YES', 'MAYBE', 'NO'];
 
 export function InspectionAreaListSection({
   device,
@@ -81,8 +84,7 @@ export function InspectionAreaListSection({
           </h1>
           {data ? (
             <p className='slcn-inspection-area-list__subline'>
-              {data.totals.areaCount}개 지역을 {data.totals.visitCount}번
-              걸었고, 매물 {data.totals.propertyCount}건을 봤습니다.
+              {formatAreaTotals(data.totals)}
             </p>
           ) : null}
         </div>
@@ -138,7 +140,7 @@ export function InspectionAreaListSection({
             >
               전체 {data?.revisitIntentCounts.total ?? 0}
             </button>
-            {REVISIT_FILTER_ORDER.map((intent) => (
+            {REVISIT_INTENT_ORDER.map((intent) => (
               <button
                 key={intent}
                 type='button'
@@ -156,7 +158,8 @@ export function InspectionAreaListSection({
               aria-pressed={revisit === 'UNDECIDED'}
               onClick={() => setRevisit('UNDECIDED')}
             >
-              미정 {data?.revisitIntentCounts.UNDECIDED ?? 0}
+              {REVISIT_INTENT_UNDECIDED_LABEL}{' '}
+              {data?.revisitIntentCounts.UNDECIDED ?? 0}
             </button>
           </fieldset>
 

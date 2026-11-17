@@ -77,7 +77,7 @@
 .slcn-inspection-property-detail__address {
   margin: 0;
   font-size: var(--text-caption);
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   overflow-wrap: anywhere;
   word-break: keep-all;
 }

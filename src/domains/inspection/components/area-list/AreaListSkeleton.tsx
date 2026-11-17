@@ -24,19 +24,12 @@ export function AreaListSkeleton() {
           key={key}
           className='slcn-inspection-hairline-row slcn-inspection-area-row slcn-inspection-area-row--skeleton'
         >
-          <div className='slcn-inspection-area-row__visits'>
-            <Skeleton className='slcn-inspection-skel slcn-inspection-skel--visits-count' />
-            <Skeleton className='slcn-inspection-skel slcn-inspection-skel--visits-dots' />
-          </div>
           <div className='slcn-inspection-area-row__main'>
             <Skeleton className='slcn-inspection-skel slcn-inspection-skel--name' />
             <Skeleton className='slcn-inspection-skel slcn-inspection-skel--desc' />
+            <Skeleton className='slcn-inspection-skel slcn-inspection-skel--meta-line' />
             <Skeleton className='slcn-inspection-skel slcn-inspection-skel--quote' />
             <Skeleton className='slcn-inspection-skel slcn-inspection-skel--tags' />
-          </div>
-          <div className='slcn-inspection-area-row__meta'>
-            <Skeleton className='slcn-inspection-skel slcn-inspection-skel--meta-line' />
-            <Skeleton className='slcn-inspection-skel slcn-inspection-skel--meta-line' />
           </div>
           <div className='slcn-inspection-area-row__top'>
             <Skeleton className='slcn-inspection-skel slcn-inspection-skel--top-label' />

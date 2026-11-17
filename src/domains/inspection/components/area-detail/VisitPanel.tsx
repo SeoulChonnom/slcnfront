@@ -13,7 +13,7 @@ import { TagChips } from '@/domains/inspection/components/TagChips';
 import { VisitPhaseBadge } from '@/domains/inspection/components/VisitPhaseBadge';
 import { useDeleteInspectionVisit } from '@/domains/inspection/hooks/inspection-queries';
 import type { InspectionVisitDetail } from '@/domains/inspection/types';
-import { formatPropertyName } from '@/domains/inspection/utils/inspection-format';
+import { formatPropertyLabel } from '@/domains/inspection/utils/property-title';
 import { getVisitPhase } from '@/domains/inspection/utils/visit-phase';
 import { buildDeviceInspectionVisitEditPath } from '@/lib/routing/route-builders';
 
@@ -41,7 +41,7 @@ export function VisitPanel({
       visit.properties.map((property) => ({
         propertyId: property.propertyId,
         sortOrder: property.sortOrder,
-        title: `${property.complexName} · ${formatPropertyName(property.name)}`,
+        title: formatPropertyLabel(property),
         location: property.location,
       })),
     [visit.properties]

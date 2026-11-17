@@ -67,7 +67,7 @@
 .slcn-inspection-property-detail__complex {
   font-size: var(--text-body);
   font-weight: var(--weight-strong);
-  color: var(--color-body-muted);
+  color: var(--color-ink);
 }
 
 .slcn-inspection-property-detail__title {
@@ -347,56 +347,47 @@ a.slcn-inspection-lineage__row:hover {
 
 .slcn-inspection-qa-group__title {
   margin-bottom: var(--space-2);
-  color: var(--color-accent-muted);
-  font-size: var(--text-caption);
+  color: var(--color-ink);
+  font-size: var(--text-tagline);
   font-weight: var(--weight-strong);
   word-break: keep-all;
 }
 
+/* Label and value (DESIGN.md §8.16): the question is the label and recedes,
+   the answer is the value and leads. A one-line pair stays 48-56px tall. */
 .slcn-inspection-qa__item {
   display: grid;
   grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+  align-items: baseline;
   gap: var(--space-8);
-  padding: var(--space-5) 0;
+  padding: var(--space-3) 0;
   border-bottom: 1px solid var(--color-border);
 }
 
 .slcn-inspection-qa__question {
-  font-size: var(--text-body);
-  font-weight: var(--weight-strong);
+  font-size: var(--text-caption);
+  color: var(--color-body-muted);
   line-height: 1.5;
 }
 
 .slcn-inspection-qa__flags {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-1);
-  margin-top: var(--space-2);
+  margin-top: var(--space-1);
   font-size: var(--text-fine);
   color: var(--color-body-muted);
 }
 
-.slcn-inspection-qa__flag[data-kind="required"] {
-  color: var(--color-accent-muted);
-}
-
 .slcn-inspection-qa__answer {
   font-size: var(--text-body);
-  line-height: 1.65;
+  font-weight: var(--weight-strong);
+  color: var(--color-ink);
+  line-height: 1.5;
   white-space: pre-line;
 }
 
-.slcn-inspection-qa__answer--muted {
+/* No answer: a quiet dash, visibly unlike the answer "없음". */
+.slcn-inspection-qa__answer--absent {
+  font-weight: var(--weight-body);
   color: var(--color-body-muted);
-}
-
-.slcn-inspection-qa__answer[data-empty="true"] {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: var(--text-body);
-  color: var(--color-warning);
 }
 
 .slcn-inspection-qa__bool {
@@ -411,14 +402,6 @@ a.slcn-inspection-lineage__row:hover {
   color: var(--color-body-muted);
 }
 
-/* Kept after .slcn-inspection-qa__bool svg at the same specificity so the
-   empty-answer icon size wins by source order. */
-.slcn-inspection-qa__answer:where([data-empty="true"]) svg {
-  width: 1rem;
-  height: 1rem;
-  flex: none;
-}
-
 .slcn-inspection-qa__chip {
   display: inline-flex;
   align-items: center;
@@ -426,8 +409,9 @@ a.slcn-inspection-lineage__row:hover {
   padding: 2px var(--space-3);
   border-radius: var(--radius-pill);
   background: var(--color-surface-soft);
-  color: var(--color-accent-muted);
-  font-size: var(--text-caption);
+  color: var(--color-ink);
+  font-size: var(--text-body);
+  font-weight: var(--weight-strong);
 }
 
 /* ---- Info alert (문답 하단) ---- */
@@ -534,8 +518,8 @@ a.slcn-inspection-lineage__row:hover {
 
   .slcn-inspection-qa__item {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-3);
-    padding: var(--space-4) 0;
+    gap: var(--space-1);
+    padding: var(--space-3) 0;
   }
 
   .slcn-inspection-qa__answer {

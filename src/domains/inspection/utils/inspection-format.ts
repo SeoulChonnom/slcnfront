@@ -1,5 +1,3 @@
-import type { RevisitIntent } from '@/domains/inspection/types';
-
 // ── Visited-at formatting ─────────────────────────────────────────────────────
 //
 // `visitedAt` is an ISO local date-time with no timezone/offset, e.g.
@@ -41,35 +39,6 @@ export function formatVisitedAt(visitedAt: string): string {
   return time ? `${date} ${time}` : date;
 }
 
-// ── Revisit intent ────────────────────────────────────────────────────────────
-//
-// Wording and color mapping fixed by screen_design.md §4.1 — `NO` must never
-// use error red; the meaning is carried by icon + label together, never by
-// color alone.
-
-export type RevisitIntentMeta = {
-  label: string;
-  /** Decorative glyph — always paired with `label`, never shown alone without an `aria-hidden` + sr-only label fallback. */
-  icon: string;
-  colorVar: string;
-};
-
-export const REVISIT_INTENT_META: Record<RevisitIntent, RevisitIntentMeta> = {
-  YES: {
-    label: '다시 임장하고 싶음',
-    icon: '✓',
-    colorVar: 'var(--color-success)',
-  },
-  MAYBE: { label: '조금 더 고민', icon: '!', colorVar: 'var(--color-warning)' },
-  NO: {
-    label: '재방문하지 않을 예정',
-    icon: '⊘',
-    colorVar: 'var(--color-body-muted)',
-  },
-};
-
-export const REVISIT_INTENT_UNDECIDED_LABEL = '미정';
-
 // ── Interest level ────────────────────────────────────────────────────────────
 
 export const MAX_INTEREST_LEVEL = 5;
@@ -80,8 +49,3 @@ export function formatInterestAriaLabel(level: number): string {
 }
 
 export const INTEREST_LEVEL_EMPTY_LABEL = '관심도 미입력';
-
-/** 동·호수는 계획 단계에서 비어 있을 수 있다 — null/공백이면 "동·호수 미정". */
-export function formatPropertyName(name: string | null): string {
-  return name?.trim() ? name : '동·호수 미정';
-}

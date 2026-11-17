@@ -31,50 +31,38 @@ export function VisitProsCons({ pros, cons }: VisitProsConsProps) {
     return null;
   }
 
+  // A side with nothing written is left out, not filled with a sentence
+  // saying so (DESIGN.md §8.16, The Absent Value Rule).
+  const groups = [
+    { kind: 'pro', label: '장점', icon: <ProIcon />, lines: proLines },
+    { kind: 'con', label: '단점', icon: <ConIcon />, lines: conLines },
+  ].filter((group) => group.lines.length > 0);
+
   return (
-    <dl className='slcn-inspection-area-detail-proscons'>
-      <div className='slcn-inspection-area-detail-proscons__group'>
-        <dt
-          className='slcn-inspection-area-detail-proscons__label'
-          data-kind='pro'
+    <dl
+      className='slcn-inspection-area-detail-proscons'
+      data-columns={groups.length}
+    >
+      {groups.map((group) => (
+        <div
+          key={group.kind}
+          className='slcn-inspection-area-detail-proscons__group'
         >
-          <ProIcon /> 장점
-        </dt>
-        <dd>
-          {proLines.length > 0 ? (
+          <dt
+            className='slcn-inspection-area-detail-proscons__label'
+            data-kind={group.kind}
+          >
+            {group.icon} {group.label}
+          </dt>
+          <dd>
             <ul>
-              {proLines.map((line, index) => (
-                <li key={`pro-${index}`}>{line}</li>
+              {group.lines.map((line, index) => (
+                <li key={`${group.kind}-${index}`}>{line}</li>
               ))}
             </ul>
-          ) : (
-            <p className='slcn-inspection-area-detail-proscons__empty'>
-              적어 둔 장점이 없어요.
-            </p>
-          )}
-        </dd>
-      </div>
-      <div className='slcn-inspection-area-detail-proscons__group'>
-        <dt
-          className='slcn-inspection-area-detail-proscons__label'
-          data-kind='con'
-        >
-          <ConIcon /> 단점
-        </dt>
-        <dd>
-          {conLines.length > 0 ? (
-            <ul>
-              {conLines.map((line, index) => (
-                <li key={`con-${index}`}>{line}</li>
-              ))}
-            </ul>
-          ) : (
-            <p className='slcn-inspection-area-detail-proscons__empty'>
-              적어 둔 단점이 없어요.
-            </p>
-          )}
-        </dd>
-      </div>
+          </dd>
+        </div>
+      ))}
     </dl>
   );
 }

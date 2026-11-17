@@ -34,7 +34,7 @@ function Star({ filled }: { filled: boolean }) {
 }
 
 type InterestStarsProps = {
-  /** `null` renders the "관심도 미입력" fallback instead of stars. */
+  /** `null` renders a muted "—" (read aloud as "관심도 미입력") instead of stars. */
   level: number | null;
   max?: number;
   className?: string;
@@ -54,7 +54,10 @@ export function InterestStars({
   if (level === null) {
     return (
       <span className={cn('slcn-inspection-interest-stars--empty', className)}>
-        {INTEREST_LEVEL_EMPTY_LABEL}
+        <span aria-hidden='true'>—</span>
+        <span className='slcn-visually-hidden'>
+          {INTEREST_LEVEL_EMPTY_LABEL}
+        </span>
       </span>
     );
   }

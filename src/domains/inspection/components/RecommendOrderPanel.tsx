@@ -16,7 +16,7 @@ import type {
   OrderItem,
   ViewedPropertyDetail,
 } from '@/domains/inspection/types';
-import { formatPropertyName } from '@/domains/inspection/utils/inspection-format';
+import { formatPropertyLabel } from '@/domains/inspection/utils/property-title';
 import { recommendRouteOrder } from '@/domains/inspection/utils/route-order';
 import type { VisitPhase } from '@/domains/inspection/utils/visit-phase';
 import { AppError } from '@/lib/api/errors';
@@ -304,9 +304,7 @@ function RecommendOrderBody({ visitId, properties, onClose }: PanelBodyProps) {
           ) : null}
           <ol className='slcn-recommend-order__list'>
             {ordered.map((property) => (
-              <li key={property.propertyId}>
-                {property.complexName} · {formatPropertyName(property.name)}
-              </li>
+              <li key={property.propertyId}>{formatPropertyLabel(property)}</li>
             ))}
           </ol>
         </section>

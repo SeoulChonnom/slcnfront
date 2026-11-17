@@ -108,9 +108,11 @@ export function PropertyGroupList({
             <h3 className='slcn-inspection-area-detail-complex__name'>
               {group.complexName}
             </h3>
-            <span className='slcn-inspection-area-detail-complex__count'>
-              매물 {group.properties.length}건
-            </span>
+            {group.properties.length > 1 ? (
+              <span className='slcn-inspection-area-detail-complex__count'>
+                매물 {group.properties.length}건
+              </span>
+            ) : null}
           </div>
           <div className='slcn-inspection-area-detail-complex__rows'>
             {group.properties.map((property) => (

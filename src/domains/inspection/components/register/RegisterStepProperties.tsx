@@ -13,7 +13,7 @@ import {
   useInspectionVisit,
   useReorderInspectionVisitProperties,
 } from '@/domains/inspection/hooks/inspection-queries';
-import { formatPropertyName } from '@/domains/inspection/utils/inspection-format';
+import { formatPropertyLabel } from '@/domains/inspection/utils/property-title';
 import { getVisitPhase } from '@/domains/inspection/utils/visit-phase';
 import { buildDeviceInspectionPropertyEditPath } from '@/lib/routing/route-builders';
 
@@ -41,7 +41,7 @@ export function RegisterStepProperties({
     () =>
       properties.map((property) => ({
         propertyId: property.propertyId,
-        title: `${property.complexName} · ${formatPropertyName(property.name)}`,
+        title: formatPropertyLabel(property),
         location: property.location,
       })),
     [properties]
@@ -172,7 +172,7 @@ export function RegisterStepProperties({
                 </span>
                 <div className='slcn-inspection-register-property-row__main'>
                   <span className='slcn-inspection-register-property-row__name'>
-                    {property.complexName} · {formatPropertyName(property.name)}
+                    {formatPropertyLabel(property)}
                   </span>
                   {property.status === 'DRAFT' && showPropertyDrafts ? (
                     <span className='slcn-inspection-register-property-row__reason'>
@@ -187,7 +187,7 @@ export function RegisterStepProperties({
                   <span className='slcn-inspection-register-property-row__move'>
                     <button
                       type='button'
-                      aria-label={`${property.complexName} · ${formatPropertyName(property.name)} 위로 이동`}
+                      aria-label={`${formatPropertyLabel(property)} 위로 이동`}
                       disabled={index === 0}
                       onClick={() => handleMove(index, -1)}
                     >
@@ -195,7 +195,7 @@ export function RegisterStepProperties({
                     </button>
                     <button
                       type='button'
-                      aria-label={`${property.complexName} · ${formatPropertyName(property.name)} 아래로 이동`}
+                      aria-label={`${formatPropertyLabel(property)} 아래로 이동`}
                       disabled={index === properties.length - 1}
                       onClick={() => handleMove(index, 1)}
                     >

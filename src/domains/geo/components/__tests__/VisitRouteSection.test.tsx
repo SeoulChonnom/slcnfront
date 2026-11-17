@@ -63,10 +63,31 @@ describe('VisitRouteSection without a Kakao key', () => {
     expect(loadKakaoMaps).not.toHaveBeenCalled();
     expect(screen.queryByRole('region', { name: '방문 순서 지도' })).toBeNull();
     expect(screen.getByText('단지 a')).toBeTruthy();
-    expect(screen.getByText('위치 미지정 1건')).toBeTruthy();
+    expect(screen.getByText('위치가 없는 매물 1건')).toBeTruthy();
     // Numbering keeps the unlocated row's slot: 1 and 3.
     expect(screen.getByText('3')).toBeTruthy();
     expect(screen.getByText(/다음까지 .+ · 약 \d+분/)).toBeTruthy();
+  });
+
+  it('states a missing location once for the region, not on every row', () => {
+    envState.key = null;
+    renderWithProviders(
+      <VisitRouteSection
+        visitId='v1'
+        properties={[
+          { propertyId: 'a', title: '단지 a', location: null },
+          { propertyId: 'b', title: '단지 b', location: null },
+          { propertyId: 'c', title: '단지 c', location: null },
+        ]}
+      />
+    );
+
+    expect(screen.getAllByText(/위치/)).toHaveLength(1);
+    expect(screen.getByText('위치가 없는 매물 3건')).toBeTruthy();
+    expect(screen.queryByText('위치 미지정')).toBeNull();
+    expect(screen.queryByText(/위치가 저장된 매물이 아직 없어요/)).toBeNull();
+    // The rows stay, in visit order, so the numbering is intact.
+    expect(screen.getAllByRole('listitem')).toHaveLength(3);
   });
 
   it('collapses and expands the body', async () => {
