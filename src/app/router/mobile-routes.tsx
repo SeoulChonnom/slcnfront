@@ -32,6 +32,9 @@ const mobileRouteConfig = createDeviceRouteConfig('mobile', {
       profileVerify: 'detail',
       profileEdit: 'detail',
       shoeDetail: 'detail',
+      inspectionRegister: 'detail',
+      inspectionVisitEdit: 'detail',
+      inspectionPropertyEdit: 'detail',
     },
     'main'
   ),

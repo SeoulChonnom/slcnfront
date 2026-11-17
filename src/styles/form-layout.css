@@ -1,0 +1,200 @@
+/* Authoring-screen parts shared by every form (DESIGN.md 8.15): the step
+   indicator and the action bar. Components: src/components/ui/StepIndicator.tsx
+   and FormActionBar.tsx. */
+
+/* ============================================================
+   Step indicator -- numbered steps joined by a connector line
+   ============================================================ */
+
+.slcn-step-indicator {
+  --slcn-step-badge: 1.75rem;
+  --slcn-step-gap: var(--space-2);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  /* The card around it is a grid/flex item; without this the row's
+     min-content can force the card wider than the viewport. */
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.slcn-step-indicator > li {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+  --slcn-step-label-color: var(--color-body-muted);
+  --slcn-step-badge-bg: var(--color-surface-muted);
+  --slcn-step-badge-color: var(--color-body-secondary);
+  --slcn-step-badge-border: var(--color-border-strong);
+}
+
+/* The completed label is accent-muted, not raw Seoul Pink: pink as text does
+   not clear 4.5:1 (DESIGN.md 3). The badge fill is the pink, with Ink on it. */
+.slcn-step-indicator > li[data-state="complete"] {
+  --slcn-step-label-color: var(--color-accent-muted);
+  --slcn-step-badge-bg: var(--color-primary);
+  --slcn-step-badge-color: var(--color-on-primary);
+  --slcn-step-badge-border: var(--color-primary);
+}
+
+/* --color-ink and --color-canvas-pure both flip with the theme, so the
+   current badge stays a high-contrast pair (17.2:1 light, 15.9:1 dark). */
+.slcn-step-indicator > li[data-state="current"] {
+  --slcn-step-label-color: var(--color-ink);
+  --slcn-step-badge-bg: var(--color-ink);
+  --slcn-step-badge-color: var(--color-canvas-pure);
+  --slcn-step-badge-border: var(--color-ink);
+}
+
+/* Connector: runs from the previous badge's edge to this badge's edge, at
+   badge mid-height. Every column is the same width, so the previous badge
+   centre sits exactly half a column to the left. */
+.slcn-step-indicator > li + li::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--slcn-step-badge) / 2 - 1px);
+  inset-inline-start: calc(
+    -50% +
+    var(--slcn-step-badge) /
+    2 +
+    var(--slcn-step-gap)
+  );
+  inset-inline-end: calc(
+    50% +
+    var(--slcn-step-badge) /
+    2 +
+    var(--slcn-step-gap)
+  );
+  height: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--color-divider-soft);
+}
+
+.slcn-step-indicator__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--slcn-step-label-color);
+  font: inherit;
+  font-size: var(--text-caption);
+  font-weight: var(--weight-strong);
+  line-height: 1.3;
+  text-align: center;
+}
+
+button.slcn-step-indicator__item {
+  cursor: pointer;
+}
+
+button.slcn-step-indicator__item:disabled {
+  cursor: not-allowed;
+}
+
+button.slcn-step-indicator__item:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+button.slcn-step-indicator__item:hover:not(:disabled) {
+  color: var(--color-ink);
+}
+
+.slcn-step-indicator__badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--slcn-step-badge);
+  height: var(--slcn-step-badge);
+  border: 1px solid var(--slcn-step-badge-border);
+  border-radius: var(--radius-pill);
+  background: var(--slcn-step-badge-bg);
+  color: var(--slcn-step-badge-color);
+  font-size: var(--text-fine);
+  font-weight: var(--weight-strong);
+  line-height: 1;
+}
+
+.slcn-step-indicator__label {
+  min-width: 0;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+
+/* ============================================================
+   Action bar -- Ghost exit left, Primary right, delete apart
+   ============================================================ */
+
+.slcn-form-action-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--color-divider-soft);
+  /* Opaque, so a sticky bar never shows the form scrolling through it. A
+     surface that is not the page canvas (a Card) sets the property. */
+  background: var(--slcn-action-bar-bg, var(--color-canvas));
+}
+
+/* env(safe-area-inset-bottom) clears the home indicator; it resolves to 0
+   where there is none. As the form's last child the bar returns to normal
+   flow at the end of the scroll, so the last field is never underneath it. */
+.slcn-form-action-bar[data-sticky="true"] {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  padding-bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
+  box-shadow: var(--shadow-floating);
+}
+
+.slcn-form-action-bar__status {
+  margin: 0;
+  color: var(--color-body-secondary);
+  font-size: var(--text-caption);
+  text-wrap: pretty;
+}
+
+.slcn-form-action-bar__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.slcn-form-action-bar__start,
+.slcn-form-action-bar__end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+/* Whole buttons wrap, never their labels. */
+.slcn-form-action-bar__end {
+  justify-content: flex-end;
+  margin-inline-start: auto;
+}
+
+.slcn-form-action-bar .slcn-button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.slcn-card {
+  --slcn-action-bar-bg: var(--color-surface);
+}

@@ -3,6 +3,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { FileDropzone } from '@/components/ui/FileDropzone';
+import { FormActionBar } from '@/components/ui/FormActionBar';
 import { TextField } from '@/components/ui/TextField';
 import { TravelDayEditor } from '@/domains/travel/components/TravelDayEditor';
 import {
@@ -638,19 +639,23 @@ export function TravelRegisterForm({
       ) : null}
 
       {/* ── Footer ──────────────────────────────────────────────────────── */}
-      <div className='slcn-travel-register-form__footer'>
-        <Button
-          type='button'
-          variant='secondary'
-          onClick={onCancel}
-          disabled={isPending}
-        >
-          취소
-        </Button>
-        <Button type='submit' variant='primary' fullWidth loading={isPending}>
+      <FormActionBar
+        isSticky
+        start={
+          <Button
+            type='button'
+            variant='ghost'
+            onClick={onCancel}
+            disabled={isPending}
+          >
+            취소
+          </Button>
+        }
+      >
+        <Button type='submit' variant='primary' loading={isPending}>
           {submitLabel}
         </Button>
-      </div>
+      </FormActionBar>
 
       <ConfirmDialog
         isOpen={pendingDateChange !== null}

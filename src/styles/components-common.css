@@ -1589,23 +1589,9 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   text-wrap: pretty;
 }
 
-.slcn-trip-quiz-modal__feedback,
-.slcn-trip-register-wizard__actions {
+.slcn-trip-quiz-modal__feedback {
   display: flex;
   gap: 0.75rem;
-}
-
-/* The card is a single-column grid, so this row's own automatic min-width
-   (its buttons' combined min-content) can force that shared column wider
-   than the card regardless of how much room is actually available -- same
-   grid-item blowout as the step indicator and radio options above.
-   flex-wrap lets the row (up to 3 buttons on the middle steps, incl. a
-   flex: none secondary 이전 button that won't shrink) drop to a second
-   line at large text scale instead of forcing an overflow; at normal scale
-   all buttons already fit on one line, so this is inert there. */
-.slcn-trip-register-wizard__actions {
-  flex-wrap: wrap;
-  min-width: 0;
 }
 
 /* Options stack: real answer text is a Korean sentence, not a keycap label. */
@@ -1613,41 +1599,6 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-}
-
-/* A flex-basis rather than a bare flex: 1 -- with wrap enabled, a basis
-   gives the primary action a width it would rather keep, so at large text
-   scale it drops to its own line instead of squeezing into a circle barely
-   wider than the word inside it. */
-.slcn-trip-register-wizard__actions .slcn-button {
-  flex: 1 1 8em;
-  min-width: 0;
-  min-height: 3.125rem;
-}
-
-.slcn-trip-register-wizard__actions .slcn-button[data-variant="secondary"] {
-  flex: none;
-  padding: 0 1.625rem;
-  border-color: var(--color-border-strong);
-  font-size: var(--text-body);
-  font-weight: var(--weight-strong);
-}
-
-/* The way out sits apart from the way forward: quiet, left-aligned, and
-   never competing with 다음 / 저장 for the thumb. */
-.slcn-trip-register-wizard__actions .slcn-trip-register-wizard__cancel {
-  flex: none;
-  margin-inline-end: auto;
-  padding: 0 var(--space-3);
-  color: var(--color-body-secondary);
-  font-size: var(--text-caption);
-  font-weight: var(--weight-strong);
-}
-
-.slcn-trip-register-wizard__actions
-  .slcn-trip-register-wizard__cancel:hover:not(:disabled) {
-  background: var(--color-surface-muted);
-  color: var(--color-ink);
 }
 
 /* Restored-draft notice: says what came back before the user starts
@@ -1885,104 +1836,6 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   margin-top: 0.25rem;
   font-size: var(--text-caption);
   color: var(--color-body-secondary);
-}
-
-.slcn-trip-register-wizard__step-indicator {
-  --slcn-step-gap: 0.625rem;
-  display: flex;
-  gap: var(--slcn-step-gap);
-  flex-wrap: wrap;
-  /* The card is display: grid, so this ol is a grid item -- grid items
-     default to min-width: auto (their content's min-content size) as a
-     floor, which can force the grid track (and this row) wider than the
-     card regardless of the flex rules below. min-width: 0 removes that
-     floor so the row actually respects the card's width. */
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.slcn-trip-register-wizard__step-indicator > li {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5625rem;
-  min-width: 0;
-  padding: 0.5625rem 1rem;
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-pill);
-  background: var(--color-canvas-pure);
-  font-size: var(--text-caption);
-  font-weight: var(--weight-strong);
-  color: var(--color-body-secondary);
-}
-
-/* Connector line drawn inside the flex gap, so the three pills read as one
-   sequence rather than three independent chips (DESIGN.md 15.4). */
-.slcn-trip-register-wizard__step-indicator > li + li::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: calc(-1 * var(--slcn-step-gap));
-  top: 50%;
-  width: var(--slcn-step-gap);
-  height: 1px;
-  background: var(--color-divider-soft);
-}
-
-/* Completed steps use accent-muted rather than raw Seoul Pink: pink as TEXT
-   on this pale fill does not clear 4.5:1, accent-muted is the token verified
-   for exactly that pairing (DESIGN.md 3). */
-.slcn-trip-register-wizard__step-indicator > li[data-state="complete"] {
-  border-color: var(--color-surface-soft);
-  background: var(--color-surface-soft);
-  color: var(--color-accent-muted);
-}
-
-.slcn-trip-register-wizard__step-indicator > li[data-state="current"] {
-  background: var(--color-brand-pink);
-  border-color: var(--color-brand-pink);
-  /* --color-ink flips to white in dark mode, but this fill stays Seoul Pink
-     in both themes -- use --color-on-primary, the token already verified
-     for text on this exact fill (9.03:1 in both themes). */
-  color: var(--color-on-primary);
-  font-weight: var(--weight-strong);
-}
-
-.slcn-trip-register-wizard__step-num {
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.25rem;
-  height: 1.25rem;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: var(--color-border);
-  color: var(--color-body-secondary);
-  font-size: var(--text-fine);
-  font-weight: var(--weight-strong);
-  line-height: 1;
-}
-
-.slcn-trip-register-wizard__step-indicator
-  > li[data-state="complete"]
-  .slcn-trip-register-wizard__step-num {
-  background: var(--color-accent-muted);
-  color: var(--color-canvas-pure);
-}
-
-.slcn-trip-register-wizard__step-indicator
-  > li[data-state="current"]
-  .slcn-trip-register-wizard__step-num {
-  /* --color-ink flipped to white in dark mode here, going invisible under
-     the fixed-white --color-on-dark number. --color-surface-dark-1 is the
-     same literal as ink's light value (#1b1b1b) but never flips, matching
-     the "always-dark chip" pattern already used by the travel nights badge
-     (travel-detail.css .slcn-travel-detail__nights). */
-  background: var(--color-surface-dark-1);
-  color: var(--color-on-dark);
 }
 
 .slcn-trip-register-step {

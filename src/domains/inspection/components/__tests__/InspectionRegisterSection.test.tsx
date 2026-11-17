@@ -10,6 +10,7 @@ import type {
   InspectionVisitUdo,
 } from '@/domains/inspection/types';
 import { AppError } from '@/lib/api/errors';
+import { expectAuthoringActionBar } from '@/test/helpers/action-bar';
 import { renderWithMinimalProviders } from '@/test/helpers/render';
 
 const {
@@ -174,6 +175,56 @@ describe('InspectionRegisterSection', () => {
     await user.click(areaRow);
 
     expect(nextButton.hasAttribute('disabled')).toBe(false);
+  });
+
+  it('uses the shared action bar, with the disabled-reason line above the buttons', async () => {
+    const { user } = renderWithMinimalProviders(
+      <InspectionRegisterSection device='main' />
+    );
+
+    const bar = expectAuthoringActionBar(document, {
+      exit: '나가기',
+      primary: '다음',
+    });
+    const reason = screen.getByText('먼저 지역을 고르거나 새로 만들어 주세요.');
+
+    expect(reason.closest('.slcn-form-action-bar')).toBe(bar);
+    expect(reason.closest('.slcn-form-action-bar__row')).toBeNull();
+
+    await user.click(await screen.findByRole('button', { name: /성수동/ }));
+    await user.click(screen.getByRole('button', { name: '다음' }));
+
+    expectAuthoringActionBar(document, {
+      exit: '나가기',
+      primary: '다음',
+    });
+    expect(
+      screen.getByRole('button', { name: '이전' }).getAttribute('data-variant')
+    ).toBe('ghost');
+  });
+
+  it('marks the current step and lets only reachable steps be selected', async () => {
+    const { user } = renderWithMinimalProviders(
+      <InspectionRegisterSection device='main' />
+    );
+
+    expect(
+      screen.getByRole('button', { name: '지역' }).getAttribute('aria-current')
+    ).toBe('step');
+    expect(
+      screen.getByRole('button', { name: '확인 매물' }).hasAttribute('disabled')
+    ).toBe(true);
+
+    await goToStep2(user);
+
+    expect(
+      screen
+        .getByRole('button', { name: '기본 정보' })
+        .getAttribute('aria-current')
+    ).toBe('step');
+    expect(
+      screen.getByRole('button', { name: '지역' }).hasAttribute('disabled')
+    ).toBe(false);
   });
 
   it('never calls createVisit before visitedAt is filled in, and calls it once it is', async () => {

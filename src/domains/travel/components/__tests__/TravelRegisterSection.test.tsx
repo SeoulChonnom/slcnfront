@@ -2,6 +2,7 @@ import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { TravelRegisterSection } from '@/domains/travel/components/TravelRegisterSection';
 import type { FileAsset, TravelDetail } from '@/domains/travel/types';
+import { expectAuthoringActionBar } from '@/test/helpers/action-bar';
 import { renderWithMinimalProviders } from '@/test/helpers/render';
 
 // ── Travel API mock ───────────────────────────────────────────────────────────
@@ -169,6 +170,21 @@ describe('TravelRegisterSection', () => {
       // so we find by label text instead.
       const titleInput = screen.getByRole('textbox', { name: /제목/ });
       expect((titleInput as HTMLInputElement).value).toBe('');
+    });
+  });
+
+  describe('action bar', () => {
+    it('is the shared sticky bar with a Ghost 취소 and one Primary', () => {
+      const { container } = renderWithMinimalProviders(
+        <TravelRegisterSection device='main' mode='register' />
+      );
+
+      const bar = expectAuthoringActionBar(container, {
+        exit: '취소',
+        primary: '저장하기',
+      });
+
+      expect(bar.getAttribute('data-sticky')).toBe('true');
     });
   });
 

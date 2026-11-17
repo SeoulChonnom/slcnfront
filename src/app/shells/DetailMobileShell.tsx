@@ -1,13 +1,22 @@
 import type { PropsWithChildren } from 'react';
-import { Outlet, useLocation } from 'react-router-dom';
+import { matchPath, Outlet, useLocation } from 'react-router-dom';
 import { MobileTopBar } from '@/components/layout/MobileTopBar';
 import { getDestinationForPath } from '@/components/layout/navigation-items';
+import {
+  INSPECTION_PROPERTY_EDIT_TITLE,
+  INSPECTION_REGISTER_TITLE,
+  INSPECTION_VISIT_EDIT_TITLE,
+} from '@/domains/inspection/utils/inspection-titles';
+import { isPropertyEditFromArea } from '@/domains/inspection/utils/property-edit-return';
 import {
   TRAVEL_EDIT_TITLE,
   TRAVEL_REGISTER_TITLE,
 } from '@/domains/travel/utils/travel-titles';
 import { TRIP_REGISTER_TITLE } from '@/domains/trip/utils/trip-titles';
 import {
+  buildDeviceInspectionAreaDetailPath,
+  buildDeviceInspectionAreaListPath,
+  buildDeviceInspectionRegisterPath,
   buildDeviceProfilePath,
   buildDeviceRootPath,
   buildDeviceTravelListPath,
@@ -19,6 +28,11 @@ type DetailMobileShellProps = PropsWithChildren<{
   className?: string;
   title?: string;
 }>;
+
+const INSPECTION_VISIT_EDIT_PATTERN =
+  '/mobile/inspection/:areaId/visit/:visitId/edit';
+const INSPECTION_PROPERTY_EDIT_PATTERN =
+  '/mobile/inspection/:areaId/visit/:visitId/property/:propertyId/edit';
 
 export function getDetailMobileTitle(pathname: string) {
   if (pathname.startsWith('/mobile/profile/edit')) {
@@ -48,10 +62,51 @@ export function getDetailMobileTitle(pathname: string) {
     return TRAVEL_EDIT_TITLE;
   }
 
+  if (pathname.startsWith('/mobile/inspection/register')) {
+    return INSPECTION_REGISTER_TITLE;
+  }
+
+  if (matchPath(INSPECTION_VISIT_EDIT_PATTERN, pathname)) {
+    return INSPECTION_VISIT_EDIT_TITLE;
+  }
+
+  if (matchPath(INSPECTION_PROPERTY_EDIT_PATTERN, pathname)) {
+    return INSPECTION_PROPERTY_EDIT_TITLE;
+  }
+
   return getDestinationForPath(pathname, 'mobile')?.label ?? 'DETAIL';
 }
 
-function getDetailMobileBackHref(pathname: string) {
+/** Where an inspection authoring screen's own exit goes, or null for any other path. */
+function getInspectionAuthoringBackHref(pathname: string, search: string) {
+  if (pathname.startsWith('/mobile/inspection/register')) {
+    return buildDeviceInspectionAreaListPath('mobile');
+  }
+
+  const visitEdit = matchPath(INSPECTION_VISIT_EDIT_PATTERN, pathname);
+
+  if (visitEdit?.params.areaId) {
+    return buildDeviceInspectionAreaDetailPath(
+      'mobile',
+      visitEdit.params.areaId
+    );
+  }
+
+  const propertyEdit = matchPath(INSPECTION_PROPERTY_EDIT_PATTERN, pathname);
+  const { areaId, visitId } = propertyEdit?.params ?? {};
+
+  if (!areaId || !visitId) {
+    return null;
+  }
+
+  /* Mirrors InspectionPropertyEditSection's goBack(): opened from the area
+     detail it returns there, otherwise to the register wizard's draft. */
+  return isPropertyEditFromArea(new URLSearchParams(search))
+    ? `${buildDeviceInspectionAreaDetailPath('mobile', areaId)}?visit=${encodeURIComponent(visitId)}`
+    : `${buildDeviceInspectionRegisterPath('mobile')}?draft=${visitId}`;
+}
+
+function getDetailMobileBackHref(pathname: string, search: string) {
   if (
     pathname.startsWith('/mobile/profile/verify') ||
     pathname.startsWith('/mobile/profile/edit')
@@ -76,7 +131,10 @@ function getDetailMobileBackHref(pathname: string) {
     return buildDeviceTravelListPath('mobile');
   }
 
-  return buildDeviceRootPath('mobile');
+  return (
+    getInspectionAuthoringBackHref(pathname, search) ??
+    buildDeviceRootPath('mobile')
+  );
 }
 
 export function DetailMobileShell({
@@ -84,7 +142,7 @@ export function DetailMobileShell({
   className,
   title = 'DETAIL',
 }: DetailMobileShellProps) {
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   const resolvedTitle =
     title === 'DETAIL' ? getDetailMobileTitle(pathname) : title;
   const isProfileRoute = pathname.startsWith('/mobile/profile');
@@ -93,7 +151,7 @@ export function DetailMobileShell({
     <div className={cn('slcn-shell-detail-mobile', className)}>
       <MobileTopBar
         title={resolvedTitle}
-        backHref={getDetailMobileBackHref(pathname)}
+        backHref={getDetailMobileBackHref(pathname, search)}
       />
       <main
         className={cn(

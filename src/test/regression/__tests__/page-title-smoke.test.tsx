@@ -38,7 +38,11 @@ const SCREENS: ScreenCase[] = [
   { route: '/shoesRecom', title: '신발 추천', topBar: '신발 추천' },
   { route: '/travel/register', title: '새 여행 기록하기' },
   { route: '/map/register', title: '새 나들이 기록하기' },
-  { route: '/inspection/register', title: '임장 계획하기' },
+  {
+    route: '/inspection/register',
+    title: '임장 계획하기',
+    topBar: '임장 계획하기',
+  },
 ];
 
 function topBarTitle() {

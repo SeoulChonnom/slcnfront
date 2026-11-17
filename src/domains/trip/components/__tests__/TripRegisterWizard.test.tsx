@@ -4,6 +4,7 @@ import { tripApi } from '@/domains/trip/api/trip-api';
 import { tripFilesApi } from '@/domains/trip/api/trip-files-api';
 import { TripRegisterWizard } from '@/domains/trip/components/TripRegisterWizard';
 import type { FileAsset } from '@/domains/trip/types';
+import { expectAuthoringActionBar } from '@/test/helpers/action-bar';
 import { renderWithProviders } from '@/test/helpers/render';
 
 function fileAsset(overrides: Partial<FileAsset> = {}): FileAsset {
@@ -151,6 +152,22 @@ describe('TripRegisterWizard', () => {
     await user.type(screen.getByLabelText(/^나들이 이름/), '연말 나들이');
 
     expect(screen.queryByText('나들이 이름을 입력해 주세요.')).toBeNull();
+  });
+
+  it('uses the shared action bar with a Ghost cancel and a Ghost 이전', async () => {
+    const { user, container } = renderWithProviders(
+      <TripRegisterWizard device='main' onSubmit={vi.fn()} />,
+      { route: '/main/map/register' }
+    );
+
+    expectAuthoringActionBar(container, { exit: '취소', primary: '다음' });
+
+    await completeTripRegistrationForm(user, container);
+
+    expectAuthoringActionBar(container, { exit: '취소', primary: '저장' });
+    expect(
+      screen.getByRole('button', { name: '이전' }).getAttribute('data-variant')
+    ).toBe('ghost');
   });
 
   it('confirms before leaving once the form has unsaved input', async () => {
@@ -474,11 +491,11 @@ describe('TripRegisterWizard', () => {
     await completeTripRegistrationForm(user, container);
 
     expect(
-      screen.getByText('지도 정보').closest('li')?.getAttribute('data-active')
-    ).toBe('false');
+      screen.getByText('지도 정보').closest('li')?.getAttribute('data-state')
+    ).toBe('complete');
     expect(
-      screen.getByText('퀴즈 정보').closest('li')?.getAttribute('data-active')
-    ).toBe('true');
+      screen.getByText('퀴즈 정보').closest('li')?.getAttribute('data-state')
+    ).toBe('current');
     await user.click(screen.getByRole('button', { name: '저장' }));
 
     await waitFor(() => {

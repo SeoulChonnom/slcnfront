@@ -4,7 +4,9 @@ import type { DeviceType } from '@/app/router/route-constants';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { ErrorState } from '@/components/ui/ErrorState';
+import { FormActionBar } from '@/components/ui/FormActionBar';
 import { Skeleton } from '@/components/ui/Skeleton';
+import { StepIndicator } from '@/components/ui/StepIndicator';
 import { RegisterStepArea } from '@/domains/inspection/components/register/RegisterStepArea';
 import { RegisterStepBasicInfo } from '@/domains/inspection/components/register/RegisterStepBasicInfo';
 import { RegisterStepProperties } from '@/domains/inspection/components/register/RegisterStepProperties';
@@ -12,6 +14,7 @@ import {
   type RegisterWizardStep,
   useInspectionRegisterWizard,
 } from '@/domains/inspection/hooks/useInspectionRegisterWizard';
+import { INSPECTION_REGISTER_TITLE } from '@/domains/inspection/utils/inspection-titles';
 import {
   buildDeviceInspectionAreaDetailPath,
   buildDeviceInspectionAreaListPath,
@@ -100,43 +103,24 @@ export function InspectionRegisterSection({
       aria-busy={isSavingPlan || undefined}
     >
       {device === 'main' ? (
-        <h1 className='slcn-inspection-register__title'>임장 계획하기</h1>
+        <h1 className='slcn-inspection-register__title'>
+          {INSPECTION_REGISTER_TITLE}
+        </h1>
       ) : (
-        <h1 className='slcn-visually-hidden'>임장 계획하기</h1>
+        <h1 className='slcn-visually-hidden'>{INSPECTION_REGISTER_TITLE}</h1>
       )}
 
       <Card className='slcn-inspection-register__card' inert={isSavingPlan}>
-        <ol
-          className='slcn-inspection-register__step-indicator'
-          aria-label='임장 계획 단계'
-        >
-          {STEP_LABELS.map(({ step, label }) => {
-            const state =
-              step < wizard.step
-                ? 'complete'
-                : step === wizard.step
-                  ? 'current'
-                  : 'upcoming';
-
-            return (
-              <li
-                key={step}
-                data-state={state}
-                aria-current={state === 'current' ? 'step' : undefined}
-              >
-                <button
-                  type='button'
-                  disabled={
-                    isSavingPlan || (state === 'upcoming' && !wizard.visitId)
-                  }
-                  onClick={() => wizard.setStep(step)}
-                >
-                  <span aria-hidden='true'>{step}</span> {label}
-                </button>
-              </li>
-            );
-          })}
-        </ol>
+        <StepIndicator
+          label='임장 계획 단계'
+          steps={STEP_LABELS.map(({ step, label }) => ({
+            id: step,
+            label,
+            disabled: isSavingPlan || (step > wizard.step && !wizard.visitId),
+          }))}
+          currentId={wizard.step}
+          onSelect={wizard.setStep}
+        />
 
         {wizard.step === 1 ? (
           <RegisterStepArea
@@ -166,17 +150,27 @@ export function InspectionRegisterSection({
           </p>
         ) : null}
 
-        <div className='slcn-inspection-register__actions'>
-          <Button
-            variant='ghost'
-            disabled={isSavingPlan}
-            onClick={() => navigate(buildDeviceInspectionAreaListPath(device))}
-          >
-            나가기
-          </Button>
+        <FormActionBar
+          status={
+            wizard.step < 3 && !wizard.canAdvance
+              ? wizard.advanceBlockedReason
+              : null
+          }
+          start={
+            <Button
+              variant='ghost'
+              disabled={isSavingPlan}
+              onClick={() =>
+                navigate(buildDeviceInspectionAreaListPath(device))
+              }
+            >
+              나가기
+            </Button>
+          }
+        >
           {wizard.step > 1 ? (
             <Button
-              variant='secondary'
+              variant='ghost'
               disabled={isSavingPlan}
               onClick={wizard.goPrev}
             >
@@ -184,19 +178,9 @@ export function InspectionRegisterSection({
             </Button>
           ) : null}
           {wizard.step < 3 ? (
-            <span className='slcn-inspection-register__next-group'>
-              {!wizard.canAdvance && wizard.advanceBlockedReason ? (
-                <span
-                  className='slcn-inspection-register__next-reason'
-                  role='status'
-                >
-                  {wizard.advanceBlockedReason}
-                </span>
-              ) : null}
-              <Button disabled={!wizard.canAdvance} onClick={wizard.goNext}>
-                다음
-              </Button>
-            </span>
+            <Button disabled={!wizard.canAdvance} onClick={wizard.goNext}>
+              다음
+            </Button>
           ) : (
             <Button
               loading={isSavingPlan}
@@ -205,7 +189,7 @@ export function InspectionRegisterSection({
               계획 저장
             </Button>
           )}
-        </div>
+        </FormActionBar>
       </Card>
     </section>
   );

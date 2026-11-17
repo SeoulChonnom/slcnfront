@@ -9,6 +9,7 @@ import type {
   ViewedPropertyDetail,
 } from '@/domains/inspection/types';
 import { AppError } from '@/lib/api/errors';
+import { expectAuthoringActionBar } from '@/test/helpers/action-bar';
 import { renderWithProviders } from '@/test/helpers/render';
 import { server } from '@/test/helpers/server';
 
@@ -266,6 +267,30 @@ describe('InspectionPropertyEditSection autosave', () => {
         { questionId: 'q-dir', selectedCodes: ['SOUTH'] },
       ])
     );
+  });
+});
+
+describe('InspectionPropertyEditSection action bar', () => {
+  beforeEach(() => {
+    useInspectionVisitPropertyMock.mockReturnValue({
+      data: property(),
+      isPending: false,
+      isError: false,
+      refetch: vi.fn(),
+    });
+  });
+
+  afterEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('uses the shared action bar: delete leads, 매물 완료 is the one Primary', () => {
+    renderEdit();
+
+    expectAuthoringActionBar(document, {
+      remove: '매물 삭제',
+      primary: '매물 완료',
+    });
   });
 });
 

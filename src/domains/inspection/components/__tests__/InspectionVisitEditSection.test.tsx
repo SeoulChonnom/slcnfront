@@ -2,6 +2,7 @@ import { screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { InspectionVisitEditSection } from '@/domains/inspection/components/InspectionVisitEditSection';
 import type { InspectionVisitDetail } from '@/domains/inspection/types';
+import { expectAuthoringActionBar } from '@/test/helpers/action-bar';
 import { renderWithProviders } from '@/test/helpers/render';
 
 const useInspectionVisitForEditMock = vi.fn();
@@ -89,6 +90,21 @@ describe('InspectionVisitEditSection action hierarchy', () => {
     expect(
       document.querySelectorAll('.slcn-button[data-variant="danger"]')
     ).toHaveLength(0);
+  });
+
+  it('uses the shared action bar: delete leads, the status action is the one Primary', () => {
+    renderWithProviders(
+      <InspectionVisitEditSection
+        device='main'
+        areaId='area-1'
+        visitId='visit-1'
+      />
+    );
+
+    expectAuthoringActionBar(document, {
+      remove: '임장 기록 삭제',
+      primary: '지금 상태로 완료 시도',
+    });
   });
 
   it('opens a confirmation whose confirm button is the filled danger', async () => {
