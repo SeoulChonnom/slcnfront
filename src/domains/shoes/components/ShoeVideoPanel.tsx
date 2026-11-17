@@ -40,6 +40,8 @@ export function ShoeVideoPanel({ shoe }: ShoeVideoPanelProps) {
           className={cn(
             getButtonClassName({ variant: 'secondary', size: 'md' })
           )}
+          data-variant='secondary'
+          data-size='md'
         >
           영상 보러가기
         </a>

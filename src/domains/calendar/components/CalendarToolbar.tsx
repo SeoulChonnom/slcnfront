@@ -6,6 +6,7 @@ import type {
   CalendarNavigationModel,
 } from '@/domains/calendar/hooks/useCalendarSectionController';
 import type { CalendarMeta } from '@/domains/calendar/types';
+import { getChipTextColor } from '@/domains/calendar/utils/calendar-chip-color';
 import { cn } from '@/lib/utils/cn';
 
 type CalendarToolbarProps = {
@@ -48,7 +49,7 @@ function NavArrow({ direction, label, onClick }: NavArrowProps) {
 function getActiveChipStyle(calendar: CalendarMeta): CSSProperties {
   return {
     backgroundColor: calendar.backgroundColor,
-    color: calendar.textColor || undefined,
+    color: getChipTextColor(calendar.backgroundColor, calendar.textColor),
   };
 }
 
@@ -64,6 +65,8 @@ export function CalendarToolbar({
   onManageCalendars,
   className,
 }: CalendarToolbarProps) {
+  const unit = navigation.activeView === 'week' ? '주' : '달';
+
   return (
     <div className={cn('slcn-calendar-toolbar', className)}>
       <div className='slcn-calendar-toolbar__main'>
@@ -72,7 +75,7 @@ export function CalendarToolbar({
           <div className='slcn-calendar-toolbar__nav'>
             <NavArrow
               direction='prev'
-              label='이전 달'
+              label={`이전 ${unit}`}
               onClick={navigation.onPrev}
             />
             <Button variant='secondary' size='sm' onClick={navigation.onToday}>
@@ -80,7 +83,7 @@ export function CalendarToolbar({
             </Button>
             <NavArrow
               direction='next'
-              label='다음 달'
+              label={`다음 ${unit}`}
               onClick={navigation.onNext}
             />
           </div>

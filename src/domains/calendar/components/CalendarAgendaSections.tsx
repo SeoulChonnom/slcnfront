@@ -3,6 +3,7 @@ import dayjs from 'dayjs';
 import { useEffect, useMemo, useRef } from 'react';
 import { EmptyNote } from '@/components/ui/EmptyState';
 import { getTodayDateKey } from '@/domains/calendar/utils/calendar-date';
+import { cn } from '@/lib/utils/cn';
 
 type CalendarAgendaSectionsProps = {
   events: EventInput[];
@@ -170,7 +171,14 @@ export function CalendarAgendaSections({
           className='slcn-calendar-agenda-day'
           ref={section.isToday ? todayRef : undefined}
         >
-          <h2 className='slcn-calendar-agenda__heading'>{section.heading}</h2>
+          <h2
+            className={cn(
+              'slcn-calendar-agenda__heading',
+              section.isToday && 'slcn-calendar-agenda__heading--today'
+            )}
+          >
+            {section.heading}
+          </h2>
 
           {section.events.length === 0 ? (
             <EmptyNote className='slcn-calendar-agenda__empty'>

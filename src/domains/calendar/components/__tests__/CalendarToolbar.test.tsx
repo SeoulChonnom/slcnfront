@@ -16,20 +16,24 @@ const CALENDAR = {
   sortOrder: 1,
 };
 
-function renderToolbar(visibleCalendarIds: string[]) {
+function renderToolbar(
+  visibleCalendarIds: string[],
+  activeView: 'month' | 'week' = 'month',
+  calendar = CALENDAR
+) {
   return renderWithProviders(
     <CalendarToolbar
       navigation={{
         label: '2026년 4월',
         currentDate: '2026-04-01',
-        activeView: 'month',
+        activeView,
         onViewChange: vi.fn(),
         onPrev: vi.fn(),
         onToday: vi.fn(),
         onNext: vi.fn(),
       }}
       filters={{
-        calendars: [CALENDAR],
+        calendars: [calendar],
         visibleCalendarIds,
         createDisabled: false,
         onToggleCalendar: vi.fn(),
@@ -99,6 +103,43 @@ describe('CalendarToolbar structure', () => {
     expect(chip.getAttribute('aria-pressed')).toBe('false');
     expect(chip.getAttribute('data-active')).toBe('false');
     expect(chip.style.backgroundColor).toBe('');
+  });
+});
+
+describe('CalendarToolbar week view and chips', () => {
+  it('labels the arrows by the active view', () => {
+    const { unmount } = renderToolbar(['cal-1'], 'week');
+
+    expect(screen.getByRole('button', { name: '이전 주' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: '다음 주' })).toBeTruthy();
+    unmount();
+
+    renderToolbar(['cal-1'], 'month');
+
+    expect(screen.getByRole('button', { name: '이전 달' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: '다음 달' })).toBeTruthy();
+  });
+
+  it('keeps the today button inside the nav pill, whose buttons never shrink', () => {
+    const { container } = renderToolbar(['cal-1'], 'week');
+
+    const nav = container.querySelector('.slcn-calendar-toolbar__nav');
+    const today = screen.getByRole('button', { name: '오늘' });
+
+    expect(nav?.contains(today)).toBe(true);
+    expect(today.textContent).toBe('오늘');
+  });
+
+  it('picks a chip text colour that reaches 4.5:1 on the calendar colour', () => {
+    renderToolbar(['cal-1'], 'month', {
+      ...CALENDAR,
+      backgroundColor: '#1a73e8',
+      textColor: '#111111',
+    });
+
+    const chip = screen.getByRole('button', { name: '아영' });
+
+    expect(chip.style.color).toBe('rgb(255, 255, 255)');
   });
 });
 

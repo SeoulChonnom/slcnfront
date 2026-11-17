@@ -333,12 +333,19 @@ but the <a>
 
 .slcn-shell-mobile .slcn-calendar-agenda__chip-weekday {
   font-size: var(--text-fine);
-  font-weight: var(--weight-strong);
+  font-weight: var(--weight-body);
   color: var(--color-body-muted);
 }
 
 .slcn-shell-mobile .slcn-calendar-agenda__chip-day {
   font-size: var(--text-body);
+  font-weight: var(--weight-body);
+}
+
+/* Weight Budget (DESIGN.md 4, 8.12): 600 is kept for today / the selected day. */
+.slcn-shell-mobile
+  .slcn-calendar-agenda__chip--selected
+  .slcn-calendar-agenda__chip-day {
   font-weight: var(--weight-strong);
 }
 
@@ -377,8 +384,12 @@ but the <a>
 .slcn-shell-mobile .slcn-calendar-agenda__heading {
   margin: 0;
   font-size: var(--text-caption);
-  font-weight: var(--weight-strong);
+  font-weight: var(--weight-body);
   color: var(--color-body);
+}
+
+.slcn-shell-mobile .slcn-calendar-agenda__heading--today {
+  font-weight: var(--weight-strong);
 }
 
 /* ---- Scrollable agenda (whole period,
@@ -459,7 +470,8 @@ grouped by day) ---- */
 }
 
 .slcn-shell-mobile .slcn-shoes-brand-section__grid,
-.slcn-shell-mobile .slcn-shoe-detail-page__reviews-grid {
+.slcn-shell-mobile .slcn-shoe-detail-page__reviews-grid,
+.slcn-shell-detail-mobile .slcn-shoe-detail-page__reviews-grid {
   grid-template-columns: minmax(0, 1fr);
 }
 
@@ -476,6 +488,8 @@ grouped by day) ---- */
 /* Scoped for the same reason: unscoped, this overrode the desktop card's own
    18rem floor from components-common.css. */
 .slcn-shell-detail-mobile .slcn-shoe-detail-hero__media {
+  /* 4 / 3 instead of a square keeps the name and price above the fold. */
+  aspect-ratio: 4 / 3;
   min-height: 14rem;
   padding: 1.5rem;
 }

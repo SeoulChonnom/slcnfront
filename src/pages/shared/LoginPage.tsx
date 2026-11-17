@@ -16,6 +16,69 @@ type LoginPageProps = {
   device: DeviceType;
 };
 
+type ClearButtonProps = {
+  label: string;
+  onClick: () => void;
+};
+
+/** Shown only while the field has text; the glyph is small, the target is not. */
+function ClearButton({ label, onClick }: ClearButtonProps) {
+  return (
+    <button
+      type='button'
+      tabIndex={-1}
+      className='slcn-login-page__field-button'
+      onClick={onClick}
+      aria-label={label}
+    >
+      <svg
+        width='14'
+        height='14'
+        viewBox='0 0 24 24'
+        fill='none'
+        stroke='currentColor'
+        strokeWidth='2.4'
+        strokeLinecap='round'
+        aria-hidden='true'
+      >
+        <path d='M6 6l12 12M18 6L6 18' />
+      </svg>
+    </button>
+  );
+}
+
+type RevealButtonProps = {
+  isRevealed: boolean;
+  onClick: () => void;
+};
+
+function RevealButton({ isRevealed, onClick }: RevealButtonProps) {
+  return (
+    <button
+      type='button'
+      className='slcn-login-page__field-button'
+      onClick={onClick}
+      aria-label={isRevealed ? '비밀번호 숨기기' : '비밀번호 보기'}
+    >
+      <svg
+        width='18'
+        height='18'
+        viewBox='0 0 24 24'
+        fill='none'
+        stroke='currentColor'
+        strokeWidth='2'
+        strokeLinecap='round'
+        strokeLinejoin='round'
+        aria-hidden='true'
+      >
+        <path d='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z' />
+        <circle cx='12' cy='12' r='3' />
+        {isRevealed ? <path d='M4 4l16 16' /> : null}
+      </svg>
+    </button>
+  );
+}
+
 export function LoginPage({ device }: LoginPageProps) {
   const location = useLocation();
   const navigate = useNavigate();
@@ -27,6 +90,7 @@ export function LoginPage({ device }: LoginPageProps) {
   const passwordInputRef = useRef<HTMLInputElement>(null);
   const [userName, setUserName] = useState('');
   const [password, setPassword] = useState('');
+  const [isPasswordRevealed, setIsPasswordRevealed] = useState(false);
 
   useEffect(() => {
     if (authPhase !== 'authenticated') {
@@ -59,8 +123,16 @@ export function LoginPage({ device }: LoginPageProps) {
     userNameInputRef.current?.focus();
   }
 
+  function updatePassword(value: string) {
+    setPassword(value);
+
+    if (!value) {
+      setIsPasswordRevealed(false);
+    }
+  }
+
   function clearPassword() {
-    setPassword('');
+    updatePassword('');
     passwordInputRef.current?.focus();
   }
 
@@ -68,7 +140,7 @@ export function LoginPage({ device }: LoginPageProps) {
     <Card className='slcn-login-page' tone='default'>
       <div className='slcn-login-page__hero'>
         <img src={logo} alt='Seoul Chonnom' className='slcn-login-page__logo' />
-        <p className='slcn-login-page__welcome'>Seoul Chonnom</p>
+        <h1 className='slcn-login-page__title'>로그인</h1>
       </div>
       <form className='slcn-login-page__form' onSubmit={handleSubmit}>
         <TextField
@@ -80,61 +152,37 @@ export function LoginPage({ device }: LoginPageProps) {
           value={userName}
           onChange={(event) => setUserName(event.target.value)}
           trailing={
-            <button
-              type='button'
-              tabIndex={-1}
-              className='slcn-login-page__clear-button'
-              onClick={clearUserName}
-              aria-label='아이디 입력값 지우기'
-              disabled={!userName}
-            >
-              <svg
-                width='14'
-                height='14'
-                viewBox='0 0 24 24'
-                fill='none'
-                stroke='currentColor'
-                strokeWidth='2.4'
-                strokeLinecap='round'
-                aria-hidden='true'
-              >
-                <path d='M6 6l12 12M18 6L6 18' />
-              </svg>
-            </button>
+            userName ? (
+              <ClearButton
+                label='아이디 입력값 지우기'
+                onClick={clearUserName}
+              />
+            ) : null
           }
           required
         />
         <TextField
           ref={passwordInputRef}
           name='password'
-          type='password'
+          type={isPasswordRevealed ? 'text' : 'password'}
           label='비밀번호'
           placeholder='비밀번호를 입력해 주세요'
           autoComplete='current-password'
           value={password}
-          onChange={(event) => setPassword(event.target.value)}
+          onChange={(event) => updatePassword(event.target.value)}
           trailing={
-            <button
-              type='button'
-              tabIndex={-1}
-              className='slcn-login-page__clear-button'
-              onClick={clearPassword}
-              aria-label='비밀번호 입력값 지우기'
-              disabled={!password}
-            >
-              <svg
-                width='14'
-                height='14'
-                viewBox='0 0 24 24'
-                fill='none'
-                stroke='currentColor'
-                strokeWidth='2.4'
-                strokeLinecap='round'
-                aria-hidden='true'
-              >
-                <path d='M6 6l12 12M18 6L6 18' />
-              </svg>
-            </button>
+            password ? (
+              <span className='slcn-login-page__field-actions'>
+                <ClearButton
+                  label='비밀번호 입력값 지우기'
+                  onClick={clearPassword}
+                />
+                <RevealButton
+                  isRevealed={isPasswordRevealed}
+                  onClick={() => setIsPasswordRevealed((value) => !value)}
+                />
+              </span>
+            ) : null
           }
           required
         />

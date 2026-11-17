@@ -67,21 +67,6 @@ export function ShoeDetailSection({
         </div>
       ) : null}
 
-      <div className='slcn-shoe-detail-page__warning'>
-        <svg
-          width='16'
-          height='16'
-          viewBox='0 0 24 24'
-          fill='none'
-          stroke='var(--color-icon-muted)'
-          strokeWidth='2'
-          aria-hidden='true'
-        >
-          <path d='M7 17L17 7M9 7h8v8' />
-        </svg>
-        <span>사진을 클릭하면 구매 링크로 이동해요.</span>
-      </div>
-
       <ShoeDetailHero brand={brand} shoe={shoe} />
       <ShoeVideoPanel shoe={shoe} />
 

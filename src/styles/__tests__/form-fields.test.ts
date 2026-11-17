@@ -22,10 +22,7 @@ const ALLOWED_PATH_PREFIXES = [
   // The house finder's budget and map forms have their own design.
   '/src/domains/house/',
 ];
-const ALLOWED_SELECTOR_FRAGMENTS = [
-  // The login page is restyled by its own task.
-  '.slcn-login-page',
-];
+const ALLOWED_SELECTOR_FRAGMENTS: string[] = [];
 
 const FIELD_SELECTOR =
   /(^|[\s,>+~(])(input|textarea|select)\b|__input\b|__textarea\b|-input\b|photo-manager__caption|color-code|choice-editor__code|choice-editor__label|-edit-input|rename-input/;

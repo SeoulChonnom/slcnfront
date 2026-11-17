@@ -20,6 +20,8 @@ export type ShoeItem = {
   videoPosterUrl: string | null;
   videoDesc: string | null;
   info: string[];
+  /** Where to buy. Absent until a link is supplied; the purchase button is omitted without it. */
+  purchaseUrl?: string | null;
   reviews: ShoeReview[];
 };
 
