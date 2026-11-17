@@ -315,36 +315,28 @@ describe('HomeHubPage Memory Chronicle', () => {
     expect(screen.queryByText('검색 결과가 없어요')).toBeNull();
   });
 
-  it('keeps shoes and Film Art together under a secondary more navigation on both devices', () => {
+  it('keeps only the external Film Art link in the secondary links on both devices', () => {
     const { unmount } = renderHome(createModel(), 'main');
 
-    const desktopMore = screen.getByRole('navigation', { name: '더보기' });
+    const desktopLinks = screen.getByRole('navigation', { name: '바깥 링크' });
+    expect(within(desktopLinks).getAllByRole('link')).toHaveLength(1);
     expect(
-      within(desktopMore)
-        .getByRole('link', { name: '신발 기록' })
-        .getAttribute('href')
-    ).toBe('/main/shoesRecom');
-    expect(
-      within(desktopMore)
+      within(desktopLinks)
         .getByRole('link', { name: "Choi's Film Art" })
         .getAttribute('target')
     ).toBe('_blank');
     expect(
-      within(desktopMore)
+      within(desktopLinks)
         .getByRole('link', { name: "Choi's Film Art" })
         .getAttribute('rel')
     ).toBe('noreferrer');
+    expect(screen.queryByRole('link', { name: '신발 기록' })).toBeNull();
 
     unmount();
     renderHome(createModel(), 'mobile');
-    const mobileMore = screen.getByRole('navigation', { name: '더보기' });
+    const mobileLinks = screen.getByRole('navigation', { name: '바깥 링크' });
     expect(
-      within(mobileMore)
-        .getByRole('link', { name: '신발 기록' })
-        .getAttribute('href')
-    ).toBe('/mobile/shoesRecom');
-    expect(
-      within(mobileMore)
+      within(mobileLinks)
         .getByRole('link', { name: "Choi's Film Art" })
         .getAttribute('href')
     ).toBe('http://naver.me/52RjLNuT');

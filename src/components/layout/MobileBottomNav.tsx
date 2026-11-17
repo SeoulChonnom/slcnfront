@@ -1,7 +1,9 @@
 import { NavLink, useLocation } from 'react-router-dom';
 import type { DeviceType } from '@/app/router/route-constants';
+import { NavigationMoreMenu } from '@/components/layout/NavigationMoreMenu';
 import {
-  getMobileNavigationItems,
+  getPrimaryNavigationItems,
+  MORE_NAVIGATION_LABEL,
   type NavigationIconName,
 } from '@/components/layout/navigation-items';
 import { buildDeviceRootPath } from '@/lib/routing/route-builders';
@@ -96,7 +98,7 @@ function NavIcon({ name }: { name?: NavigationIconName }) {
       </svg>
     );
   }
-  if (name === 'shoes') {
+  if (name === 'more') {
     return (
       <svg
         width='22'
@@ -105,10 +107,12 @@ function NavIcon({ name }: { name?: NavigationIconName }) {
         fill='none'
         stroke='currentColor'
         strokeWidth='1.9'
+        strokeLinecap='round'
         aria-hidden='true'
       >
-        <path d='M3 16h16a2 2 0 002-2c0-1-1-1.6-2.5-2.2L13 9l-2-3H6v8l-3 2z' />
-        <path d='M3 16v2h18' />
+        <circle cx='5.5' cy='12' r='1' />
+        <circle cx='12' cy='12' r='1' />
+        <circle cx='18.5' cy='12' r='1' />
       </svg>
     );
   }
@@ -121,9 +125,7 @@ export function MobileBottomNav({
 }: MobileBottomNavProps) {
   const location = useLocation();
   const isHomeSurface = location.pathname === buildDeviceRootPath(device);
-  const navigationItems = getMobileNavigationItems(device).filter(
-    (item) => !(isHomeSurface && item.icon === 'shoes')
-  );
+  const navigationItems = getPrimaryNavigationItems(device);
 
   return (
     <nav
@@ -136,7 +138,7 @@ export function MobileBottomNav({
     >
       <ul className='slcn-mobile-bottom-nav__list'>
         {navigationItems.map((item) => (
-          <li key={item.label}>
+          <li key={item.id}>
             <NavLink
               to={item.to}
               end={item.end}
@@ -156,6 +158,14 @@ export function MobileBottomNav({
             </NavLink>
           </li>
         ))}
+        <NavigationMoreMenu device={device} variant='mobile'>
+          <span className='slcn-mobile-bottom-nav__icon'>
+            <NavIcon name='more' />
+          </span>
+          <span className='slcn-mobile-bottom-nav__label'>
+            {MORE_NAVIGATION_LABEL}
+          </span>
+        </NavigationMoreMenu>
       </ul>
     </nav>
   );

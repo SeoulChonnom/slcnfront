@@ -12,7 +12,6 @@ import { buildOptionalAssetImageUrl } from '@/lib/api/asset-url';
 import {
   buildDeviceCalendarMonthPath,
   buildDeviceHousePath,
-  buildDeviceShoesCatalogPath,
   buildDeviceTravelRegisterPath,
   buildDeviceTripListPath,
 } from '@/lib/routing/route-builders';
@@ -334,10 +333,9 @@ export function HomeHubPage({ device }: HomeHubPageProps) {
         </Link>
       ) : null}
 
-      <nav className='slcn-home__more' aria-label='더보기'>
-        <span className='slcn-home__more-label'>더보기</span>
+      <nav className='slcn-home__more' aria-label='바깥 링크'>
+        <span className='slcn-home__more-label'>바깥 링크</span>
         <div className='slcn-home__more-links'>
-          <Link to={buildDeviceShoesCatalogPath(device)}>신발 기록</Link>
           <a href='http://naver.me/52RjLNuT' target='_blank' rel='noreferrer'>
             Choi&apos;s Film Art
           </a>

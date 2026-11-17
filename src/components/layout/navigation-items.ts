@@ -1,6 +1,11 @@
-import type { DeviceType } from '@/app/router/route-constants';
+import { matchPath } from 'react-router-dom';
+import {
+  type DeviceType,
+  RESERVED_SHOE_BRAND_SEGMENTS,
+} from '@/app/router/route-constants';
 import {
   buildDeviceCalendarMonthPath,
+  buildDeviceHousePath,
   buildDeviceInspectionAreaListPath,
   buildDeviceRootPath,
   buildDeviceShoesCatalogPath,
@@ -14,44 +19,132 @@ export type NavigationIconName =
   | 'travel'
   | 'calendar'
   | 'inspection'
-  | 'shoes';
+  | 'more';
+
+type NavigationPlacement = 'primary' | 'more';
 
 export type NavigationItem = {
+  id:
+    | 'home'
+    | 'travel'
+    | 'trip'
+    | 'inspection'
+    | 'calendar'
+    | 'shoes'
+    | 'house';
+  /** The one name of the destination, used verbatim by both devices. */
   label: string;
   to: string;
+  placement: NavigationPlacement;
   /** Stable key for the icon, so renaming a label never drops its glyph. */
   icon?: NavigationIconName;
-  external?: boolean;
   end?: boolean;
 };
 
-export function getDesktopHomeNavigationItems(
+/** Label of the control that opens the More destinations. */
+export const MORE_NAVIGATION_LABEL = '더보기';
+
+/**
+ * The single list of destinations, in display order (DESIGN.md section 10).
+ * Desktop header and mobile tab bar both derive from this list.
+ */
+export function getNavigationDestinations(
   device: DeviceType
 ): NavigationItem[] {
   return [
-    { label: '홈', to: buildDeviceRootPath(device), end: true },
-    { label: '여행', to: buildDeviceTravelListPath(device) },
-    { label: '나들이', to: buildDeviceTripListPath(device) },
-    { label: '임장', to: buildDeviceInspectionAreaListPath(device) },
-    { label: '달력', to: buildDeviceCalendarMonthPath(device) },
-  ];
-}
-
-export function getMobileNavigationItems(device: DeviceType): NavigationItem[] {
-  return [
-    { label: '홈', icon: 'home', to: buildDeviceRootPath(device), end: true },
-    { label: '나들이', icon: 'trip', to: buildDeviceTripListPath(device) },
-    { label: '여행', icon: 'travel', to: buildDeviceTravelListPath(device) },
     {
+      id: 'home',
+      label: '홈',
+      icon: 'home',
+      to: buildDeviceRootPath(device),
+      placement: 'primary',
+      end: true,
+    },
+    {
+      id: 'travel',
+      label: '여행',
+      icon: 'travel',
+      to: buildDeviceTravelListPath(device),
+      placement: 'primary',
+    },
+    {
+      id: 'trip',
+      label: '나들이',
+      icon: 'trip',
+      to: buildDeviceTripListPath(device),
+      placement: 'primary',
+    },
+    {
+      id: 'inspection',
       label: '임장',
       icon: 'inspection',
       to: buildDeviceInspectionAreaListPath(device),
+      placement: 'primary',
     },
     {
+      id: 'calendar',
       label: '달력',
       icon: 'calendar',
       to: buildDeviceCalendarMonthPath(device),
+      placement: 'primary',
     },
-    { label: '신발', icon: 'shoes', to: buildDeviceShoesCatalogPath(device) },
+    {
+      id: 'shoes',
+      label: '신발 추천',
+      to: buildDeviceShoesCatalogPath(device),
+      placement: 'more',
+    },
+    {
+      id: 'house',
+      label: '내집찾기',
+      to: buildDeviceHousePath(device),
+      placement: 'more',
+    },
   ];
+}
+
+export function getPrimaryNavigationItems(device: DeviceType) {
+  return getNavigationDestinations(device).filter(
+    (item) => item.placement === 'primary'
+  );
+}
+
+export function getMoreNavigationItems(device: DeviceType) {
+  return getNavigationDestinations(device).filter(
+    (item) => item.placement === 'more'
+  );
+}
+
+/**
+ * Whether the route belongs to a More destination. The shoes destination also
+ * owns the shoe detail route (`/:brand/:shoesName`), which is told apart from
+ * every other two-segment route by its brand not being a reserved segment.
+ */
+export function isMoreItemCurrent(
+  item: NavigationItem,
+  pathname: string,
+  device: DeviceType
+) {
+  if (matchPath({ path: item.to, end: false }, pathname)) {
+    return true;
+  }
+
+  if (item.id !== 'shoes') {
+    return false;
+  }
+
+  const detail = matchPath(
+    `${buildDeviceRootPath(device)}/:brand/:shoesName`,
+    pathname
+  );
+  return (
+    detail !== null &&
+    !RESERVED_SHOE_BRAND_SEGMENTS.includes(detail.params.brand ?? '')
+  );
+}
+
+export function isMoreSectionCurrent(pathname: string, device: DeviceType) {
+  return getMoreNavigationItems(device).some((item) =>
+    isMoreItemCurrent(item, pathname, device)
+  );
 }

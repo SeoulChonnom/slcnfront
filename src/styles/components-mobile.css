@@ -98,7 +98,7 @@
 
 /* Columns follow the item count rather than a fixed number, so adding a
    destination never pushes the last tab onto a second row. The home surface
-   drops one item, and both counts share this rule. */
+   keeps the same six slots on every screen. */
 .slcn-mobile-bottom-nav__list {
   display: grid;
   grid-auto-flow: column;

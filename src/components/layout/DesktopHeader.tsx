@@ -2,7 +2,11 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import type { DeviceType } from '@/app/router/route-constants';
 import logo from '@/assets/img/SLCN.webp';
-import { getDesktopHomeNavigationItems } from '@/components/layout/navigation-items';
+import { NavigationMoreMenu } from '@/components/layout/NavigationMoreMenu';
+import {
+  getPrimaryNavigationItems,
+  MORE_NAVIGATION_LABEL,
+} from '@/components/layout/navigation-items';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { Modal } from '@/components/ui/Modal';
 import { ThemeChoice } from '@/components/ui/ThemeChoice';
@@ -51,7 +55,7 @@ export function DesktopHeader({
   const popoverId = useId();
   const navigate = useNavigate();
   const location = useLocation();
-  const navigationItems = getDesktopHomeNavigationItems(device);
+  const navigationItems = getPrimaryNavigationItems(device);
   const fallbackUser = useAuthStore((state) => state.userInfo);
   const profile = useProfile();
   const profileImageUrl = buildOptionalAssetImageUrl(
@@ -155,7 +159,7 @@ export function DesktopHeader({
           <nav aria-label='주요 메뉴'>
             <ul className='slcn-desktop-header__nav-list'>
               {navigationItems.map((item) => (
-                <li key={item.label}>
+                <li key={item.id}>
                   <NavLink
                     to={item.to}
                     end={item.end}
@@ -170,6 +174,16 @@ export function DesktopHeader({
                   </NavLink>
                 </li>
               ))}
+              <NavigationMoreMenu device={device} variant='desktop'>
+                <span>{MORE_NAVIGATION_LABEL}</span>
+                <svg
+                  className='slcn-nav-more__chevron'
+                  viewBox='0 0 24 24'
+                  aria-hidden='true'
+                >
+                  <path d='M6 9l6 6 6-6' />
+                </svg>
+              </NavigationMoreMenu>
             </ul>
           </nav>
 

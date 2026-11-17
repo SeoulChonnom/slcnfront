@@ -90,6 +90,43 @@ describe('DesktopHeader', () => {
     ).toBe('page');
   });
 
+  it('opens the 더보기 menu with the More destinations and closes it', async () => {
+    const { user } = renderWithProviders(<DesktopHeader />, {
+      route: '/main/calendar',
+    });
+    const trigger = screen.getByRole('button', { name: '더보기' });
+
+    expect(trigger.getAttribute('data-current')).toBeNull();
+    await user.click(trigger);
+    const menu = screen.getByRole('menu', { name: '더보기' });
+    expect(
+      within(menu)
+        .getAllByRole('menuitem')
+        .map((item) => item.textContent)
+    ).toEqual(['신발 추천', '내집찾기']);
+
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('menu', { name: '더보기' })).toBeNull();
+    expect(document.activeElement).toBe(trigger);
+
+    await user.click(trigger);
+    await user.click(document.body);
+    expect(screen.queryByRole('menu', { name: '더보기' })).toBeNull();
+  });
+
+  it.each(['/main/shoesRecom', '/main/nike/pegasus', '/main/house'])(
+    'marks 더보기 as current on %s',
+    (route) => {
+      renderWithProviders(<DesktopHeader />, { route });
+
+      expect(
+        screen
+          .getByRole('button', { name: '더보기' })
+          .getAttribute('data-current')
+      ).toBe('true');
+    }
+  );
+
   it('opens the profile menu and closes it with Escape or an outside press', async () => {
     const { user } = renderWithProviders(<DesktopHeader />, {
       route: '/main/calendar',
