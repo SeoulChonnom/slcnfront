@@ -3,6 +3,7 @@ import '@fullcalendar/daygrid/internal';
 import '@fullcalendar/timegrid/internal';
 import type {
   DateSelectArg,
+  DayCellContentArg,
   EventClickArg,
   EventDropArg,
   EventInput,
@@ -26,12 +27,25 @@ type CalendarTimelineViewProps = {
   allDaySlot?: boolean;
   slotMinTime?: string;
   slotMaxTime?: string;
+  scrollTime?: string;
+  /** Show the bare day numeral in each cell (month grid only). */
+  hasDayNumberCells?: boolean;
   onSelect: (selection: { start: Date; end: Date; allDay: boolean }) => void;
   onDateClick?: (selection: { date: Date; allDay: boolean }) => void;
   onEventClick: (event: EventClickArg['event']) => void;
   onEventDrop: (arg: EventDropArg) => Promise<void>;
   onEventResize: (arg: EventResizeDoneArg) => Promise<void>;
 };
+
+/**
+ * A custom `dayCellContent` makes FullCalendar print it in every day cell it
+ * renders, including the week view's all-day row and each time column, which
+ * is how a date came to appear three times in the week view. So it is only
+ * supplied for the month grid, where the numeral is the cell's label.
+ */
+function renderDayNumber(arg: DayCellContentArg) {
+  return String(arg.date.getDate());
+}
 
 export function CalendarTimelineView({
   currentDate,
@@ -47,6 +61,8 @@ export function CalendarTimelineView({
   allDaySlot,
   slotMinTime,
   slotMaxTime,
+  scrollTime,
+  hasDayNumberCells = false,
   onSelect,
   onDateClick,
   onEventClick,
@@ -62,7 +78,7 @@ export function CalendarTimelineView({
         initialView={initialView}
         initialDate={currentDate}
         headerToolbar={false}
-        dayCellContent={(arg) => String(arg.date.getDate())}
+        dayCellContent={hasDayNumberCells ? renderDayNumber : undefined}
         eventDidMount={(arg) => {
           const color =
             arg.event.backgroundColor || arg.event.borderColor || '';
@@ -79,6 +95,7 @@ export function CalendarTimelineView({
         allDaySlot={allDaySlot}
         slotMinTime={slotMinTime}
         slotMaxTime={slotMaxTime}
+        scrollTime={scrollTime}
         eventDisplay='block'
         select={(selection: DateSelectArg) => {
           onSelect({

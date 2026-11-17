@@ -40,6 +40,7 @@ export function CalendarMonthView({
       selectable={selectable}
       dayMaxEvents={3}
       fixedWeekCount={false}
+      hasDayNumberCells
       onSelect={onSelect}
       onDateClick={onDateClick}
       onEventClick={onEventClick}

@@ -570,7 +570,24 @@ input[type="number"]::-webkit-inner-spin-button {
 .slcn-calendar-toolbar {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.75rem;
+}
+
+/* Row one: heading group on the left, view switch and add on the right.
+   It wraps once on a narrow screen. */
+.slcn-calendar-toolbar__main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+}
+
+.slcn-calendar-toolbar__heading,
+.slcn-calendar-toolbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
 }
 
 .slcn-calendar-toolbar__title {
@@ -578,17 +595,6 @@ input[type="number"]::-webkit-inner-spin-button {
   font-size: var(--text-display-md);
   font-weight: var(--weight-strong);
   line-height: 1.05;
-}
-
-.slcn-calendar-toolbar__controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  align-items: center;
-}
-
-.slcn-calendar-toolbar__controls > .slcn-button[data-variant="primary"] {
-  margin-left: auto;
 }
 
 .slcn-calendar-toolbar__nav {
@@ -621,61 +627,45 @@ input[type="number"]::-webkit-inner-spin-button {
   min-width: auto;
 }
 
-.slcn-calendar-toolbar__legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.625rem;
-}
-
+/* Row two: chips, then the manage link at the end of the row. */
 .slcn-calendar-toolbar__legend-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.625rem;
+  gap: 0.5rem 0.75rem;
 }
 
-.slcn-calendar-toolbar__legend-row .slcn-calendar-toolbar__legend {
+.slcn-calendar-toolbar__legend {
+  display: flex;
+  min-inline-size: 0;
   flex: 1;
-}
-
-.slcn-calendar-toolbar__legend-row > .slcn-button {
-  margin-left: auto;
-  flex-shrink: 0;
-}
-
-.slcn-calendar-toolbar__legend-label {
+  flex-wrap: wrap;
+  gap: 0.5rem;
   margin: 0;
-  font-size: var(--text-fine);
-  font-weight: var(--weight-strong);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--color-body-muted);
-  flex-shrink: 0;
+  padding: 0;
+  border: 0;
 }
 
 .slcn-calendar-toolbar__chip {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  min-height: 2.5rem;
+  min-height: 2.25rem;
   padding: 0 0.875rem;
-  border: 1px solid var(--color-hairline);
+  border: 0;
   border-radius: var(--radius-pill);
   background: var(--color-surface-soft);
   color: var(--color-ink);
   font-size: var(--text-caption);
-  font-weight: var(--weight-strong);
+  font-weight: var(--weight-body);
+  cursor: pointer;
 }
 
+/* Selected: the calendar's own colour fills the chip (set inline), and the
+   heavier label means the state is not carried by colour alone. */
 .slcn-calendar-toolbar__chip[data-active="true"] {
+  font-weight: var(--weight-strong);
   box-shadow: none;
-}
-
-.slcn-calendar-toolbar__chip[data-active="false"] {
-  /* Off-state is carried by the dropped fill, not by dimming the label:
-     opacity below ~0.7 pushes this text under 4.5:1. */
-  background: transparent;
-  color: var(--color-body-secondary);
 }
 
 .slcn-calendar-toolbar__chip-dot {
@@ -683,6 +673,26 @@ input[type="number"]::-webkit-inner-spin-button {
   height: 0.75rem;
   border: 1px solid var(--color-hairline);
   border-radius: var(--radius-pill);
+}
+
+/* A text link, not a bar or a button: it sits at the end of the legend row. */
+.slcn-calendar-toolbar__manage {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 0.25rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-body-secondary);
+  font-family: inherit;
+  font-size: var(--text-caption);
+  font-weight: var(--weight-body);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.slcn-calendar-toolbar__manage:hover {
+  color: var(--color-ink);
 }
 
 .slcn-calendar-loading {
@@ -730,17 +740,27 @@ input[type="number"]::-webkit-inner-spin-button {
   border-color: var(--color-divider-soft);
 }
 
-.slcn-calendar-surface .fc-col-header-cell-cushion,
-.slcn-calendar-surface .fc-daygrid-day-number,
-.slcn-calendar-surface .fc-timegrid-axis-cushion,
-.slcn-calendar-surface .fc-timegrid-slot-label-cushion {
-  color: var(--color-ink);
-  font-weight: var(--weight-strong);
+/* Weight budget (DESIGN.md 4, 8.12). The header row and the numerals are
+   weight 400; 600 is held back for today, days that hold an event, and
+   event titles, so emphasis marks the days that matter. */
+.slcn-calendar-surface .fc-col-header-cell-cushion {
+  color: var(--color-body-secondary);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-body);
 }
 
 .slcn-calendar-surface .fc-daygrid-day-number {
   padding: 0.5rem;
-  font-weight: var(--weight-strong);
+  color: var(--color-ink);
+  font-weight: var(--weight-body);
+}
+
+/* The time axis is scaffolding: the quietest text in the grid. */
+.slcn-calendar-surface .fc-timegrid-axis-cushion,
+.slcn-calendar-surface .fc-timegrid-slot-label-cushion {
+  color: var(--color-body-muted);
+  font-size: var(--text-fine);
+  font-weight: var(--weight-body);
 }
 
 /* Day number at top-left of each cell (FullCalendar default is top-right).
@@ -759,14 +779,12 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 }
 
 .slcn-calendar-surface .fc-day-sun .fc-col-header-cell-cushion,
-.slcn-calendar-surface .fc-day-sun .fc-daygrid-day-number,
-.slcn-calendar-surface .fc-day-sun .fc-timegrid-axis-cushion {
+.slcn-calendar-surface .fc-day-sun .fc-daygrid-day-number {
   color: var(--color-weekend-sun);
 }
 
 .slcn-calendar-surface .fc-day-sat .fc-col-header-cell-cushion,
-.slcn-calendar-surface .fc-day-sat .fc-daygrid-day-number,
-.slcn-calendar-surface .fc-day-sat .fc-timegrid-axis-cushion {
+.slcn-calendar-surface .fc-day-sat .fc-daygrid-day-number {
   color: var(--color-weekend-sat);
 }
 
@@ -781,6 +799,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 .slcn-calendar-surface .fc-day-today .fc-daygrid-day-number {
   background: var(--color-primary);
   color: var(--color-on-primary);
+  font-weight: var(--weight-strong);
   border-radius: var(--radius-pill);
   width: 2rem;
   height: 2rem;
@@ -788,6 +807,29 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   align-items: center;
   justify-content: center;
   padding: 0;
+}
+
+/* The whole day cell is the target, not the numeral. FullCalendar already
+   routes a click anywhere in the cell to dateClick; this stretches the
+   numeral's own box (a transparent ::after over the day frame, below events
+   and "+N more", which are positioned above it) so what an assistive tool or
+   a pointer measures as "the date" is the cell. */
+.slcn-calendar-surface .fc .fc-daygrid-day-number {
+  position: static;
+}
+
+.slcn-calendar-surface .fc .fc-daygrid-day-number::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* A day that holds an event: FullCalendar renders the numeral and the events
+   as siblings inside the day frame, so :has() can reach across. */
+.slcn-calendar-surface
+  .fc-daygrid-day-frame:has(.fc-daygrid-event)
+  .fc-daygrid-day-number {
+  font-weight: var(--weight-strong);
 }
 
 .slcn-calendar-surface .fc-daygrid-block-event {
@@ -843,6 +885,18 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 .slcn-calendar-surface .fc-timegrid-axis-frame,
 .slcn-calendar-surface .fc-timegrid-slot-label-frame {
   justify-content: center;
+}
+
+/* Week view: slots are 30 minutes, so 1.375rem a slot is a 44px hour (the
+   spec asks for 40-48px). The grid scrolls inside its own frame (see
+   CalendarWeekView), which keeps the day headers in view. */
+.slcn-calendar-surface .fc-timegrid-slot {
+  height: 1.375rem;
+}
+
+/* The current-time line, in today's column. */
+.slcn-calendar-surface .fc {
+  --fc-now-indicator-color: var(--color-error);
 }
 
 .slcn-calendar-modal {
@@ -1956,10 +2010,17 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   }
 }
 
+/* One segmented control (DESIGN.md 8.13). SegmentedControl renders it as a
+   tablist; ThemeChoice renders the same classes over native radios and
+   menuitemradio buttons, because those roles are what its contexts need.
+   The active segment is Seoul Pink with a heavier label, so the selected
+   option is never carried by colour alone. */
 .slcn-segmented-control {
   display: inline-grid;
   grid-auto-flow: column;
+  min-inline-size: 0;
   gap: 0.25rem;
+  margin: 0;
   padding: 4px;
   border: none;
   border-radius: var(--radius-pill);
@@ -1967,16 +2028,61 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   box-shadow: none;
 }
 
+/* ThemeChoice: the track fills its container and the options share it. */
+.slcn-segmented-control--fill {
+  display: grid;
+  grid-auto-columns: 1fr;
+}
+
 .slcn-segmented-control__button {
-  padding: 0.5rem 1rem;
+  display: inline-flex;
+  min-width: 2.75rem;
+  min-height: 1.75rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1rem;
+  border: 0;
   border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-body-secondary);
+  font-family: inherit;
   font-size: var(--text-caption);
-  font-weight: var(--weight-strong);
+  font-weight: var(--weight-body);
+  cursor: pointer;
+  transition:
+    background var(--duration-fast) var(--easing-standard),
+    color var(--duration-fast) var(--easing-standard);
+}
+
+.slcn-segmented-control__button:hover {
+  color: var(--color-ink);
 }
 
 .slcn-segmented-control__button[data-active="true"] {
-  background: var(--color-canvas-pure);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: var(--weight-strong);
   box-shadow: none;
+}
+
+/* ThemeChoice hides the native radio; the label draws the state and the
+   focus ring (the Visible Control Rule, DESIGN.md 13). */
+.slcn-segmented-control__button input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.slcn-segmented-control__button:has(input:focus-visible) {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.slcn-segmented-control__button input:focus-visible {
+  outline: none;
 }
 
 .slcn-skeleton {
@@ -2717,79 +2823,6 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   min-height: 14rem;
   font-size: var(--text-body);
   color: var(--color-body-secondary);
-}
-
-/* Theme choice. Three options in one row: the group reads as a single
-   control rather than three loose buttons, which is what keeps it from
-   looking like a settings panel dropped into an account menu. */
-.slcn-theme-choice {
-  display: grid;
-  min-inline-size: 0;
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
-  gap: 2px;
-  margin: 0;
-  padding: 2px;
-  /* --color-hairline rather than a white mix: a mix off canvas-pure reads on
-     paper but vanishes on the dark surface, and the three options then look
-     like loose buttons instead of one control. This token flips. */
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-md);
-  background: color-mix(in srgb, var(--color-ink) 4%, transparent);
-}
-
-.slcn-theme-choice__option {
-  display: flex;
-  min-height: 44px;
-  align-items: center;
-  justify-content: center;
-  border: 0;
-  border-radius: var(--radius-md);
-  background: transparent;
-  color: var(--color-body-secondary);
-  font-family: inherit;
-  font-size: var(--text-caption);
-  font-weight: var(--weight-body);
-  cursor: pointer;
-  transition:
-    background var(--duration-fast) var(--easing-standard),
-    color var(--duration-fast) var(--easing-standard);
-}
-
-/* The native radio carries the semantics and the keyboard behaviour; the
-   label draws the state, so the input is hidden from sight but not from the
-   accessibility tree or focus order. */
-.slcn-theme-choice__option input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  overflow: hidden;
-}
-
-.slcn-theme-choice__option:hover {
-  color: var(--color-ink);
-}
-
-.slcn-theme-choice__option[data-checked="true"] {
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-  font-weight: var(--weight-strong);
-}
-
-.slcn-theme-choice__option:has(input:focus-visible) {
-  outline: 2px solid var(--color-focus-ring);
-  outline-offset: 2px;
-}
-
-/* The input keeps drawing its own ring underneath the label's; the 1px clip
-   above hides it, so nothing shows today -- the same "correct by accident"
-   the dropzone comment calls out. Suppress it explicitly, matching the guard
-   RadioGroup and FileDropzone already carry, so this stays right if the clip
-   ever changes. */
-.slcn-theme-choice__option input:focus-visible {
-  outline: none;
 }
 
 /* ── prefers-reduced-motion: reduce ───────────────────────────────────────

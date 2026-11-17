@@ -23,6 +23,11 @@ type ThemeChoiceProps = {
 };
 
 /**
+ * Renders through the shared segmented-control CSS (DESIGN.md 8.13) but not
+ * through the SegmentedControl component: that one is a tablist, and this
+ * needs native radios (or menuitemradio inside the account menu), which carry
+ * their own roles and arrow-key behaviour.
+ *
  * Three options rather than a light/dark switch. A switch has to choose a
  * side on first load, and that choice then quietly outranks the reader's
  * operating-system setting forever; 'system' is what gives it back.
@@ -37,7 +42,10 @@ export function ThemeChoice({ inMenu = false, className }: ThemeChoiceProps) {
 
   return (
     <fieldset
-      className={cn('slcn-theme-choice', className)}
+      className={cn(
+        'slcn-segmented-control slcn-segmented-control--fill',
+        className
+      )}
       aria-label={GROUP_LABEL}
     >
       {THEME_PREFERENCES.map((option) => {
@@ -48,10 +56,10 @@ export function ThemeChoice({ inMenu = false, className }: ThemeChoiceProps) {
             <button
               key={option}
               type='button'
-              className='slcn-theme-choice__option'
+              className='slcn-segmented-control__button'
               role='menuitemradio'
               aria-checked={checked}
-              data-checked={checked}
+              data-active={checked}
               onClick={() => setPreference(option)}
             >
               {LABELS[option]}
@@ -62,8 +70,8 @@ export function ThemeChoice({ inMenu = false, className }: ThemeChoiceProps) {
         return (
           <label
             key={option}
-            className='slcn-theme-choice__option'
-            data-checked={checked}
+            className='slcn-segmented-control__button'
+            data-active={checked}
           >
             <input
               type='radio'

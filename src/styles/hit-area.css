@@ -1,0 +1,86 @@
+/* The Hit Area Rule (DESIGN.md 13): 44 x 44px is the area that responds, not
+   the area that is drawn. The controls below are drawn smaller on purpose
+   (chips, tabs, text links); on touch devices a transparent ::after grows the
+   target to 44px without moving anything. The same query as the Touch targets
+   block in components-common.css: a narrow viewport or a coarse pointer, so a
+   touch laptop gets it at any width and desktop density is unchanged.
+
+   Because the target is a pseudo-element, the control's own box still measures
+   its drawn size; check these with elementFromPoint, not getBoundingClientRect.
+   Where two targets sit close together the gap is widened so their 44px areas
+   stay at least 8px apart. */
+
+@media (max-width: 640px), (pointer: coarse) {
+  .slcn-calendar-toolbar__manage,
+  .slcn-inspection-area-list__filter,
+  .slcn-travel-album__tab,
+  .slcn-inspection-qrow__history-toggle,
+  .slcn-inspection-area-detail__crumb a,
+  .slcn-inspection-crumb a,
+  .slcn-inspection-property-detail__nav a,
+  .slcn-inspection-property-edit__breadcrumb a,
+  .slcn-inspection-area-detail-rail__more,
+  .slcn-inspection-area-detail-gallery__more,
+  .slcn-shoe-detail-page__back {
+    position: relative;
+  }
+
+  .slcn-calendar-toolbar__manage::after,
+  .slcn-inspection-area-list__filter::after,
+  .slcn-travel-album__tab::after,
+  .slcn-inspection-qrow__history-toggle::after,
+  .slcn-inspection-area-detail__crumb a::after,
+  .slcn-inspection-crumb a::after,
+  .slcn-inspection-property-detail__nav a::after,
+  .slcn-inspection-property-edit__breadcrumb a::after,
+  .slcn-inspection-area-detail-rail__more::after,
+  .slcn-inspection-area-detail-gallery__more::after,
+  .slcn-shoe-detail-page__back::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+
+  /* An inline link inside a paragraph has no box of its own to hang the
+     target on. */
+  .slcn-inspection-property-edit__breadcrumb a {
+    display: inline-block;
+  }
+
+  /* The prev/next arrows are 36px wide: widen them to 44px for real, so the
+     44px areas of the three buttons in the pill never overlap each other. */
+  .slcn-calendar-toolbar__nav .slcn-calendar-toolbar__nav-arrow {
+    min-width: 2.75rem;
+  }
+
+  /* A wrapped row of 38px chips: 14px between rows keeps the 44px areas 8px
+     apart (38 + 2 x 3px overhang + 14 = 8px clear). */
+  .slcn-inspection-area-list__filters .slcn-inspection-area-list__chip-row {
+    row-gap: 0.875rem;
+  }
+
+  /* A select cannot carry a pseudo-element, so this one grows for real. */
+  .slcn-inspection-area-list__filters .slcn-inspection-area-list__sort select {
+    min-height: 2.75rem;
+  }
+
+  /* Calendar legend: manage link sits beside the chips with room for its
+     44px width. */
+  .slcn-calendar-toolbar__legend-row {
+    column-gap: 1.25rem;
+  }
+}
+
+/* The chip scroller clips on both axes, which would shave the pseudo-element
+   hit areas off the chips' top and bottom. Padding gives them room and the
+   negative margin takes it back, so nothing moves. */
+@media (max-width: 833px) {
+  .slcn-inspection-area-list__filters .slcn-inspection-area-list__chip-row {
+    padding-block: 0.5rem;
+    margin-block: -0.5rem;
+  }
+}
