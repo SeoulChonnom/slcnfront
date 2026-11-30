@@ -5,13 +5,12 @@ import {
   useRef,
   useState,
 } from 'react';
-import { TravelImage } from '@/domains/travel/components/TravelImage';
+import { TravelPhotoGallery } from '@/domains/travel/components/TravelPhotoGallery';
 import type {
   TravelDay,
   TravelPhoto,
   TravelPlace,
 } from '@/domains/travel/types';
-import { buildOptionalAssetImageUrl } from '@/lib/api/asset-url';
 
 type TravelPhotoAlbumProps = {
   photos: TravelPhoto[];
@@ -38,30 +37,6 @@ type PhotoGroup = {
   label: string;
   photos: TravelPhoto[];
 };
-
-function PhotoGrid({ photos }: { photos: TravelPhoto[] }) {
-  return (
-    <ul className='slcn-travel-album__grid'>
-      {photos.map((photo) => {
-        const url = buildOptionalAssetImageUrl(photo.photoFileId, 'home-thumb');
-        return (
-          <li
-            key={photo.id}
-            className='slcn-travel-album__photo slcn-travel-thumb'
-            aria-label={photo.caption ?? '여행 사진'}
-          >
-            <TravelImage
-              src={url}
-              alt=''
-              className='slcn-travel-thumb-img'
-              loading='lazy'
-            />
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
 
 export function TravelPhotoAlbum({
   photos,
@@ -158,6 +133,7 @@ export function TravelPhotoAlbum({
         <div
           className='slcn-travel-album__tabs'
           role='tablist'
+          aria-label='사진 분류'
           onKeyDown={handleTabKeyDown}
         >
           {FILTER_TABS.map((tab, index) => (
@@ -186,11 +162,9 @@ export function TravelPhotoAlbum({
         id={ALBUM_PANEL_ID}
         role='tabpanel'
         aria-labelledby={getAlbumTabId(filter)}
-        // biome-ignore lint/a11y/noNoninteractiveTabindex: WAI-ARIA tabpanel has no focusable content of its own, so the panel itself must be reachable
-        tabIndex={0}
       >
         {filter === 'all' ? (
-          <PhotoGrid photos={photos} />
+          <TravelPhotoGallery photos={photos} title='사진 앨범' />
         ) : (
           <div className='slcn-travel-album__groups'>
             {(filter === 'byDay' ? byDayGroups : byPlaceGroups).map((group) => (
@@ -198,7 +172,7 @@ export function TravelPhotoAlbum({
                 <h3 className='slcn-travel-album__group-title'>
                   {group.label}
                 </h3>
-                <PhotoGrid photos={group.photos} />
+                <TravelPhotoGallery photos={group.photos} title={group.label} />
               </section>
             ))}
           </div>

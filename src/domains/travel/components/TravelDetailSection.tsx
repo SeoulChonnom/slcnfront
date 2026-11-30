@@ -99,67 +99,19 @@ function TravelDetailContent({
 }: TravelDetailContentProps) {
   return (
     <>
-      {/* Hero card: cover image + info block in one white card */}
-      <div className='slcn-travel-detail__hero-card'>
-        {/* Cover image area */}
-        <div className='slcn-travel-detail__hero slcn-travel-hatch'>
-          <span className='slcn-travel-detail__nights'>
-            {travel.nightsDaysLabel}
-          </span>
-          <TravelImage
-            src={heroCoverUrl}
-            alt={travel.title}
-            className='slcn-travel-cover-img'
-            fetchPriority='high'
-            fallback={
-              /* Map placeholder icon (shown when no cover photo) */
-              <span
-                className='slcn-travel-detail__hero-placeholder'
-                aria-hidden='true'
-              >
-                <svg
-                  aria-hidden='true'
-                  width='48'
-                  height='48'
-                  viewBox='0 0 24 24'
-                  fill='none'
-                  xmlns='http://www.w3.org/2000/svg'
-                >
-                  <path
-                    d='M9 3L3 6v15l6-3 6 3 6-3V3l-6 3-6-3Z'
-                    stroke='currentColor'
-                    strokeWidth='1.5'
-                    strokeLinecap='round'
-                    strokeLinejoin='round'
-                  />
-                  <line
-                    x1='9'
-                    y1='3'
-                    x2='9'
-                    y2='18'
-                    stroke='currentColor'
-                    strokeWidth='1.5'
-                    strokeLinecap='round'
-                  />
-                  <line
-                    x1='15'
-                    y1='6'
-                    x2='15'
-                    y2='21'
-                    stroke='currentColor'
-                    strokeWidth='1.5'
-                    strokeLinecap='round'
-                  />
-                </svg>
-              </span>
-            }
-          />
-        </div>
-
-        {/* Info block */}
+      <header className='slcn-travel-detail__hero-card'>
+        <TravelImage
+          src={heroCoverUrl}
+          alt={travel.title}
+          className='slcn-travel-detail__hero'
+          fetchPriority='high'
+        />
         <div className='slcn-travel-detail__title-block'>
           <div className='slcn-travel-detail__meta'>
             <span className='slcn-travel-detail__region'>{travel.region}</span>
+            <span className='slcn-travel-detail__nights'>
+              {travel.nightsDaysLabel}
+            </span>
             <span className='slcn-travel-detail__dates'>
               {travel.dateRangeLabel}
             </span>
@@ -171,7 +123,7 @@ function TravelDetailContent({
             </p>
           ) : null}
         </div>
-      </div>
+      </header>
 
       <div className='slcn-travel-detail__sections'>
         <section className='slcn-travel-detail__section' id='section-days'>
