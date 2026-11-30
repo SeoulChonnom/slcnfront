@@ -25,5 +25,10 @@ export function TripDetailPage() {
     );
   }
 
-  return <TripDetailSection tripDetail={tripDetailQuery.data} />;
+  return (
+    <TripDetailSection
+      key={tripDetailQuery.data.id}
+      tripDetail={tripDetailQuery.data}
+    />
+  );
 }

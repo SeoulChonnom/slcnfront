@@ -7,7 +7,7 @@ import { ErrorState } from '@/components/ui/ErrorState';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { InterestStars } from '@/domains/inspection/components/InterestStars';
 import { InfoIcon } from '@/domains/inspection/components/property-detail/icons';
-import { formatInterestSummary } from '@/domains/inspection/components/property-detail/interest-summary';
+import { formatInterestLabel } from '@/domains/inspection/components/property-detail/interest-summary';
 import { PropertyAnswerList } from '@/domains/inspection/components/property-detail/PropertyAnswerList';
 import { PropertyBreadcrumb } from '@/domains/inspection/components/property-detail/PropertyBreadcrumb';
 import { PropertyLineageStrip } from '@/domains/inspection/components/property-detail/PropertyLineageStrip';
@@ -17,10 +17,11 @@ import {
   useDeleteInspectionProperty,
   useInspectionProperty,
 } from '@/domains/inspection/hooks/inspection-queries';
+import { formatVisitedAtDate } from '@/domains/inspection/utils/inspection-format';
 import {
-  formatPropertyName,
-  formatVisitedAtDate,
-} from '@/domains/inspection/utils/inspection-format';
+  formatPropertyTitle,
+  hasPropertyUnit,
+} from '@/domains/inspection/utils/property-title';
 import {
   buildDeviceInspectionAreaDetailPath,
   buildDeviceInspectionPropertyDetailPath,
@@ -89,13 +90,16 @@ export function InspectionPropertyDetailSection({
     );
   }
 
-  const propertyLabel = `${data.complexName} ${formatPropertyName(data.name)}`;
+  const title = formatPropertyTitle(data);
+  const hasUnit = hasPropertyUnit(data);
+  // The complex name sits above the unit; when the title already is the
+  // complex name (no usable unit), repeating it would state it twice.
+  const propertyLabel = hasUnit ? `${data.complexName} ${title}` : title;
   const areaVisitDetailPath = `${buildDeviceInspectionAreaDetailPath(device, areaId)}?visit=${encodeURIComponent(data.visitId)}`;
   const pros = toListItems(data.pros);
   const cons = toListItems(data.cons);
-  const requiredCount = data.answers.filter((answer) => answer.required).length;
-  const optionalCount = data.answers.length - requiredCount;
-  const interestSummary = formatInterestSummary(data.interestLevel);
+  const answeredCount = data.answers.filter((answer) => answer.answered).length;
+  const interestLabel = formatInterestLabel(data.interestLevel);
 
   return (
     <section className='slcn-inspection-property-detail' data-device={device}>
@@ -110,35 +114,29 @@ export function InspectionPropertyDetailSection({
 
       <header className='slcn-inspection-property-detail__head'>
         <div className='slcn-inspection-property-detail__head-text'>
-          <p className='slcn-inspection-property-detail__complex'>
-            {data.complexName}
-          </p>
-          <h1 className='slcn-inspection-property-detail__title'>
-            {formatPropertyName(data.name)}
-          </h1>
+          {hasUnit ? (
+            <p className='slcn-inspection-property-detail__complex'>
+              {data.complexName}
+            </p>
+          ) : null}
+          <h1 className='slcn-inspection-property-detail__title'>{title}</h1>
           {data.location?.roadAddress ? (
             <p className='slcn-inspection-property-detail__address'>
               {data.location.roadAddress}
             </p>
           ) : null}
-          <div className='slcn-inspection-property-detail__rating'>
-            <InterestStars level={data.interestLevel} />
-            {interestSummary ? (
-              <span className='slcn-inspection-property-detail__rating-summary'>
-                {interestSummary}
-              </span>
-            ) : null}
-          </div>
+          {data.interestLevel !== null ? (
+            <div className='slcn-inspection-property-detail__rating'>
+              <InterestStars level={data.interestLevel} />
+              {interestLabel ? (
+                <span className='slcn-inspection-property-detail__rating-summary'>
+                  {interestLabel}
+                </span>
+              ) : null}
+            </div>
+          ) : null}
         </div>
         <div className='slcn-inspection-property-detail__head-actions'>
-          <Button
-            type='button'
-            variant='ghost'
-            size='sm'
-            onClick={() => setIsDeleteOpen(true)}
-          >
-            삭제
-          </Button>
           <LinkButton
             variant='secondary'
             size='sm'
@@ -151,6 +149,14 @@ export function InspectionPropertyDetailSection({
           >
             매물 수정
           </LinkButton>
+          <Button
+            type='button'
+            variant='danger-quiet'
+            size='sm'
+            onClick={() => setIsDeleteOpen(true)}
+          >
+            삭제
+          </Button>
         </div>
       </header>
 
@@ -226,7 +232,9 @@ export function InspectionPropertyDetailSection({
           <div className='slcn-inspection-section__head'>
             <h2 className='slcn-inspection-section__title'>문답</h2>
             <span className='slcn-inspection-section__count'>
-              필수 {requiredCount}개 · 선택 {optionalCount}개
+              {answeredCount === data.answers.length
+                ? `질문 ${data.answers.length}개`
+                : `질문 ${data.answers.length}개 중 ${answeredCount}개 답변`}
             </span>
           </div>
           <PropertyAnswerList answers={data.answers} />
@@ -253,7 +261,7 @@ export function InspectionPropertyDetailSection({
               data.prevProperty.propertyId
             )}
           >
-            ← 이전 매물 · {formatPropertyName(data.prevProperty.name)}
+            ← 이전 매물 · {formatPropertyTitle(data.prevProperty)}
           </Link>
         ) : (
           <Link to={areaVisitDetailPath}>← 이 임장의 매물 목록</Link>
@@ -266,7 +274,7 @@ export function InspectionPropertyDetailSection({
               data.nextProperty.propertyId
             )}
           >
-            다음 매물 · {formatPropertyName(data.nextProperty.name)} →
+            다음 매물 · {formatPropertyTitle(data.nextProperty)} →
           </Link>
         ) : null}
       </nav>

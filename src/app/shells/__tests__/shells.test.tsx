@@ -1,9 +1,72 @@
 import { screen } from '@testing-library/react';
-import { DetailMobileShell } from '@/app/shells/DetailMobileShell';
+import {
+  DetailMobileShell,
+  getDetailMobileTitle,
+} from '@/app/shells/DetailMobileShell';
 import { MainDesktopShell } from '@/app/shells/MainDesktopShell';
-import { MainMobileShell } from '@/app/shells/MainMobileShell';
+import {
+  getMainMobileTitle,
+  MainMobileShell,
+} from '@/app/shells/MainMobileShell';
 import { PublicShell } from '@/app/shells/PublicShell';
+import {
+  TRAVEL_EDIT_TITLE,
+  TRAVEL_REGISTER_TITLE,
+} from '@/domains/travel/utils/travel-titles';
+import { TRIP_REGISTER_TITLE } from '@/domains/trip/utils/trip-titles';
 import { renderWithProviders } from '@/test/helpers/render';
+
+function topBarTitle() {
+  return document.querySelector('.slcn-mobile-topbar__title-text')?.textContent;
+}
+
+describe('mobile top bar titles', () => {
+  it.each([
+    ['/mobile', '홈'],
+    ['/mobile/travel', '여행'],
+    ['/mobile/travel/travel-1', '여행'],
+    ['/mobile/map', '나들이'],
+    ['/mobile/inspection', '임장'],
+    ['/mobile/inspection/area-1', '임장'],
+    ['/mobile/calendar', '달력'],
+    ['/mobile/calendar/week', '달력'],
+    ['/mobile/shoesRecom', '신발 추천'],
+    ['/mobile/house', '내집찾기'],
+  ])('names %s after its destination: %s', (pathname, title) => {
+    expect(getMainMobileTitle(pathname)).toBe(title);
+  });
+
+  it.each([
+    ['/mobile/map/trip-1', '나들이'],
+    ['/mobile/nike/pegasus', '신발 추천'],
+    ['/mobile/map/register', '새 나들이 기록하기'],
+    ['/mobile/travel/register', '새 여행 기록하기'],
+    ['/mobile/travel/travel-1/edit', '여행 수정'],
+    ['/mobile/inspection/register', '임장 계획하기'],
+    ['/mobile/inspection/area-1/visit/visit-1/edit', '임장 기록 수정'],
+    [
+      '/mobile/inspection/area-1/visit/visit-1/property/prop-1/edit',
+      '매물 편집',
+    ],
+    ['/mobile/profile', '마이페이지'],
+    ['/mobile/profile/verify', '본인 확인'],
+    ['/mobile/profile/edit', '사용자 정보 수정'],
+  ])('titles the detail route %s: %s', (pathname, title) => {
+    expect(getDetailMobileTitle(pathname)).toBe(title);
+  });
+
+  it('uses the same words for authoring screens as the desktop page titles', () => {
+    expect(getDetailMobileTitle('/mobile/map/register')).toBe(
+      TRIP_REGISTER_TITLE
+    );
+    expect(getDetailMobileTitle('/mobile/travel/register')).toBe(
+      TRAVEL_REGISTER_TITLE
+    );
+    expect(getDetailMobileTitle('/mobile/travel/x/edit')).toBe(
+      TRAVEL_EDIT_TITLE
+    );
+  });
+});
 
 describe('shell components', () => {
   it('renders the desktop shell with header and footer', () => {
@@ -19,6 +82,18 @@ describe('shell components', () => {
     expect(screen.getByText('desktop-content')).toBeTruthy();
     expect(screen.getByRole('link', { name: 'SLCN 홈으로 이동' })).toBeTruthy();
     expect(screen.getByText('© 2024 SLCN.')).toBeTruthy();
+  });
+
+  it('keeps the global header on the house route and marks 더보기 current', () => {
+    renderWithProviders(<MainDesktopShell />, { route: '/main/house' });
+
+    expect(screen.getByRole('link', { name: 'SLCN 홈으로 이동' })).toBeTruthy();
+    expect(
+      screen
+        .getByRole('button', { name: '더보기' })
+        .getAttribute('data-current')
+    ).toBe('true');
+    expect(screen.queryByText('© 2024 SLCN.')).toBeNull();
   });
 
   it('hides the film footer link only on the desktop home route', () => {
@@ -44,7 +119,7 @@ describe('shell components', () => {
     );
 
     expect(screen.getByText('mobile-content')).toBeTruthy();
-    expect(screen.getByText('서울 촌놈')).toBeTruthy();
+    expect(topBarTitle()).toBe('홈');
     expect(
       screen.getByRole('navigation', { name: '모바일 하단 내비게이션' })
     ).toBeTruthy();
@@ -79,8 +154,7 @@ describe('shell components', () => {
       }
     );
 
-    expect(screen.getByText('새 여행')).toBeTruthy();
-    expect(screen.queryByText('신발 상세')).toBeNull();
+    expect(topBarTitle()).toBe('새 여행 기록하기');
     expect(
       screen
         .getByRole('link', { name: '이전 화면으로 이동' })
@@ -98,8 +172,7 @@ describe('shell components', () => {
       }
     );
 
-    expect(screen.getByText('여행 수정')).toBeTruthy();
-    expect(screen.queryByText('신발 상세')).toBeNull();
+    expect(topBarTitle()).toBe('여행 수정');
     expect(
       screen
         .getByRole('link', { name: '이전 화면으로 이동' })

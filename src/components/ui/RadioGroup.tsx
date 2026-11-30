@@ -1,4 +1,5 @@
 import { type Ref, useId } from 'react';
+import { RequiredMark } from '@/components/ui/RequiredMark';
 import { cn } from '@/lib/utils/cn';
 
 type RadioOption = {
@@ -45,7 +46,7 @@ export function RadioGroup({
       {label ? (
         <span id={labelId} className='slcn-radio-group__field-label'>
           {label}
-          {required ? <span aria-hidden='true'> *</span> : null}
+          {required ? <RequiredMark /> : null}
         </span>
       ) : null}
       <div

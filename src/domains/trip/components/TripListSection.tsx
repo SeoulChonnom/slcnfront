@@ -1,9 +1,11 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { DeviceType } from '@/app/router/route-constants';
+import { getDestinationLabel } from '@/components/layout/navigation-items';
 import { LinkButton } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { ErrorState } from '@/components/ui/ErrorState';
+import { SearchField } from '@/components/ui/SearchField';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { useAuthStore } from '@/domains/auth/store/auth-store';
 import { TripCard } from '@/domains/trip/components/TripCard';
@@ -47,54 +49,52 @@ export function TripListSection({ device }: TripListSectionProps) {
     );
   }, [data, query]);
 
+  const hasRecords = !isPending && !isError && (data?.length ?? 0) > 0;
+
   return (
     <section className='slcn-trip-list-section'>
-      <h1 className='slcn-trip-list-section__title'>서울 촌놈 나들이 기록</h1>
+      {/* The mobile top bar already shows this name directly above. */}
+      <h1
+        className={
+          device === 'mobile'
+            ? 'slcn-visually-hidden'
+            : 'slcn-trip-list-section__title'
+        }
+      >
+        {getDestinationLabel('trip')}
+      </h1>
 
-      <div className='slcn-trip-list-section__toolbar'>
-        <div className='slcn-trip-list-section__search-wrap'>
-          <svg
-            className='slcn-trip-list-section__search-icon'
-            width='18'
-            height='18'
-            viewBox='0 0 24 24'
-            fill='none'
-            stroke='color-mix(in srgb, var(--color-border-strong) 75%, var(--color-ink) 25%)'
-            strokeWidth='2'
-            aria-hidden='true'
-          >
-            <circle cx='11' cy='11' r='7' />
-            <path d='M20 20l-3.2-3.2' />
-          </svg>
-          <input
-            type='search'
-            className='slcn-trip-list-section__search-input'
+      {hasRecords ? (
+        <div className='slcn-trip-list-section__toolbar'>
+          <SearchField
+            className='slcn-trip-list-section__search-wrap'
+            label='나들이 검색'
             placeholder='날짜 · 나들이 이름 · 유형으로 검색'
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={setQuery}
           />
-        </div>
-        {isAdmin ? (
-          <LinkButton
-            to={buildDeviceTripRegisterPath(device)}
-            className='slcn-trip-list-section__register-btn'
-          >
-            <svg
-              width='16'
-              height='16'
-              viewBox='0 0 24 24'
-              fill='none'
-              stroke='currentColor'
-              strokeWidth='2.2'
-              strokeLinecap='round'
-              aria-hidden='true'
+          {isAdmin ? (
+            <LinkButton
+              to={buildDeviceTripRegisterPath(device)}
+              className='slcn-trip-list-section__register-btn'
             >
-              <path d='M12 5v14M5 12h14' />
-            </svg>
-            새 나들이 기록하기
-          </LinkButton>
-        ) : null}
-      </div>
+              <svg
+                width='16'
+                height='16'
+                viewBox='0 0 24 24'
+                fill='none'
+                stroke='currentColor'
+                strokeWidth='2.2'
+                strokeLinecap='round'
+                aria-hidden='true'
+              >
+                <path d='M12 5v14M5 12h14' />
+              </svg>
+              새 나들이 기록하기
+            </LinkButton>
+          ) : null}
+        </div>
+      ) : null}
 
       {isPending ? (
         <div
@@ -123,8 +123,14 @@ export function TripListSection({ device }: TripListSectionProps) {
         <EmptyState
           title='아직 남긴 나들이가 없어요.'
           description='다녀온 기록을 적어 두면 다시 꺼내 볼 수 있어요.'
-          actionLabel={isAdmin ? '새 나들이 기록하기' : undefined}
-          actionTo={isAdmin ? buildDeviceTripRegisterPath(device) : undefined}
+          action={
+            isAdmin
+              ? {
+                  label: '새 나들이 기록하기',
+                  to: buildDeviceTripRegisterPath(device),
+                }
+              : undefined
+          }
           headingLevel={2}
         />
       ) : null}
@@ -134,28 +140,13 @@ export function TripListSection({ device }: TripListSectionProps) {
       data &&
       data.length > 0 &&
       filteredTrips.length === 0 ? (
-        <div className='slcn-trip-list-section__no-result'>
-          <div className='slcn-trip-list-section__no-result-icon'>
-            <svg
-              width='24'
-              height='24'
-              viewBox='0 0 24 24'
-              fill='none'
-              stroke='color-mix(in srgb, var(--color-border-strong) 84%, var(--color-ink) 16%)'
-              strokeWidth='2'
-              aria-hidden='true'
-            >
-              <circle cx='11' cy='11' r='7' />
-              <path d='M20 20l-3.2-3.2' />
-            </svg>
-          </div>
-          <h2 className='slcn-trip-list-section__no-result-title'>
-            검색 결과가 없어요
-          </h2>
-          <p className='slcn-trip-list-section__no-result-desc'>
-            &ldquo;{query}&rdquo; 와 맞는 나들이를 찾지 못했어요.
-          </p>
-        </div>
+        <EmptyState
+          title='검색 결과가 없어요.'
+          description={`“${query}”와 맞는 나들이를 찾지 못했어요.`}
+          action={{ label: '검색어 지우기', onClick: () => setQuery('') }}
+          actionVariant='secondary'
+          headingLevel={2}
+        />
       ) : null}
 
       {!isPending && !isError && filteredTrips.length > 0 ? (

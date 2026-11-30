@@ -3,6 +3,8 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { FileDropzone } from '@/components/ui/FileDropzone';
+import { FormActionBar } from '@/components/ui/FormActionBar';
+import { RequiredMark } from '@/components/ui/RequiredMark';
 import { TextField } from '@/components/ui/TextField';
 import { TravelDayEditor } from '@/domains/travel/components/TravelDayEditor';
 import {
@@ -333,7 +335,7 @@ export function TravelRegisterForm({
           <div className='slcn-field slcn-travel-register-form__date-field'>
             <label htmlFor={startDateId} className='slcn-field__label'>
               <span>시작일</span>
-              <span aria-hidden='true'> *</span>
+              <RequiredMark />
             </label>
             <div
               className='slcn-field__control slcn-travel-register-form__date-control'
@@ -385,7 +387,7 @@ export function TravelRegisterForm({
           <div className='slcn-field slcn-travel-register-form__date-field'>
             <label htmlFor={endDateId} className='slcn-field__label'>
               <span>종료일</span>
-              <span aria-hidden='true'> *</span>
+              <RequiredMark />
             </label>
             <div
               className='slcn-field__control slcn-travel-register-form__date-control'
@@ -479,13 +481,7 @@ export function TravelRegisterForm({
       <div className='slcn-travel-register-form__section'>
         <h2 className='slcn-travel-register-form__section-title'>
           대표 사진
-          <span
-            className='slcn-travel-register-form__required-mark'
-            aria-hidden='true'
-          >
-            {' '}
-            *
-          </span>
+          <RequiredMark />
         </h2>
         <p className='slcn-travel-register-form__section-sub'>
           여행 목록과 상세 상단에 보이는 대표 이미지예요. 반드시 등록해야 저장할
@@ -494,6 +490,7 @@ export function TravelRegisterForm({
         <FileDropzone
           label='대표 사진'
           hideLabel
+          prominent
           required
           accept='.jpg,.jpeg,.png'
           prompt='대표 사진을 끌어다 놓거나 선택하세요'
@@ -638,19 +635,23 @@ export function TravelRegisterForm({
       ) : null}
 
       {/* ── Footer ──────────────────────────────────────────────────────── */}
-      <div className='slcn-travel-register-form__footer'>
-        <Button
-          type='button'
-          variant='secondary'
-          onClick={onCancel}
-          disabled={isPending}
-        >
-          취소
-        </Button>
-        <Button type='submit' variant='primary' fullWidth loading={isPending}>
+      <FormActionBar
+        isSticky
+        start={
+          <Button
+            type='button'
+            variant='ghost'
+            onClick={onCancel}
+            disabled={isPending}
+          >
+            취소
+          </Button>
+        }
+      >
+        <Button type='submit' variant='primary' loading={isPending}>
           {submitLabel}
         </Button>
-      </div>
+      </FormActionBar>
 
       <ConfirmDialog
         isOpen={pendingDateChange !== null}

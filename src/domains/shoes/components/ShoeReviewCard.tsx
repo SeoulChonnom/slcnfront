@@ -23,7 +23,10 @@ export function ShoeReviewCard({ review }: ShoeReviewCardProps) {
             decoding='async'
           />
         </div>
-        <p className='slcn-shoe-review-card__caption'>{review.description}</p>
+        <p className='slcn-shoe-review-card__caption'>
+          {review.description}
+          <span aria-hidden='true'> ↗</span>
+        </p>
       </Card>
     </a>
   );

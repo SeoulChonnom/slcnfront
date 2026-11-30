@@ -1,5 +1,5 @@
 import type { DeviceType } from '@/app/router/route-constants';
-import { Card } from '@/components/ui/Card';
+import { getDestinationLabel } from '@/components/layout/navigation-items';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { ShoeBrandSection } from '@/domains/shoes/components/ShoeBrandSection';
 import { useShoeCatalog } from '@/domains/shoes/hooks/useShoeCatalog';
@@ -10,17 +10,20 @@ type ShoesCatalogSectionProps = {
 
 export function ShoesCatalogSection({ device }: ShoesCatalogSectionProps) {
   const catalog = useShoeCatalog();
-  const showIntro = true;
+  const title = getDestinationLabel('shoes');
+  const showIntro = catalog.length > 0;
 
   return (
     <section className='slcn-shoes-catalog-page'>
-      {showIntro ? (
-        <Card className='slcn-shoes-catalog-page__intro' tone='pink' blob>
-          <h1 className='slcn-shoes-catalog-page__title'>
-            서울 촌놈's 신발 추천
-          </h1>
-        </Card>
-      ) : null}
+      {device === 'main' ? (
+        // The title sits directly on the page frame; a padded card around it
+        // would indent it from the frame's left edge.
+        <h1 className='slcn-shoes-catalog-page__title'>{title}</h1>
+      ) : (
+        // The mobile top bar already shows this name directly above, so the
+        // heading stays only for screen readers.
+        <h1 className='slcn-visually-hidden'>{title}</h1>
+      )}
 
       {catalog.length ? (
         <nav

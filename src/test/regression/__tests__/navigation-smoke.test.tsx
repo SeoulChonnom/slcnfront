@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import type { ReactElement } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { Footer } from '@/components/layout/Footer';
@@ -146,9 +146,13 @@ describe('navigation smoke', () => {
     expect(screen.queryByRole('link', { name: '서울 촌놈 달력' })).toBeNull();
   });
 
-  it('keeps shoes out of the mobile home primary navigation', () => {
+  it('keeps the same mobile tab slots on the home surface', () => {
     renderInApp(<MobileBottomNav device='mobile' />, '/mobile');
 
-    expect(screen.queryByRole('link', { name: /신발/i })).toBeNull();
+    expect(
+      within(screen.getByRole('navigation'))
+        .getAllByRole('listitem')
+        .map((item) => item.textContent)
+    ).toEqual(['홈', '여행', '나들이', '임장', '달력', '더보기']);
   });
 });

@@ -2,9 +2,9 @@
    공통 토큰과 프리미티브(별·재방문 마크·DRAFT 배지·태그 칩)는 inspection.css에 있다.
    이 파일에는 이 화면에만 쓰는 레이아웃만 둔다. */
 
-.slcn-inspection-area-list {
-  max-width: 77.5rem;
-  margin-inline: auto;
+/* The desktop page frame owns this page's width, side padding and top offset
+   (DESIGN.md section 5), so only the mobile shell keeps its own padding. */
+.slcn-inspection-area-list[data-device="mobile"] {
   padding-inline: var(--space-6);
   padding-block: var(--fr-block) var(--fr-block-lg);
 }
@@ -31,7 +31,7 @@
 }
 
 .slcn-inspection-area-list__title {
-  font-size: var(--text-display-lg);
+  font-size: var(--text-display-md);
   font-weight: var(--weight-strong);
   line-height: 1.18;
   letter-spacing: -0.02em;
@@ -39,8 +39,15 @@
 
 .slcn-inspection-area-list__subline {
   margin-top: var(--space-2);
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   font-size: var(--text-caption);
+}
+
+/* On mobile the heading is visually hidden (the top bar shows the name), so
+   the subline is the first line and needs no gap above it. */
+.slcn-inspection-area-list[data-device="mobile"]
+  .slcn-inspection-area-list__subline {
+  margin-top: 0;
 }
 
 /* ── Toolbar: search + filter chips + sort ────────────────────────────── */
@@ -51,35 +58,6 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
   margin-bottom: var(--space-6);
-}
-
-.slcn-inspection-area-list__search {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.slcn-inspection-area-list__search-icon {
-  position: absolute;
-  left: 1.125rem;
-  color: var(--color-icon-muted);
-  pointer-events: none;
-}
-
-.slcn-inspection-area-list__search input {
-  width: 100%;
-  height: 3.25rem;
-  padding: 0 var(--space-4) 0 3rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--color-hairline);
-  background: var(--color-canvas-pure);
-  font: inherit;
-  font-size: var(--text-body-lg);
-  color: var(--color-ink);
-}
-
-.slcn-inspection-area-list__search input::placeholder {
-  color: var(--color-body-muted);
 }
 
 .slcn-inspection-area-list__filters {
@@ -109,7 +87,7 @@
   cursor: pointer;
   background: var(--color-canvas-pure);
   border: 1px solid var(--color-border-strong);
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   font-size: var(--text-caption);
   white-space: nowrap;
   transition: border-color var(--duration-fast) var(--easing-standard);
@@ -144,7 +122,7 @@
   background: var(--color-canvas-pure);
   color: var(--color-body);
   font: inherit;
-  font-size: var(--text-caption);
+  font-size: var(--text-body);
   cursor: pointer;
 }
 
@@ -171,8 +149,8 @@
 
 .slcn-inspection-area-row {
   display: grid;
-  grid-template-columns: 5.5rem minmax(0, 1fr) 15rem 10.5rem;
-  gap: var(--space-5);
+  grid-template-columns: minmax(0, 1fr) 14rem;
+  gap: var(--space-6);
   align-items: start;
   padding: var(--space-6) var(--space-3);
   text-decoration: none;
@@ -189,53 +167,7 @@
   outline-offset: -2px;
 }
 
-/* Visit-count rail (§4.4) — decorative dots, but the number + "최근 MM.DD"
-   next to them carry the actual count so it's never color-only. */
-.slcn-inspection-area-row__visits {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.4375rem;
-}
-
-.slcn-inspection-area-row__visits-count {
-  font-size: var(--text-display-sm);
-  font-weight: var(--weight-strong);
-  line-height: 1;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-}
-
-.slcn-inspection-area-row__visits-count small {
-  margin-left: 0.125rem;
-  font-size: var(--text-caption);
-  font-weight: var(--weight-body);
-  color: var(--color-body-muted);
-  letter-spacing: 0;
-}
-
-.slcn-inspection-area-row__visits-dots {
-  display: flex;
-  gap: 0.25rem;
-}
-
-.slcn-inspection-area-row__visits-dots i {
-  width: 0.375rem;
-  height: 0.375rem;
-  border-radius: var(--radius-pill);
-  background: var(--color-border-strong);
-}
-
-.slcn-inspection-area-row__visits-dots i[data-latest="true"] {
-  background: var(--color-primary);
-}
-
-.slcn-inspection-area-row__visits-last {
-  font-size: var(--text-fine);
-  color: var(--color-body-muted);
-}
-
-/* Main column — name, description, one-liner, tags */
+/* Main column — name first, then labelled metadata, one-liner, tags */
 
 .slcn-inspection-area-row__main {
   min-width: 0;
@@ -246,7 +178,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: var(--space-2);
-  font-size: var(--text-display-sm);
+  font-size: var(--text-tagline);
   font-weight: var(--weight-strong);
   letter-spacing: -0.01em;
 }
@@ -258,43 +190,45 @@
 .slcn-inspection-area-row__desc {
   margin-top: 0.1875rem;
   font-size: var(--text-caption);
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-inspection-area-row__quote {
   margin-top: var(--space-3);
   max-width: 34rem;
-  font-size: var(--text-body-lg);
+  font-size: var(--text-body);
   line-height: 1.5;
-}
-
-.slcn-inspection-area-row__quote--empty {
-  color: var(--color-body-muted);
 }
 
 .slcn-inspection-area-row__tags {
   margin-top: var(--space-4);
 }
 
-/* Meta column — revisit intent, last-visit date, second line */
+/* Metadata line — status chip, then each figure as "label value". The label
+   recedes (muted) and the value leads (ink); a count is never the first or
+   largest thing in the row. */
 
 .slcn-inspection-area-row__meta {
-  display: grid;
-  gap: var(--space-3);
-  padding-top: 0.375rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-4);
+  margin-top: var(--space-3);
 }
 
-.slcn-inspection-area-row__metaline {
-  display: block;
+.slcn-inspection-area-row__fact {
   font-size: var(--text-caption);
   line-height: 1.5;
+  white-space: nowrap;
+}
+
+.slcn-inspection-area-row__fact-label {
   color: var(--color-body-muted);
 }
 
-.slcn-inspection-area-row__metaline strong {
-  margin: 0 0.125rem;
-  font-weight: var(--weight-strong);
+.slcn-inspection-area-row__fact-value {
   color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
 }
 
 /* Top-interest-property column */
@@ -305,15 +239,16 @@
 
 .slcn-inspection-area-row__top-label {
   display: block;
-  font-size: var(--text-fine);
+  font-size: var(--text-caption);
   color: var(--color-body-muted);
 }
 
+/* The complex is the context for the unit below it: a supporting value. */
 .slcn-inspection-area-row__top-complex {
   display: block;
   margin-top: 0.375rem;
-  font-size: var(--text-fine);
-  color: var(--color-body-muted);
+  font-size: var(--text-caption);
+  color: var(--color-body-secondary);
 }
 
 .slcn-inspection-area-row__top-name {
@@ -321,12 +256,8 @@
   margin-top: 0.0625rem;
   font-size: var(--text-caption);
   font-weight: var(--weight-strong);
+  color: var(--color-ink);
   line-height: 1.35;
-}
-
-.slcn-inspection-area-row__top-name--empty {
-  color: var(--color-body-muted);
-  font-weight: var(--weight-body);
 }
 
 .slcn-inspection-area-row__top-rating {
@@ -335,6 +266,7 @@
 
 .slcn-inspection-area-row__thumbs {
   display: flex;
+  align-items: center;
   gap: 0.25rem;
   padding-top: 0.375rem;
 }
@@ -347,10 +279,8 @@
   border: 1px solid var(--color-border);
 }
 
-.slcn-inspection-area-row__thumb--more {
-  display: grid;
-  place-items: center;
-  background: var(--color-surface-muted);
+.slcn-inspection-area-row__thumbs-more {
+  margin-inline-start: var(--space-1);
   color: var(--color-body-muted);
   font-size: var(--text-fine);
 }
@@ -367,17 +297,6 @@
 
 .slcn-inspection-skel {
   border-radius: var(--radius-sm);
-}
-
-.slcn-inspection-skel--visits-count {
-  width: 2.5rem;
-  height: 1.75rem;
-}
-
-.slcn-inspection-skel--visits-dots {
-  width: 2.75rem;
-  height: 0.375rem;
-  margin-top: 0.6rem;
 }
 
 .slcn-inspection-skel--name {
@@ -407,8 +326,10 @@
 }
 
 .slcn-inspection-skel--meta-line {
-  width: 9rem;
+  width: 16rem;
+  max-width: 100%;
   height: 1rem;
+  margin-top: 0.75rem;
 }
 
 .slcn-inspection-skel--top-label {
@@ -422,21 +343,12 @@
   margin-top: 0.5rem;
 }
 
-/* ── No-results actions (two independent CTAs) ────────────────────────── */
-
-.slcn-inspection-area-list__no-results-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-3);
-}
-
-/* ── Mobile (≤833px) — collapse to a 2-column rail + stacked body,
+/* ── Mobile (≤833px) — collapse to a single stacked column,
    hide the top "임장 계획하기" button (a bottom FAB owns that action once
    the FAB is added), single-row horizontal-scroll filter chips. ───────── */
 
 @media (max-width: 833px) {
-  .slcn-inspection-area-list {
+  .slcn-inspection-area-list[data-device="mobile"] {
     padding-inline: var(--space-5);
     padding-block: var(--space-5) 7rem;
   }
@@ -476,20 +388,8 @@
     height: 3.5rem;
     padding: 0;
     border-radius: var(--radius-pill);
-    font-size: 1.75rem;
+    font-size: var(--text-display-md);
     line-height: 1;
-  }
-
-  .slcn-inspection-area-list__search input {
-    height: 2.875rem;
-    padding: 0 var(--space-3) 0 2.625rem;
-    font-size: var(--text-body);
-  }
-
-  .slcn-inspection-area-list__search-icon {
-    left: 0.875rem;
-    width: 1rem;
-    height: 1rem;
   }
 
   .slcn-inspection-area-list__filters {
@@ -520,8 +420,8 @@
 
   .slcn-inspection-area-row,
   .slcn-inspection-area-list__skeleton .slcn-inspection-hairline-row {
-    grid-template-columns: 4.25rem minmax(0, 1fr);
-    gap: var(--space-4);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
     padding: var(--space-5) 0;
   }
 
@@ -539,14 +439,7 @@
     margin-top: var(--space-3);
   }
 
-  .slcn-inspection-area-row__meta {
-    grid-column: 2;
-    gap: var(--space-2);
-    padding-top: var(--space-3);
-  }
-
   .slcn-inspection-area-row__top {
-    grid-column: 2;
     padding-top: var(--space-2);
   }
 
@@ -554,11 +447,6 @@
   .slcn-inspection-area-row__thumb {
     width: 3rem;
     height: 3rem;
-  }
-
-  .slcn-inspection-area-list__skeleton .slcn-inspection-area-row__meta,
-  .slcn-inspection-area-list__skeleton .slcn-inspection-area-row__top {
-    grid-column: 2;
   }
 }
 

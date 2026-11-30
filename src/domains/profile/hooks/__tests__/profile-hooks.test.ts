@@ -232,6 +232,11 @@ describe('profile hooks', () => {
 
   it('uploads a selected image before updating and caches the returned profile', async () => {
     const client = createTestQueryClient();
+    // No observer holds the profile query in this test, and the test client's
+    // gcTime of 0 would otherwise drop the cached value on the next tick.
+    client.setQueryDefaults(profileQueryKeys.detail('string'), {
+      gcTime: Infinity,
+    });
     const selectedImage = new File(['avatar'], 'avatar.png', {
       type: 'image/png',
     });
@@ -261,14 +266,13 @@ describe('profile hooks', () => {
       updateProfile.mock.invocationCallOrder[0] ?? 0
     );
     expect(restoreSession).not.toHaveBeenCalled();
-    // The cache write happens in the mutation's onSuccess, which React Query
-    // schedules separately from mutateAsync resolving — read it through waitFor
-    // rather than synchronously, or this races.
-    await waitFor(() => {
-      expect(client.getQueryData(profileQueryKeys.detail('string'))).toEqual(
-        updatedProfile
-      );
-    });
+    // The cache write happens inside the mutation function, before
+    // mutateAsync resolves, so it is read synchronously. The test client sets
+    // gcTime: 0 and nothing observes this query, so it is collected on the
+    // next timer tick; the defaults set at the top of this test keep it alive.
+    expect(client.getQueryData(profileQueryKeys.detail('string'))).toEqual(
+      updatedProfile
+    );
     expect(hasProfileEditAccess('string')).toBe(false);
   });
 

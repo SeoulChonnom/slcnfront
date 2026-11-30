@@ -19,14 +19,7 @@ import {
   hasExistingReviewContent,
   REVIEW_DRAFT_MEMO_MAX_LENGTH,
 } from '@/domains/inspection/utils/review-draft';
-
-// 입력 폼 전용 짧은 문구 — 모바일에서도 세 개가 한 줄에 들어가야 한다.
-// 목록·상세 표시는 REVISIT_INTENT_META의 긴 문구를 그대로 쓴다.
-const REVISIT_INTENT_OPTIONS: { label: string; value: RevisitIntent }[] = [
-  { value: 'YES', label: '살고싶어' },
-  { value: 'MAYBE', label: '고민' },
-  { value: 'NO', label: '안살아' },
-];
+import { REVISIT_INTENT_OPTIONS } from '@/domains/inspection/utils/revisit-intent';
 
 type RegisterStepBasicInfoCommonProps = {
   values: VisitBasicFormValues;
@@ -166,7 +159,7 @@ export function RegisterStepBasicInfo(props: RegisterStepBasicInfoProps) {
       <label className='slcn-field'>
         <span className='slcn-field__label'>전체 메모</span>
         <textarea
-          className='slcn-field__textarea slcn-inspection-register-textarea'
+          className='slcn-field__textarea'
           value={values.memo}
           maxLength={REVIEW_DRAFT_MEMO_MAX_LENGTH}
           readOnly={isDrafting}
@@ -202,7 +195,8 @@ export function RegisterStepBasicInfo(props: RegisterStepBasicInfoProps) {
             <label className='slcn-field'>
               <span className='slcn-field__label'>장점</span>
               <textarea
-                className='slcn-field__textarea slcn-inspection-register-textarea'
+                className='slcn-field__textarea'
+                data-lines='list'
                 value={values.pros}
                 readOnly={isDrafting}
                 data-drafted={drafted.has('pros') || undefined}
@@ -212,7 +206,8 @@ export function RegisterStepBasicInfo(props: RegisterStepBasicInfoProps) {
             <label className='slcn-field'>
               <span className='slcn-field__label'>단점</span>
               <textarea
-                className='slcn-field__textarea slcn-inspection-register-textarea'
+                className='slcn-field__textarea'
+                data-lines='list'
                 value={values.cons}
                 readOnly={isDrafting}
                 data-drafted={drafted.has('cons') || undefined}
@@ -235,6 +230,12 @@ export function RegisterStepBasicInfo(props: RegisterStepBasicInfoProps) {
             placeholder='태그를 입력하고 Enter'
             onChange={(event) => setTagInput(event.target.value)}
             onKeyDown={(event) => {
+              if (
+                event.nativeEvent.isComposing ||
+                event.nativeEvent.keyCode === 229
+              ) {
+                return;
+              }
               if (event.key === 'Enter') {
                 event.preventDefault();
                 addTag(tagInput);

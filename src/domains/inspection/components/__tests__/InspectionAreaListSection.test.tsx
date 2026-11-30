@@ -1,4 +1,4 @@
-import { act, fireEvent, screen, within } from '@testing-library/react';
+import { act, fireEvent, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { useAuthStore } from '@/domains/auth/store/auth-store';
 import type { Role } from '@/domains/auth/types';
@@ -95,6 +95,12 @@ function signInAs(roleList: Role[]) {
   });
 }
 
+function rowFor(name: string): HTMLElement {
+  return screen
+    .getByRole('heading', { level: 2, name: new RegExp(name) })
+    .closest('a') as HTMLElement;
+}
+
 describe('InspectionAreaListSection', () => {
   afterEach(() => {
     vi.clearAllMocks();
@@ -121,7 +127,7 @@ describe('InspectionAreaListSection', () => {
     expect(screen.queryByRole('link', { name: '질문 관리' })).toBeNull();
   });
 
-  it('shows "동·호수 미정" for the top property when its name is null', () => {
+  it('titles the top property by its complex name, not "동·호수 미정", when its unit is null', () => {
     useInspectionAreaListMock.mockReturnValue(
       mockQueryResult({
         data: listResult({
@@ -142,7 +148,33 @@ describe('InspectionAreaListSection', () => {
 
     renderWithProviders(<InspectionAreaListSection device='main' />);
 
-    expect(screen.getByText('동·호수 미정')).toBeTruthy();
+    expect(screen.queryByText('동·호수 미정')).toBeNull();
+    // The complex name is the title, so it is not stated a second time.
+    expect(screen.getAllByText('트리마제')).toHaveLength(1);
+  });
+
+  it('never shows a stand-in unit such as 없음 at title size in the top-property slot', () => {
+    useInspectionAreaListMock.mockReturnValue(
+      mockQueryResult({
+        data: listResult({
+          items: [
+            area({
+              topProperty: {
+                propertyId: 'prop-1',
+                complexName: '홍제원힐스테이트',
+                name: '없음',
+                interestLevel: 4,
+              },
+            }),
+          ],
+        }),
+      })
+    );
+
+    renderWithProviders(<InspectionAreaListSection device='main' />);
+
+    expect(screen.queryByText('없음')).toBeNull();
+    expect(screen.getByText('홍제원힐스테이트')).toBeTruthy();
   });
 
   it('renders the header summary sentence from `totals`, not the filtered items', () => {
@@ -155,19 +187,30 @@ describe('InspectionAreaListSection', () => {
     ).toBeTruthy();
   });
 
+  it('leaves a zero out of the header summary instead of saying "0번 걸었고"', () => {
+    useInspectionAreaListMock.mockReturnValue(
+      mockQueryResult({
+        data: listResult({
+          totals: { areaCount: 2, visitCount: 0, propertyCount: 0 },
+        }),
+      })
+    );
+
+    renderWithProviders(<InspectionAreaListSection device='main' />);
+
+    expect(screen.getByText('2개 지역')).toBeTruthy();
+    expect(screen.queryByText(/0번|0건/)).toBeNull();
+  });
+
   it('uses `revisitIntentCounts.total` for the "전체" chip, not YES+MAYBE+NO', () => {
     useInspectionAreaListMock.mockReturnValue(mockQueryResult());
 
     renderWithProviders(<InspectionAreaListSection device='main' />);
 
     expect(screen.getByRole('button', { name: '전체 6' })).toBeTruthy();
-    expect(
-      screen.getByRole('button', { name: '다시 임장하고 싶음 3' })
-    ).toBeTruthy();
-    expect(screen.getByRole('button', { name: '조금 더 고민 2' })).toBeTruthy();
-    expect(
-      screen.getByRole('button', { name: '재방문하지 않을 예정 1' })
-    ).toBeTruthy();
+    expect(screen.getByRole('button', { name: '살고싶어 3' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: '고민 2' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: '안살아 1' })).toBeTruthy();
     expect(screen.getByRole('button', { name: '미정 0' })).toBeTruthy();
   });
 
@@ -179,7 +222,7 @@ describe('InspectionAreaListSection', () => {
     expect(
       screen.getByRole('heading', { level: 2, name: '성수동' })
     ).toBeTruthy();
-    expect(screen.getByText('다시 임장하고 싶음')).toBeTruthy();
+    expect(screen.getByText('살고싶어')).toBeTruthy();
     expect(screen.getByText('트리마제')).toBeTruthy();
     expect(screen.getByText('101동 1203호 / 84A')).toBeTruthy();
   });
@@ -211,12 +254,9 @@ describe('InspectionAreaListSection', () => {
 
     renderWithProviders(<InspectionAreaListSection device='main' />);
 
-    expect(screen.getByText('예정 01.02')).toBeTruthy();
-    expect(screen.queryByText(/^최근 임장 \d/)).toBeNull();
-    expect(
-      document.querySelector('.slcn-inspection-area-row__visits-last')
-    ).toBeNull();
-    expect(screen.getByText('임장 기록이 아직 없습니다')).toBeTruthy();
+    expect(rowFor('성수동').textContent).toContain('다음 임장 01.02');
+    expect(rowFor('성수동').textContent).not.toContain('최근 임장');
+    expect(screen.queryByText('임장 기록이 아직 없습니다')).toBeNull();
   });
 
   it('labels an overdue plan 미완료 and appends 외 N건 for extra plans', () => {
@@ -241,7 +281,7 @@ describe('InspectionAreaListSection', () => {
 
     renderWithProviders(<InspectionAreaListSection device='main' />);
 
-    expect(screen.getByText('미완료 01.02 외 2건')).toBeTruthy();
+    expect(rowFor('성수동').textContent).toContain('미완료 임장 01.02 외 2건');
   });
 
   it('shows a "계획" badge and the incomplete reason for a never-completed DRAFT latest visit', () => {
@@ -278,17 +318,13 @@ describe('InspectionAreaListSection', () => {
     renderWithProviders(<InspectionAreaListSection device='main' />);
 
     expect(screen.getByText('계획')).toBeTruthy();
-    expect(screen.getByText('한줄평을 아직 쓰지 않았습니다.')).toBeTruthy();
-    // The reason text sits next to a `<strong>` count, so the default
-    // text matcher (which reads only an element's own direct text nodes)
-    // can't see it — match on the full recursive `textContent` instead.
+    // No review and no revisit intent: nothing stands in for either.
+    expect(screen.queryByText('한줄평을 아직 쓰지 않았습니다.')).toBeNull();
     expect(
-      screen.getByText(
-        (_, element) =>
-          element?.textContent === '누적 매물 4건 · 필수 문답 3개 미작성'
-      )
-    ).toBeTruthy();
-    expect(screen.getByText('미정')).toBeTruthy();
+      document.querySelector('.slcn-inspection-area-row__quote')
+    ).toBeNull();
+    expect(document.querySelector('.slcn-inspection-revisit-mark')).toBeNull();
+    expect(rowFor('성수동').textContent).toContain('매물 4건');
   });
 
   it('shows a "수정 중" badge for a DRAFT latest visit that was completed once', () => {
@@ -403,7 +439,7 @@ describe('InspectionAreaListSection', () => {
     });
     expect(
       screen
-        .getByRole('button', { name: '조금 더 고민 2' })
+        .getByRole('button', { name: '고민 2' })
         .getAttribute('aria-pressed')
     ).toBe('true');
   });
@@ -455,7 +491,7 @@ describe('InspectionAreaListSection', () => {
     expect(screen.getByRole('link', { name: '+ 임장 계획하기' })).toBeTruthy();
   });
 
-  it('omits the property-detail thumbnails/complex line and shows "아직 없음" when there is no property yet', () => {
+  it('omits the top-property block, without a placeholder, when there is no property yet', () => {
     useInspectionAreaListMock.mockReturnValue(
       mockQueryResult({
         data: listResult({
@@ -474,18 +510,148 @@ describe('InspectionAreaListSection', () => {
 
     renderWithProviders(<InspectionAreaListSection device='main' />);
 
-    expect(screen.getByText('아직 없음')).toBeTruthy();
-    expect(screen.getByText('본 매물 없음 · 지역만 확인')).toBeTruthy();
+    expect(screen.queryByText('아직 없음')).toBeNull();
+    expect(screen.queryByText('최고 관심 매물')).toBeNull();
+    expect(screen.queryByText(/본 매물 없음|지역만 확인/)).toBeNull();
+    expect(rowFor('광교').textContent).not.toContain('매물 0');
   });
 
-  it('draws the visit-count rail with the numeric count and a dot per visit', () => {
+  it('leads a row with the name and lists each figure with its label', () => {
     useInspectionAreaListMock.mockReturnValue(mockQueryResult());
 
     renderWithProviders(<InspectionAreaListSection device='main' />);
 
-    const row = screen
-      .getByRole('heading', { level: 2, name: '성수동' })
-      .closest('a') as HTMLElement;
-    expect(within(row).getByText('3')).toBeTruthy();
+    const row = rowFor('성수동');
+    const first = row.querySelector('h2');
+    expect(first?.textContent).toBe('성수동');
+    // The name comes before any figure in document order.
+    const meta = row.querySelector('.slcn-inspection-area-row__meta');
+    expect(
+      first &&
+        meta &&
+        first.compareDocumentPosition(meta) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+    expect(meta?.textContent).toContain('임장 3회');
+    expect(meta?.textContent).toContain('최근 임장 2026.09.17');
+    expect(meta?.textContent).toContain('매물 4건');
+    expect(meta?.textContent).toContain('살고싶어');
+    // The retired count rail is gone.
+    expect(
+      document.querySelector('.slcn-inspection-area-row__visits-count')
+    ).toBeNull();
+  });
+
+  it('does not render "0회" as the leading element of an area with no completed visit', () => {
+    useInspectionAreaListMock.mockReturnValue(
+      mockQueryResult({
+        data: listResult({
+          items: [
+            area({
+              visitCount: 0,
+              firstVisitedAt: null,
+              lastVisitedAt: null,
+              latestVisit: null,
+              totalPropertyCount: 0,
+              topProperty: null,
+            }),
+          ],
+        }),
+      })
+    );
+
+    renderWithProviders(<InspectionAreaListSection device='main' />);
+
+    const row = rowFor('성수동');
+    expect(row.textContent).not.toContain('0회');
+    expect(row.textContent).not.toContain('0건');
+    expect(row.firstElementChild?.firstElementChild?.tagName).toBe('H2');
+  });
+
+  it('renders no placeholder sentence for an area with no review, intent or planned visit', () => {
+    useInspectionAreaListMock.mockReturnValue(
+      mockQueryResult({
+        data: listResult({
+          items: [
+            area({
+              latestVisit: {
+                visitId: 'visit-2',
+                visitedAt: '2026-09-20T13:00',
+                oneLineReview: null,
+                revisitIntent: null,
+                status: 'COMPLETED',
+                completedAt: '2026-09-20T18:00',
+                tags: [],
+                propertyCount: 2,
+                incompleteSummary: baseIncompleteSummary,
+                cover: null,
+              },
+            }),
+          ],
+        }),
+      })
+    );
+
+    renderWithProviders(<InspectionAreaListSection device='main' />);
+
+    const text = rowFor('성수동').textContent ?? '';
+    expect(text).not.toMatch(/아직|없습니다|미정|없음/);
+  });
+
+  it('says what exists when the API counts no completed visit yet', () => {
+    useInspectionAreaListMock.mockReturnValue(
+      mockQueryResult({
+        data: listResult({
+          items: [
+            area({
+              visitCount: 0,
+              firstVisitedAt: null,
+              lastVisitedAt: null,
+              totalPropertyCount: 0,
+              topProperty: null,
+              incompleteSummary: {
+                ...baseIncompleteSummary,
+                draftVisitCount: 1,
+                draftPropertyCount: 6,
+              },
+            }),
+          ],
+        }),
+      })
+    );
+
+    renderWithProviders(<InspectionAreaListSection device='main' />);
+
+    const text = rowFor('성수동').textContent ?? '';
+    expect(text).toContain('작성 중 임장 1건');
+    expect(text).toContain('작성 중 매물 6건');
+    expect(text).not.toContain('0회');
+  });
+
+  it('gives the overflow of a row\'s photos a unit instead of a bare "+N"', () => {
+    useInspectionAreaListMock.mockReturnValue(
+      mockQueryResult({
+        data: listResult({
+          items: [
+            area({
+              totalImageCount: 5,
+              thumbnails: [1, 2].map((n) => ({
+                id: `t${n}`,
+                fileAssetId: `f${n}`,
+                targetType: 'VISIT',
+                targetId: 'visit-1',
+                role: 'GALLERY' as const,
+                caption: null,
+                sortOrder: n,
+              })),
+            }),
+          ],
+        }),
+      })
+    );
+
+    renderWithProviders(<InspectionAreaListSection device='main' />);
+
+    expect(screen.getByText('사진 3장 더')).toBeTruthy();
+    expect(screen.queryByText('+3')).toBeNull();
   });
 });

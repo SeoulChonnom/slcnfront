@@ -137,12 +137,8 @@ describe('RegisterStepProperties ordering', () => {
       <RegisterStepProperties device='main' visitId='visit-1' />
     );
 
-    expect(
-      await screen.findByLabelText('자이 · 동·호수 미정 위로 이동')
-    ).toBeTruthy();
-    expect(
-      screen.getByLabelText('트리마제 · 동·호수 미정 아래로 이동')
-    ).toBeTruthy();
+    expect(await screen.findByLabelText('자이 위로 이동')).toBeTruthy();
+    expect(screen.getByLabelText('트리마제 아래로 이동')).toBeTruthy();
   });
 
   it('sends only the two swapped rows with swapped sortOrder values, optimistically', async () => {
@@ -228,7 +224,7 @@ describe('RegisterStepProperties ordering', () => {
       <RegisterStepProperties device='main' visitId='visit-1' />
     );
 
-    expect(await screen.findByText('위치 미지정 1건')).toBeTruthy();
+    expect(await screen.findByText('위치가 없는 매물 1건')).toBeTruthy();
     expect(screen.queryByRole('region', { name: '방문 순서 지도' })).toBeNull();
   });
 });

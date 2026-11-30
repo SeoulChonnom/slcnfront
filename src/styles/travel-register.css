@@ -7,41 +7,18 @@ slcn-travel-day-editor
 
 /* ── Section wrapper ──────────────────────────────────────── */
 
-/* The desktop and mobile shells (.slcn-shell-desktop__main,
-   .slcn-shell-mobile__main / .slcn-shell-detail-mobile__main) already own
-   the page frame -- max-width, centering, and top/bottom padding. This
-   section used to repeat all three, doubling the padding on both axes and,
-   on mobile, shrinking the usable content width well below the shell's own
-   gutter. The section now contributes only what the shell cannot know: a
-   readable measure for a form. DESIGN.md's frontmatter documents
-   layout.content-text: 760px and layout.content-standard: 1080px, but
-   neither is wired up as a CSS custom property yet, so the literals below
-   are those two documented values used directly rather than inventing a
-   token layer for this pass. */
+/* The desktop page frame (components-pc.css, text frame 760px) and the mobile
+   shell own width, centring and the top/bottom padding; this section adds
+   none of its own. From tablet up the gap between blocks widens. */
 .slcn-travel-register-section {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
 }
 
-/* Tablet and up (DESIGN.md §12): enough width to justify a fixed reading
-   measure instead of stretching edge to edge. */
 @media (min-width: 641px) {
   .slcn-travel-register-section {
-    max-width: 760px;
-    margin: 0 auto;
     gap: 2rem;
-  }
-}
-
-/* Desktop and up: widen to the standard content measure so paired fields
-   (see the name/date rows and the day editor's place fields) have room to
-   sit side by side instead of leaving the extra width empty. Content-wide
-   (1440px) is reserved for images per DESIGN.md's layout model -- a form is
-   text content, so it stops growing here even on wide desktop. */
-@media (min-width: 1069px) {
-  .slcn-travel-register-section {
-    max-width: 1080px;
   }
 }
 
@@ -62,7 +39,7 @@ slcn-travel-day-editor
   background: transparent;
   font-size: var(--text-caption);
   font-weight: var(--weight-body);
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
   cursor: pointer;
   transition: color var(--duration-fast) ease;
   width: fit-content;
@@ -77,7 +54,7 @@ slcn-travel-day-editor
    this heading only shows up on a narrowed desktop window; tablet and up
    get the full display size. */
 .slcn-travel-register-section__title {
-  font-size: var(--text-tagline);
+  font-size: var(--text-display-md);
   font-weight: var(--weight-strong);
   line-height: 1.2;
   letter-spacing: -0.02em;
@@ -87,13 +64,13 @@ slcn-travel-day-editor
 
 @media (min-width: 641px) {
   .slcn-travel-register-section__title {
-    font-size: var(--text-display-sm);
+    font-size: var(--text-display-md);
   }
 }
 
 .slcn-travel-register-section__subtitle {
   font-size: var(--text-caption);
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
   margin: 0.25rem 0 0;
   line-height: 1.5;
 }
@@ -140,8 +117,8 @@ slcn-travel-day-editor
 .slcn-travel-register-form__draft-text {
   flex: 1 1 14rem;
   margin: 0;
-  color: var(--color-body-muted);
-  font-size: var(--text-nav);
+  color: var(--color-body-secondary);
+  font-size: var(--text-caption);
   line-height: 1.5;
   word-break: keep-all;
   text-wrap: pretty;
@@ -158,7 +135,7 @@ slcn-travel-day-editor
 .slcn-travel-register-form__draft-actions .slcn-button {
   padding: 0 var(--space-3);
   color: var(--color-accent-muted);
-  font-size: var(--text-nav);
+  font-size: var(--text-caption);
   font-weight: var(--weight-strong);
   word-break: keep-all;
 }
@@ -169,7 +146,7 @@ slcn-travel-day-editor
 
 .slcn-travel-register-form__draft-actions
   .slcn-travel-register-form__draft-discard {
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   font-weight: var(--weight-body);
 }
 
@@ -247,7 +224,7 @@ slcn-travel-day-editor
   right: 0.875rem;
   top: 50%;
   transform: translateY(-50%);
-  color: var(--color-ink-muted);
+  color: var(--color-body-muted);
   pointer-events: none;
   display: flex;
   align-items: center;
@@ -262,12 +239,6 @@ slcn-travel-day-editor
   width: 2.5rem;
   height: 100%;
   cursor: pointer;
-}
-
-/* ── Required mark ────────────────────────────────────────── */
-
-.slcn-travel-register-form__card .slcn-field__label span[aria-hidden] {
-  color: var(--color-accent-muted);
 }
 
 /* ── Duration stepper row ─────────────────────────────────── */
@@ -294,19 +265,6 @@ slcn-travel-day-editor
   flex-direction: column;
   gap: 0.125rem;
   min-width: 0;
-}
-
-.slcn-travel-register-form__duration-label {
-  font-size: var(--text-caption);
-  font-weight: var(--weight-strong);
-  color: var(--color-ink);
-  line-height: 1.4;
-}
-
-.slcn-travel-register-form__duration-helper {
-  font-size: var(--text-fine);
-  color: var(--color-ink-muted);
-  line-height: 1.4;
 }
 
 .slcn-travel-register-form__duration-stepper {
@@ -337,7 +295,7 @@ slcn-travel-day-editor
      measures 2.23:1 here and tokens.css forbids it as a text colour.
      --color-accent-muted is the sanctioned accent-text token (>=4.5:1). */
   color: var(--color-accent-muted);
-  font-size: var(--text-lead);
+  font-size: var(--text-body);
   font-weight: var(--weight-strong);
   line-height: 1;
   cursor: pointer;
@@ -399,7 +357,7 @@ slcn-travel-day-editor
   justify-content: space-between;
 }
 
-/* Was --text-body-lg (16px), 1px above body text, so these h2s barely read
+/* Was 16px, 1px above body text, so these h2s barely read
    as headings. TravelDetailSection.tsx renders the identical labels (날짜별
    기록 / 사진 앨범 / 태그) one screen away at --text-tagline (21px) -- the
    same heading role should use the same step across the two screens of the
@@ -412,14 +370,12 @@ slcn-travel-day-editor
 }
 
 .slcn-travel-register-form__section-sub {
-  font-size: var(--text-nav);
-  color: var(--color-ink-muted);
   margin: 0;
   line-height: 1.5;
 }
 
 .slcn-travel-register-form__section-count {
-  font-size: var(--text-nav);
+  font-size: var(--text-fine);
   font-weight: var(--weight-strong);
   /* --color-primary-focus measures 2.23:1 on canvas / 2.34:1 on white here
      and tokens.css forbids it as a text colour. --color-accent-muted is
@@ -432,7 +388,7 @@ slcn-travel-day-editor
 
 .slcn-travel-register-form__days-hint {
   font-size: var(--text-caption);
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
   text-align: center;
   padding: 1.5rem;
   border: 1px dashed var(--color-hairline);
@@ -468,7 +424,7 @@ slcn-travel-day-editor
   border-radius: var(--radius-pill);
   background: var(--color-surface-soft);
   color: var(--color-ink);
-  font-size: var(--text-nav);
+  font-size: var(--text-fine);
   font-weight: var(--weight-strong);
 }
 
@@ -481,8 +437,8 @@ slcn-travel-day-editor
   padding: 0;
   border: none;
   background: transparent;
-  color: var(--color-ink-muted);
-  font-size: var(--text-body-lg);
+  color: var(--color-body-muted);
+  font-size: var(--text-body);
   line-height: 1;
   cursor: pointer;
   transition: color var(--duration-fast) ease;
@@ -490,64 +446,6 @@ slcn-travel-day-editor
 
 .slcn-travel-register-form__tag-remove:hover {
   color: var(--color-error);
-}
-
-/* ── Footer ───────────────────────────────────────────────── */
-
-/* Sticky, on both devices: this form runs to a 7-day trip's worth of day
-   cards, and a static footer put 저장하기 thousands of px below the fields
-   being edited, with a submit error rendering just as far from the click
-   that caused it. As the form's last child, `position: sticky; bottom: 0`
-   keeps it pinned to the viewport's bottom edge throughout the scroll and
-   returns to normal flow once the document itself ends -- no extra bottom
-   padding to reserve, no JS. The opaque background stops day-card content
-   from showing through as it scrolls underneath. env(safe-area-inset-bottom)
-   clears the home-indicator area on notched phones; it resolves to 0 on
-   desktop and in browsers without a safe-area inset, so it is unconditional
-   here rather than device-gated. */
-.slcn-travel-register-form__footer {
-  position: sticky;
-  bottom: 0;
-  z-index: 5;
-  display: flex;
-  /* One row at every width. This bar is sticky, so its height is height the
-     form never gets back: stacked on a 844px phone it stood 133px tall and
-     covered the 대표 사진 section on first paint. Paired, it costs ~76px. */
-  flex-direction: row;
-  gap: 0.75rem;
-  align-items: center;
-  padding: 0.75rem 0 calc(0.75rem + env(safe-area-inset-bottom));
-  border-top: 1px solid var(--color-hairline);
-  background: var(--color-canvas);
-  box-shadow: var(--shadow-floating);
-}
-
-.slcn-travel-register-form__footer > .slcn-button[data-variant="secondary"] {
-  flex-shrink: 0;
-  min-width: 5rem;
-}
-
-.slcn-travel-register-form__footer > .slcn-button[data-full-width="true"] {
-  flex: 1;
-}
-
-/* On a phone the primary should take the room the row has. On a 1080px
-   content column it should not: `fullWidth` stretched 저장하기 to 985px,
-   which is the phone treatment enlarged rather than a desktop decision.
-   Cap it and let the pair sit at the trailing edge, where the eye already
-   ends after reading the form. */
-@media (min-width: 834px) {
-  .slcn-travel-register-form__footer {
-    justify-content: flex-end;
-  }
-
-  /* `width: 100%` from .slcn-button[data-full-width="true"] has to be undone
-     here, not just the flex growth, or the button still fills the row. */
-  .slcn-travel-register-form__footer > .slcn-button[data-full-width="true"] {
-    flex: 0 0 auto;
-    width: auto;
-    min-width: 12rem;
-  }
 }
 
 /* ============================================================
@@ -585,7 +483,7 @@ slcn-travel-day-editor
 .slcn-travel-day-editor__date {
   font-size: var(--text-caption);
   font-weight: var(--weight-body);
-  color: var(--color-ink-muted);
+  color: var(--color-body-muted);
 }
 
 /* ── Place rows ───────────────────────────────────────────── */
@@ -616,7 +514,7 @@ slcn-travel-day-editor
   height: 1.5rem;
   border-radius: var(--radius-full);
   background: var(--color-surface-soft);
-  color: var(--color-ink-muted);
+  color: var(--color-body-muted);
   font-size: var(--text-fine);
   font-weight: var(--weight-strong);
   display: flex;
@@ -656,8 +554,8 @@ slcn-travel-day-editor
   border: 1px solid var(--color-hairline);
   border-radius: var(--radius-full);
   background: transparent;
-  color: var(--color-ink-muted);
-  font-size: var(--text-body-lg);
+  color: var(--color-body-muted);
+  font-size: var(--text-body);
   line-height: 1;
   cursor: pointer;
   display: flex;
@@ -694,7 +592,7 @@ slcn-travel-day-editor
   border: 1px solid var(--color-hairline);
   border-radius: var(--radius-pill);
   background: var(--color-surface-pearl);
-  color: var(--color-ink-muted);
+  color: var(--color-body-muted);
   font-size: var(--text-fine);
   font-weight: var(--weight-strong);
   cursor: pointer;
@@ -738,38 +636,11 @@ slcn-travel-day-editor
 
 /* ── Place primary row (장소명 + 카테고리) ───────────────────── */
 
-/* Stacked by default, matching the rest of the place row at phone widths.
-   At desktop the day list stays single-column (a 7-day trip is a lot of
-   scroll already; multiplying columns of day cards would only add more
-   ways to lose place), but *inside* one place row there is real spare
-   width once the section widens to content-standard -- 장소명 and its
-   category chips read naturally as one row, with 메모 on its own line below
-   (see the place-fields grid override further down for its column). */
+/* Stacked at every width: the form sits in the 760px text frame, so 장소명,
+   its category chips and 메모 read as one column, as they always did on
+   tablet. */
 .slcn-travel-day-editor__place-primary-row {
   display: grid;
   grid-template-columns: 1fr;
   gap: 0.5rem;
-}
-
-/* >=1069px: 장소명 keeps its own column measure (minmax(12rem, 20rem)), but
-   메모 previously fell outside this grid entirely -- it is place-fields'
-   OTHER child, not primary-row's, so it inherited the full row width and
-   measured 936px wide in a populated card (3.2x the 290px name field it
-   annotates). Promoting place-fields itself to the grid and dissolving
-   primary-row's own box with display:contents lets 장소명 and the category
-   chips fall into row 1 exactly as before, while 메모 (place-fields' next
-   child, in DOM order) auto-places into row 2 column 1 -- directly under
-   the field it is a note on, at the same measure, rather than stretched
-   across chip space it has nothing to do with. */
-@media (min-width: 1069px) {
-  .slcn-travel-day-editor__place-fields {
-    display: grid;
-    grid-template-columns: minmax(12rem, 20rem) 1fr;
-    align-items: start;
-    gap: 0.75rem 1rem;
-  }
-
-  .slcn-travel-day-editor__place-primary-row {
-    display: contents;
-  }
 }

@@ -258,7 +258,7 @@ describe('InspectionAreaDetailSection', () => {
     expect(screen.getByRole('heading', { name: '성수동' })).toBeTruthy();
     expect(
       screen.getByText(
-        '서울숲 ~ 뚝섬역 주변 · 임장 3회 · 누적 매물 4건 · 첫 임장 2026.03.11'
+        '서울숲 ~ 뚝섬역 주변 · 임장 3회 · 매물 4건 · 첫 임장 2026.03.11'
       )
     ).toBeTruthy();
     expect(screen.getByRole('button', { name: '지역 정보 수정' })).toBeTruthy();
@@ -282,8 +282,13 @@ describe('InspectionAreaDetailSection', () => {
     expect(tabs[1].getAttribute('aria-selected')).toBe('false');
     expect(tabs[2].getAttribute('aria-selected')).toBe('false');
 
-    // Zero-property visit reads "매물 없음", not "매물 0".
-    expect(within(tabs[2]).getByText(/매물 없음/)).toBeTruthy();
+    // A zero-property visit states no property count at all — not "매물 0",
+    // not "매물 없음" (DESIGN.md §8.16, a zero is not headline data).
+    expect(tabs[2].textContent).not.toMatch(/매물/);
+    expect(tabs[0].textContent).toContain('매물 3건');
+    // The status keeps its label: a bare glyph is not a status.
+    expect(within(tabs[0]).getByText('살고싶어')).toBeTruthy();
+    expect(within(tabs[1]).getByText('고민')).toBeTruthy();
   });
 
   it('highlights selectedVisit, not the first row, when a future planned visit leads the rail', () => {
@@ -338,6 +343,41 @@ describe('InspectionAreaDetailSection', () => {
     expect(within(tabs[0]).getByText('계획')).toBeTruthy();
     expect(screen.queryByText(/0차/)).toBeNull();
     expect(screen.queryByText(/가장 최근/)).toBeNull();
+  });
+
+  it('says what exists when the API counts no completed visit but one is being rewritten', () => {
+    const base = makeDetail();
+    const revising = {
+      ...base.visits[0],
+      visitId: 'visit-9',
+      status: 'DRAFT' as const,
+    };
+    setup(
+      makeDetail({
+        area: makeArea({
+          visitCount: 0,
+          totalPropertyCount: 0,
+          incompleteSummary: {
+            ...baseIncompleteSummary,
+            draftVisitCount: 1,
+            draftPropertyCount: 5,
+          },
+        }),
+        visits: [revising],
+        selectedVisit: makeVisit({ visitId: 'visit-9' }),
+      })
+    );
+
+    expect(
+      screen.getByText(
+        '서울숲 ~ 뚝섬역 주변 · 작성 중 임장 1건 · 작성 중 매물 5건 · 첫 임장 2026.03.11'
+      )
+    ).toBeTruthy();
+    expect(screen.queryByText(/임장 0회/)).toBeNull();
+    expect(screen.queryByText(/매물 0건/)).toBeNull();
+    // The rail never numbers the newest visit "0차".
+    expect(screen.queryByText(/0차/)).toBeNull();
+    expect(screen.getByText('1차 · 가장 최근')).toBeTruthy();
   });
 
   it('numbers only completed visits when future plans lead the rail', () => {
@@ -462,6 +502,18 @@ describe('InspectionAreaDetailSection', () => {
     expect(screen.getByText('가격대가 예산을 크게 넘음')).toBeTruthy();
   });
 
+  it('leaves out the side of pros/cons that has nothing written instead of saying so', () => {
+    setup(
+      makeDetail({
+        selectedVisit: makeVisit({ cons: null, pros: '도보권' }),
+      })
+    );
+
+    expect(screen.getByText('장점')).toBeTruthy();
+    expect(screen.queryByText('단점')).toBeNull();
+    expect(screen.queryByText(/적어 둔 단점이 없어요/)).toBeNull();
+  });
+
   it('groups the property list by complexName with a count header, and links to property detail', () => {
     const detail = makeDetail({
       selectedVisit: makeVisit({
@@ -507,16 +559,18 @@ describe('InspectionAreaDetailSection', () => {
     expect(screen.getAllByRole('heading', { name: '트리마제' })).toHaveLength(
       2
     );
-    expect(screen.getAllByText('매물 1건')).toHaveLength(3);
+    // A group of one states no count of its own; the section head carries it.
+    expect(screen.queryAllByText('매물 1건')).toHaveLength(0);
+    expect(screen.getByText('단지 2곳 · 매물 3건')).toBeTruthy();
   });
 
-  it('shows the quiet dashed empty state for a zero-property visit and calls it a completed record', () => {
+  it('shows a one-line note for a zero-property visit and calls it a completed record', () => {
     const detail = makeDetail({
       selectedVisit: makeVisit({ properties: [] }),
     });
     setup(detail);
 
-    expect(screen.getByText('이 날은 매물을 보지 않았습니다')).toBeTruthy();
+    expect(screen.getByText(/이 날은 매물을 보지 않았습니다/)).toBeTruthy();
     expect(screen.getByText(/이 상태로도 완료된 기록입니다/)).toBeTruthy();
     expect(screen.queryByText('확인 매물')).toBeNull();
   });
@@ -588,7 +642,7 @@ describe('InspectionAreaDetailSection', () => {
     });
   });
 
-  it('shows "동·호수 미정" for a property with no name', () => {
+  it('titles a property by its complex name, never "동·호수 미정", when it has no unit', () => {
     setup(
       makeDetail({
         selectedVisit: makeVisit({
@@ -597,7 +651,29 @@ describe('InspectionAreaDetailSection', () => {
       })
     );
 
-    expect(screen.getAllByText('동·호수 미정').length).toBeGreaterThan(0);
+    expect(screen.queryByText('동·호수 미정')).toBeNull();
+    // The complex heading above the row is the title; the row keeps the name
+    // for assistive tech only, so the link is still named after the property.
+    expect(screen.getByRole('heading', { name: '트리마제' })).toBeTruthy();
+    expect(
+      screen.getByRole('link', { name: /트리마제/ }).getAttribute('href')
+    ).toBe('/main/inspection/area-1/property/prop-1');
+  });
+
+  it('shows the unit as the row title when it is a real value and ignores a stand-in like 없음', () => {
+    setup(
+      makeDetail({
+        selectedVisit: makeVisit({
+          properties: [
+            makeProperty({ propertyId: 'p1', name: '101동 1203호' }),
+            makeProperty({ propertyId: 'p2', name: '없음' }),
+          ],
+        }),
+      })
+    );
+
+    expect(screen.getByText('101동 1203호')).toBeTruthy();
+    expect(screen.queryByText('없음')).toBeNull();
   });
 
   it('offers 매물 추가 under the empty state of a zero-property visit', () => {

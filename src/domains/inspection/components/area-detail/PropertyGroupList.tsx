@@ -1,4 +1,5 @@
 import type { DeviceType } from '@/app/router/route-constants';
+import { EmptyNote } from '@/components/ui/EmptyState';
 import { AddPropertyForm } from '@/domains/inspection/components/AddPropertyForm';
 import { PropertyRow } from '@/domains/inspection/components/area-detail/PropertyRow';
 import type { ViewedPropertyDetail } from '@/domains/inspection/types';
@@ -72,14 +73,10 @@ export function PropertyGroupList({
     // a defect — it's a completed "neighborhood-only" record.
     return (
       <>
-        <div className='slcn-inspection-area-detail-empty-properties'>
-          <p className='slcn-inspection-area-detail-empty-properties__title'>
-            이 날은 매물을 보지 않았습니다
-          </p>
-          <p className='slcn-inspection-area-detail-empty-properties__body'>
-            동네만 확인한 임장입니다. 이 상태로도 완료된 기록입니다.
-          </p>
-        </div>
+        <EmptyNote className='slcn-inspection-area-detail-empty-properties'>
+          이 날은 매물을 보지 않았습니다. 동네만 확인한 임장으로, 이 상태로도
+          완료된 기록입니다.
+        </EmptyNote>
         {addPropertyForm}
       </>
     );
@@ -108,9 +105,11 @@ export function PropertyGroupList({
             <h3 className='slcn-inspection-area-detail-complex__name'>
               {group.complexName}
             </h3>
-            <span className='slcn-inspection-area-detail-complex__count'>
-              매물 {group.properties.length}건
-            </span>
+            {group.properties.length > 1 ? (
+              <span className='slcn-inspection-area-detail-complex__count'>
+                매물 {group.properties.length}건
+              </span>
+            ) : null}
           </div>
           <div className='slcn-inspection-area-detail-complex__rows'>
             {group.properties.map((property) => (

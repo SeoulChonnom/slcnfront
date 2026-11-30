@@ -29,7 +29,7 @@ export function SegmentedControl({
             type='button'
             role='tab'
             aria-selected={active}
-            className='slcn-segmented-control__button display-type'
+            className='slcn-segmented-control__button'
             data-active={active}
             onClick={() => onChange(option.value)}
           >

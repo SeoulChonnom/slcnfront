@@ -2,6 +2,7 @@ import type { PropsWithChildren } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { MobileBottomNav } from '@/components/layout/MobileBottomNav';
 import { MobileTopBar } from '@/components/layout/MobileTopBar';
+import { getDestinationForPath } from '@/components/layout/navigation-items';
 import { ProfileAvatar } from '@/domains/profile/components/ProfileAvatar';
 import { useProfile } from '@/domains/profile/hooks/useProfile';
 import { buildOptionalAssetImageUrl } from '@/lib/api/asset-url';
@@ -12,28 +13,9 @@ type MainMobileShellProps = PropsWithChildren<{
   className?: string;
 }>;
 
-function getMainMobileTitle(pathname: string) {
-  if (pathname.startsWith('/mobile/calendar')) {
-    return '서울 촌놈 달력';
-  }
-
-  if (pathname.startsWith('/mobile/travel/')) {
-    return '여행';
-  }
-
-  if (pathname.startsWith('/mobile/travel')) {
-    return '여행 기록';
-  }
-
-  if (pathname.startsWith('/mobile/map')) {
-    return '나들이 기록';
-  }
-
-  if (pathname.startsWith('/mobile/shoesRecom')) {
-    return '신발 추천';
-  }
-
-  return '서울 촌놈';
+/** The destination's canonical name; the brand mark is the fallback. */
+export function getMainMobileTitle(pathname: string) {
+  return getDestinationForPath(pathname, 'mobile')?.label ?? 'SLCN';
 }
 
 export function MainMobileShell({ children, className }: MainMobileShellProps) {

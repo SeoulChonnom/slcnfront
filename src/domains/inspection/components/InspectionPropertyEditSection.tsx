@@ -5,6 +5,8 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { ErrorState } from '@/components/ui/ErrorState';
+import { FormActionBar } from '@/components/ui/FormActionBar';
+import { RequiredMark } from '@/components/ui/RequiredMark';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { TextField } from '@/components/ui/TextField';
 import type { AddressCandidate } from '@/domains/geo/api/geo-schemas';
@@ -46,6 +48,7 @@ import type {
   ViewedPropertyUdo,
 } from '@/domains/inspection/types';
 import { formatVisitedAt } from '@/domains/inspection/utils/inspection-format';
+import { INSPECTION_PROPERTY_EDIT_TITLE } from '@/domains/inspection/utils/inspection-titles';
 import { isPropertyEditFromArea } from '@/domains/inspection/utils/property-edit-return';
 import {
   getSuggestedFields,
@@ -517,7 +520,15 @@ function PropertyEditor({
         </Link>{' '}
         · {formatVisitedAt(detail.visitedAt)}
       </p>
-      <h1 className='slcn-inspection-register__title'>매물 편집</h1>
+      {device === 'main' ? (
+        <h1 className='slcn-inspection-register__title'>
+          {INSPECTION_PROPERTY_EDIT_TITLE}
+        </h1>
+      ) : (
+        <h1 className='slcn-visually-hidden'>
+          {INSPECTION_PROPERTY_EDIT_TITLE}
+        </h1>
+      )}
 
       <Card className='slcn-inspection-register__card'>
         <TextField
@@ -557,7 +568,8 @@ function PropertyEditor({
 
         <div>
           <span className='slcn-field__label'>
-            관심도 <span aria-hidden='true'>*</span>
+            관심도
+            <RequiredMark />
           </span>
           <InterestStarsInput
             value={fields.interestLevel}
@@ -568,7 +580,7 @@ function PropertyEditor({
         <label className='slcn-field'>
           <span className='slcn-field__label'>메모</span>
           <textarea
-            className='slcn-field__textarea slcn-inspection-register-textarea'
+            className='slcn-field__textarea'
             value={fields.memo}
             maxLength={REVIEW_DRAFT_MEMO_MAX_LENGTH}
             readOnly={isDrafting}
@@ -601,7 +613,8 @@ function PropertyEditor({
           <label className='slcn-field'>
             <span className='slcn-field__label'>장점</span>
             <textarea
-              className='slcn-field__textarea slcn-inspection-register-textarea'
+              className='slcn-field__textarea'
+              data-lines='list'
               value={fields.pros}
               readOnly={isDrafting}
               data-drafted={drafted.has('pros') || undefined}
@@ -613,7 +626,8 @@ function PropertyEditor({
           <label className='slcn-field'>
             <span className='slcn-field__label'>단점</span>
             <textarea
-              className='slcn-field__textarea slcn-inspection-register-textarea'
+              className='slcn-field__textarea'
+              data-lines='list'
               value={fields.cons}
               readOnly={isDrafting}
               data-drafted={drafted.has('cons') || undefined}
@@ -635,6 +649,12 @@ function PropertyEditor({
             placeholder='태그를 입력하고 Enter'
             onChange={(event) => setTagInput(event.target.value)}
             onKeyDown={(event) => {
+              if (
+                event.nativeEvent.isComposing ||
+                event.nativeEvent.keyCode === 229
+              ) {
+                return;
+              }
               if (event.key === 'Enter') {
                 event.preventDefault();
                 addTag(tagInput);
@@ -697,11 +717,16 @@ function PropertyEditor({
           </p>
         ) : null}
 
-        <div className='slcn-inspection-property-edit__actions'>
-          <Button variant='danger' onClick={() => setIsDeleteConfirmOpen(true)}>
-            매물 삭제
-          </Button>
-          <span className='slcn-inspection-property-edit__actions-spacer' />
+        <FormActionBar
+          start={
+            <Button
+              variant='danger-quiet'
+              onClick={() => setIsDeleteConfirmOpen(true)}
+            >
+              매물 삭제
+            </Button>
+          }
+        >
           <Button variant='secondary' onClick={() => void handleSaveAsDraft()}>
             작성 중으로 저장
           </Button>
@@ -712,7 +737,7 @@ function PropertyEditor({
           >
             매물 완료
           </Button>
-        </div>
+        </FormActionBar>
       </Card>
 
       <ConfirmDialog

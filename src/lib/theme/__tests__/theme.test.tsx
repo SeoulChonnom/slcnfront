@@ -70,6 +70,18 @@ afterEach(() => {
 });
 
 describe('theme', () => {
+  it('renders its options through the shared segmented control', () => {
+    stubSystemDark(false);
+    renderChoice();
+
+    const group = screen.getByRole('group', { name: '화면 밝기' });
+    const options = group.querySelectorAll('.slcn-segmented-control__button');
+
+    expect(group.classList.contains('slcn-segmented-control')).toBe(true);
+    expect(options).toHaveLength(3);
+    expect(group.querySelectorAll('[data-active="true"]')).toHaveLength(1);
+  });
+
   it('follows the operating system while the preference is "system"', () => {
     const media = stubSystemDark(true);
 

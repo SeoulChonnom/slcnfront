@@ -11,9 +11,13 @@ import { InterestStars } from '@/domains/inspection/components/InterestStars';
 import { TagChips } from '@/domains/inspection/components/TagChips';
 import { useInspectionAreaProperties } from '@/domains/inspection/hooks/inspection-queries';
 import type { ViewedPropertyDetail } from '@/domains/inspection/types';
-import { formatPropertyName } from '@/domains/inspection/utils/inspection-format';
+import {
+  formatPropertyTitle,
+  hasPropertyUnit,
+} from '@/domains/inspection/utils/property-title';
 import type { VisitPhase } from '@/domains/inspection/utils/visit-phase';
 import { buildDeviceInspectionPropertyDetailPath } from '@/lib/routing/route-builders';
+import { cn } from '@/lib/utils/cn';
 
 type PropertyRowProps = {
   device: DeviceType;
@@ -114,6 +118,8 @@ export function PropertyRow({
   property,
   visitPhase,
 }: PropertyRowProps) {
+  const title = formatPropertyTitle(property);
+
   return (
     <Link
       to={buildDeviceInspectionPropertyDetailPath(
@@ -124,8 +130,15 @@ export function PropertyRow({
       className='slcn-inspection-area-detail-prop'
     >
       <span className='slcn-inspection-area-detail-prop__body'>
-        <span className='slcn-inspection-area-detail-prop__name'>
-          {formatPropertyName(property.name)}
+        {/* A title that fell back to the complex name repeats the heading
+            above this row, so it is kept for assistive tech only. */}
+        <span
+          className={cn(
+            'slcn-inspection-area-detail-prop__name',
+            !hasPropertyUnit(property) && 'slcn-visually-hidden'
+          )}
+        >
+          {title}
         </span>
         {property.oneLineReview ? (
           <span className='slcn-inspection-area-detail-prop__line'>

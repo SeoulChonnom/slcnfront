@@ -20,7 +20,10 @@ describe('ShoeCard', () => {
 
     renderWithProviders(<ShoeCard device='main' brand={brand} shoe={shoe} />);
 
-    expect(screen.getByText('나이키')).toBeTruthy();
+    // The brand is stated by the section heading, not repeated on the card.
+    expect(screen.queryByText('나이키')).toBeNull();
+    expect(screen.queryByText('상세 보기')).toBeNull();
+    expect(screen.getAllByRole('link')).toHaveLength(1);
     expect(screen.getByText('V2K 런')).toBeTruthy();
     expect(
       screen

@@ -1,7 +1,6 @@
 import { CategoryIcon } from '@/domains/travel/components/CategoryIcon';
-import { TravelImage } from '@/domains/travel/components/TravelImage';
+import { TravelPhotoGallery } from '@/domains/travel/components/TravelPhotoGallery';
 import { CATEGORY_LABELS, type TravelPlace } from '@/domains/travel/types';
-import { buildOptionalAssetImageUrl } from '@/lib/api/asset-url';
 
 type TravelPlaceItemProps = {
   place: TravelPlace;
@@ -24,28 +23,11 @@ export function TravelPlaceItem({ place }: TravelPlaceItemProps) {
         </div>
         {memo ? <p className='slcn-travel-place__memo'>{memo}</p> : null}
         {place.photos.length > 0 ? (
-          <ul className='slcn-travel-place__photos'>
-            {place.photos.map((photo) => {
-              const url = buildOptionalAssetImageUrl(
-                photo.photoFileId,
-                'home-thumb'
-              );
-              return (
-                <li
-                  key={photo.id}
-                  className='slcn-travel-place__photo slcn-travel-thumb'
-                  aria-label={photo.caption ?? '장소 사진'}
-                >
-                  <TravelImage
-                    src={url}
-                    alt=''
-                    className='slcn-travel-thumb-img'
-                    loading='lazy'
-                  />
-                </li>
-              );
-            })}
-          </ul>
+          <TravelPhotoGallery
+            photos={place.photos}
+            title={place.name}
+            compact
+          />
         ) : null}
       </div>
     </li>

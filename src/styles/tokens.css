@@ -6,6 +6,12 @@
 
   --color-ink: #1b1b1b;
   --color-body: #1b1b1b;
+  /* Text tiers (DESIGN.md section 3): --color-body is Primary, then
+     Secondary for sentence-length text (descriptions, hints, read-only
+     labels, inactive navigation) and Muted for one-line metadata (dates,
+     counts, units, captions, placeholders). Each clears 4.5:1 on canvas,
+     white, soft-pink, and surface-muted. */
+  --color-body-secondary: #544c50;
   --color-body-muted: #6f666a;
   /* Seoul Pink darkened until label text clears 4.5:1 on paper, pearl, and
      soft-pink surfaces alike. Use this for accent TEXT; --color-primary stays
@@ -22,7 +28,8 @@
      and §13 for the source discussion. */
   --color-focus-ring: var(--color-accent-muted);
   --color-body-on-dark: #ffffff;
-  --color-body-muted-on-dark: #d8ced2;
+  --color-body-secondary-on-dark: #bdb3b7;
+  --color-body-muted-on-dark: #989094;
 
   --color-canvas: #fff8f8;
   --color-canvas-pure: #ffffff;
@@ -129,8 +136,6 @@
   --color-brand-pink-strong: #ff7fb8;
   --color-brand-pink-soft: #ffe8ef;
   --color-surface: #ffffff;
-  --color-ink-muted: #6f666a;
-  --color-ink-soft: #6f666a;
 
   /* Semantic. Each state is a verified fill + on-fill text + subtle
      surface (light tint) + on-surface text triad, checked against WCAG
@@ -170,31 +175,22 @@
   --weight-body: 400;
   --weight-strong: 600;
 
-  /* Type sizes, one token per distinct step on the DESIGN.md section 4 ramp.
-     The ramp was documented there in prose but had no implementation: every
-     font-size in the app was a literal, 234 of them across seven
-     stylesheets. Named for the step's primary role, so steps that share a
-     size collapse to one token -- body and body-strong are both 15px and
-     differ only in --weight-*, as do caption, caption-strong and
-     button-utility at 14px.
+  /* Type sizes: six steps, one token per distinct size (DESIGN.md section 4).
+     Hierarchy comes from size, weight and colour together, so two sizes never
+     sit a single pixel apart. Steps that share a size share a token and differ
+     only in --weight-*: body and body-strong at 16px, caption and
+     caption-strong at 14px.
 
-     Sizes are rem so they scale with the user's root font-size; the px
-     values below are what they resolve to at the 16px default and are the
-     numbers DESIGN.md quotes. --text-display-xl has no fixed-size consumer
-     today (it exists as the upper endpoint of the home hero's fluid clamp),
-     and is defined here so the ramp is complete rather than truncated at
-     its second step. */
+     Sizes are rem so they scale with the user's root font-size; the px values
+     below are what they resolve to at the 16px default. --text-display-xl is
+     the upper endpoint of the home hero's fluid clamp (the only fluid size,
+     clamp(1.75rem, 3.4vw, 2.5rem)) and the budget result figure. */
   --text-display-xl: 2.5rem; /* 40px */
-  --text-display-lg: 2.125rem; /* 34px */
-  --text-display-md: 1.75rem; /* 28px */
-  --text-display-sm: 1.5rem; /* 24px */
-  --text-tagline: 1.3125rem; /* 21px */
-  --text-lead: 1.125rem; /* 18px */
-  --text-body-lg: 1rem; /* 16px */
-  --text-body: 0.9375rem; /* 15px */
+  --text-display-md: 1.75rem; /* 28px: page title */
+  --text-tagline: 1.3125rem; /* 21px: section title */
+  --text-body: 1rem; /* 16px */
   --text-caption: 0.875rem; /* 14px */
-  --text-nav: 0.8125rem; /* 13px */
-  --text-fine: 0.75rem; /* 12px */
+  --text-fine: 0.75rem; /* 12px: date, count, unit, badge, tab label */
 
   /* Spacing */
   --space-1: 0.25rem;
@@ -207,6 +203,19 @@
   --space-10: 2.5rem;
   --space-section: 5rem;
   --space-section-lg: 7rem;
+
+  /* Page frames (DESIGN.md section 5, The Page Frame Rule). A desktop page
+     takes exactly one of these widths, chosen by its template type in
+     src/app/shells/page-frame.ts and applied by one rule set in
+     components-pc.css. A page never sets a width, side padding or top offset
+     of its own. */
+  --frame-text: 47.5rem; /* 760px: forms, wizards, error pages */
+  --frame-standard: 67.5rem; /* 1080px: detail pages, admin tables */
+  --frame-shell: 77.5rem; /* 1240px: lists, catalogs, calendar, home */
+  --page-top: 2rem; /* sticky header bottom to the page's first line */
+  --page-gutter-mobile: 1.25rem; /* 20px */
+  --page-gutter-tablet: 2rem; /* 32px */
+  --page-gutter-desktop: 3rem; /* 48px */
 
   /* Elevation */
   --shadow-floating: 0 8px 30px rgba(27, 27, 27, 0.08);
@@ -268,12 +277,14 @@
   --color-surface-muted: #211d20;
   --color-surface: #242124;
 
-  /* Text. Ink and paper trade places. */
+  /* Text. Ink and paper trade places. Secondary and Muted step down from
+     white so title, description, and caption read as three levels; Muted
+     (#989094) clears 4.5:1 on the four plain surfaces above only, so text on
+     a tinted wash must be Secondary or brighter. */
   --color-ink: #ffffff;
   --color-body: #ffffff;
-  --color-body-muted: #d8ced2;
-  --color-ink-muted: #d8ced2;
-  --color-ink-soft: #d8ced2;
+  --color-body-secondary: #bdb3b7;
+  --color-body-muted: #989094;
   --color-on-dark: #ffffff;
 
   /* Seoul Pink needs no darkening on ink: it measures 7.80/8.35/9.03:1 on

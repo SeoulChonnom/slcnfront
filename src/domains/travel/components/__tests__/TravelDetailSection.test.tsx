@@ -139,6 +139,58 @@ const travel: TravelDetail = {
 };
 
 describe('TravelDetailSection', () => {
+  it('keeps the title and duration when the cover fails to load', () => {
+    renderWithMinimalProviders(
+      <TravelDetailSection device='mobile' travel={travel} />
+    );
+
+    fireEvent.error(screen.getByRole('img', { name: travel.title }));
+    expect(screen.queryByRole('img', { name: travel.title })).toBeNull();
+    expect(screen.getByRole('heading', { name: travel.title })).toBeTruthy();
+    expect(screen.getByText(travel.nightsDaysLabel)).toBeTruthy();
+  });
+
+  it('opens the original album image, moves between photos, and returns focus on Escape', () => {
+    renderWithMinimalProviders(
+      <TravelDetailSection device='main' travel={travel} />
+    );
+    const opener = screen.getByRole('button', {
+      name: '앨범 사진 1 크게 보기',
+    });
+    opener.focus();
+    fireEvent.click(opener);
+
+    const dialog = screen.getByRole('dialog', { name: '사진 앨범' });
+    expect(dialog.querySelector('img')?.getAttribute('src')).toMatch(
+      /\/file-album-1$/
+    );
+    fireEvent.click(within(dialog).getByRole('button', { name: '다음 사진' }));
+    expect(within(dialog).getByText('앨범 사진 2')).toBeTruthy();
+    expect(dialog.querySelector('img')?.getAttribute('src')).toMatch(
+      /\/file-album-2$/
+    );
+    fireEvent.keyDown(dialog, { key: 'ArrowLeft' });
+    expect(within(dialog).getByText('앨범 사진 1')).toBeTruthy();
+    fireEvent.keyDown(dialog, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(document.activeElement).toBe(opener);
+  });
+
+  it('keeps a grouped viewer within the selected day', () => {
+    renderWithMinimalProviders(
+      <TravelDetailSection device='mobile' travel={travel} />
+    );
+    fireEvent.click(screen.getByRole('tab', { name: '날짜별' }));
+    fireEvent.click(
+      screen.getByRole('button', { name: '앨범 사진 2 크게 보기' })
+    );
+    const dialog = screen.getByRole('dialog', { name: '2일차 · 2025.10.02' });
+    expect(within(dialog).getByText('1 / 1')).toBeTruthy();
+    expect(
+      within(dialog).queryByRole('button', { name: '다음 사진' })
+    ).toBeNull();
+  });
+
   it('drops the KPI stat row and the anchor tab bar', () => {
     renderWithMinimalProviders(
       <TravelDetailSection device='main' travel={travel} />

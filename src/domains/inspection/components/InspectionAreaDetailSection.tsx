@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import type { DeviceType } from '@/app/router/route-constants';
 import { Button, LinkButton } from '@/components/ui/Button';
+import { EmptyState } from '@/components/ui/EmptyState';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { AreaEditModal } from '@/domains/inspection/components/area-detail/AreaEditModal';
@@ -12,6 +13,10 @@ import {
   VisitRail,
 } from '@/domains/inspection/components/area-detail/VisitRail';
 import { useInspectionAreaDetail } from '@/domains/inspection/hooks/inspection-queries';
+import {
+  buildAreaCountParts,
+  formatAreaCountPart,
+} from '@/domains/inspection/utils/area-summary';
 import { formatVisitedAtDate } from '@/domains/inspection/utils/inspection-format';
 import {
   buildDeviceInspectionAreaListPath,
@@ -101,6 +106,18 @@ export function InspectionAreaDetailSection({
     propertyCount: visit.propertyCount,
   }));
 
+  const subline = [
+    area.description,
+    ...buildAreaCountParts(area, { includePlanned: true }).map(
+      formatAreaCountPart
+    ),
+    area.firstVisitedAt
+      ? `첫 임장 ${formatVisitedAtDate(area.firstVisitedAt)}`
+      : null,
+  ]
+    .filter(Boolean)
+    .join(' · ');
+
   return (
     <section className='slcn-inspection-area-detail' data-device={device}>
       <nav
@@ -115,18 +132,9 @@ export function InspectionAreaDetailSection({
       <div className='slcn-inspection-area-detail__head'>
         <div className='slcn-inspection-area-detail__head-text'>
           <h1 className='slcn-inspection-area-detail__title'>{area.name}</h1>
-          <p className='slcn-inspection-area-detail__subline'>
-            {[
-              area.description,
-              `임장 ${area.visitCount}회`,
-              `누적 매물 ${area.totalPropertyCount}건`,
-              area.firstVisitedAt
-                ? `첫 임장 ${formatVisitedAtDate(area.firstVisitedAt)}`
-                : null,
-            ]
-              .filter(Boolean)
-              .join(' · ')}
-          </p>
+          {subline ? (
+            <p className='slcn-inspection-area-detail__subline'>{subline}</p>
+          ) : null}
         </div>
         <div className='slcn-inspection-area-detail__head-actions'>
           <Button
@@ -136,9 +144,11 @@ export function InspectionAreaDetailSection({
           >
             지역 정보 수정
           </Button>
-          <LinkButton to={buildDeviceInspectionRegisterPath(device)}>
-            <PlusIcon /> 이 지역 다시 임장
-          </LinkButton>
+          {selectedVisit ? (
+            <LinkButton to={buildDeviceInspectionRegisterPath(device)}>
+              <PlusIcon /> 이 지역 다시 임장
+            </LinkButton>
+          ) : null}
         </div>
       </div>
 
@@ -166,17 +176,15 @@ export function InspectionAreaDetailSection({
         // An area with no visits yet. The server sends selectedVisit: null for
         // it, which is a normal state — the area was created ahead of its first
         // visit, or its only visit was deleted.
-        <div className='slcn-inspection-area-detail__no-visit'>
-          <p className='slcn-inspection-area-detail__no-visit-title'>
-            아직 이 지역을 임장한 기록이 없습니다.
-          </p>
-          <p className='slcn-inspection-area-detail__no-visit-body'>
-            첫 임장을 기록하면 회차별로 쌓입니다.
-          </p>
-          <LinkButton to={buildDeviceInspectionRegisterPath(device)}>
-            <PlusIcon /> 이 지역 임장 계획하기
-          </LinkButton>
-        </div>
+        <EmptyState
+          headingLevel={2}
+          title='아직 이 지역을 임장한 기록이 없습니다.'
+          description='첫 임장을 기록하면 회차별로 쌓입니다.'
+          action={{
+            label: '이 지역 임장 계획하기',
+            to: buildDeviceInspectionRegisterPath(device),
+          }}
+        />
       )}
 
       <AreaEditModal

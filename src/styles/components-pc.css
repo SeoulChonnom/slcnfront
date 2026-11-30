@@ -16,8 +16,8 @@
   padding: 0.875rem 1.625rem;
   border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--color-canvas) 50%, transparent);
-  backdrop-filter: blur(3px) saturate(1.5) url(#slcnLiquidGlass);
-  -webkit-backdrop-filter: blur(6px) saturate(1.5);
+  -webkit-backdrop-filter: blur(14px) saturate(1.5);
+  backdrop-filter: blur(14px) saturate(1.5);
   border: 1px solid
     color-mix(in srgb, var(--color-canvas-pure) 55%, transparent);
   box-shadow:
@@ -26,6 +26,26 @@
     inset 0 -2px 3px
     color-mix(in srgb, var(--color-canvas-pure) 30%, transparent),
     0 8px 26px color-mix(in srgb, var(--color-icon-muted) 16%, transparent);
+}
+
+/* Seoul Glass legibility (DESIGN.md section 6): the plain blur above is the
+   floor in every engine. The SVG refraction is layered on only where the
+   engine accepts url() in backdrop-filter, and keeps the same blur. It lives
+   in @supports because a same-rule second declaration is collapsed by the
+   production CSS minifier, which then drops the plain blur. */
+@supports (backdrop-filter: url(#slcnLiquidGlass)) {
+  .slcn-desktop-header__inner {
+    backdrop-filter: blur(14px) saturate(1.5) url(#slcnLiquidGlass);
+  }
+}
+
+@supports not (
+    (backdrop-filter: blur(1px)) or
+    (-webkit-backdrop-filter: blur(1px))
+  ) {
+  .slcn-desktop-header__inner {
+    background: color-mix(in srgb, var(--color-canvas) 90%, transparent);
+  }
 }
 
 .slcn-desktop-header__home {
@@ -44,7 +64,7 @@
 }
 
 .slcn-desktop-header__brand-name {
-  font-size: var(--text-lead);
+  font-size: var(--text-body);
   font-weight: var(--weight-strong);
   letter-spacing: -0.01em;
 }
@@ -59,9 +79,10 @@
 }
 
 .slcn-desktop-header__nav-link {
-  font-size: var(--text-body);
+  font-size: var(--text-caption);
   font-weight: var(--weight-strong);
-  color: var(--color-body-muted);
+  line-height: 1.25;
+  color: var(--color-body-secondary);
   background: transparent;
   padding: 0.5rem 0.875rem;
   border-radius: var(--radius-pill);
@@ -87,7 +108,7 @@
   align-items: center;
   justify-content: center;
   font-weight: var(--weight-strong);
-  font-size: var(--text-nav);
+  font-size: var(--text-caption);
   color: var(--color-accent-muted);
 }
 
@@ -129,7 +150,7 @@
 }
 
 .slcn-footer__caption {
-  font-size: var(--text-nav);
+  font-size: var(--text-fine);
   font-weight: var(--weight-body);
   color: var(--color-body-muted);
 }
@@ -138,21 +159,49 @@
   min-height: 100vh;
 }
 
+/* ---- Page frame (DESIGN.md section 5, The Page Frame Rule) ----
+   MainDesktopShell sets data-frame="shell|standard|text" on <main> from the
+   route (src/app/shells/page-frame.ts). This is the only rule set that gives
+   a desktop page a width, a centring margin, side padding or a top offset;
+   pages inside <main> add none of their own. Below the frame width the frame
+   goes fluid with a gutter: 48px, 32px under 834px, 20px under 641px.
+   <main> without data-frame (the house finder) is left unframed; house.css
+   sizes its content from the same tokens so it lands on the shell frame. */
 .slcn-shell-desktop__main {
-  max-width: 77.5rem;
-  margin: 0 auto;
-  padding: 2rem 1.25rem 4rem;
+  --page-gutter: var(--page-gutter-desktop);
+}
+
+@media (max-width: 833px) {
+  .slcn-shell-desktop__main {
+    --page-gutter: var(--page-gutter-tablet);
+  }
+}
+
+@media (max-width: 640px) {
+  .slcn-shell-desktop__main {
+    --page-gutter: var(--page-gutter-mobile);
+  }
+}
+
+.slcn-shell-desktop__main[data-frame="text"] {
+  --frame-width: var(--frame-text);
+}
+
+.slcn-shell-desktop__main[data-frame="standard"] {
+  --frame-width: var(--frame-standard);
+}
+
+.slcn-shell-desktop__main[data-frame="shell"] {
+  --frame-width: var(--frame-shell);
+}
+
+.slcn-shell-desktop__main[data-frame] {
+  width: min(var(--frame-width), 100% - 2 * var(--page-gutter));
+  margin-inline: auto;
+  padding-block: var(--page-top) 4rem;
 }
 
 /* ---- Home timeline (desktop) ---- */
-.slcn-home--main {
-  max-width: 77.5rem;
-  margin: 0 auto;
-}
-
-.slcn-shell-desktop:has(.slcn-home--main) .slcn-shell-desktop__main {
-  padding-top: 2rem;
-}
 
 /* Keep the recent memory spacious enough to lead while bringing the
    chronology into the first desktop viewport. These are intentionally scoped
@@ -167,15 +216,6 @@
 
 .slcn-home--main .slcn-home__retrieval {
   padding-top: var(--space-4);
-}
-
-.slcn-home--main .slcn-home__search {
-  gap: var(--space-1);
-  font-size: 0.6875rem;
-}
-
-.slcn-home--main .slcn-home__search > span {
-  line-height: 1.1;
 }
 
 .slcn-home--main .slcn-home__years {
@@ -218,11 +258,15 @@
 }
 
 .slcn-shoes-brand-section__grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.slcn-shoe-detail-page__reviews-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .slcn-shoe-detail-hero {
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   gap: 1.125rem;
-  align-items: stretch;
+  align-items: start;
 }

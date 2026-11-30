@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { ErrorState } from '@/components/ui/ErrorState';
+import { FormActionBar } from '@/components/ui/FormActionBar';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { inspectionApi } from '@/domains/inspection/api/inspection-api';
 import { buildVisitDraftReason } from '@/domains/inspection/components/register/build-draft-reason';
@@ -24,6 +25,7 @@ import {
   type LocalPhotoItem,
   type VisitBasicFormValues,
 } from '@/domains/inspection/hooks/useInspectionRegisterWizard';
+import { INSPECTION_VISIT_EDIT_TITLE } from '@/domains/inspection/utils/inspection-titles';
 import { AppError } from '@/lib/api/errors';
 import { buildDeviceInspectionAreaDetailPath } from '@/lib/routing/route-builders';
 
@@ -232,7 +234,13 @@ export function InspectionVisitEditSection({
           {detail.area.name}
         </Link>
       </p>
-      <h1 className='slcn-inspection-register__title'>임장 기록 수정</h1>
+      {device === 'main' ? (
+        <h1 className='slcn-inspection-register__title'>
+          {INSPECTION_VISIT_EDIT_TITLE}
+        </h1>
+      ) : (
+        <h1 className='slcn-visually-hidden'>{INSPECTION_VISIT_EDIT_TITLE}</h1>
+      )}
 
       <Card className='slcn-inspection-register__card'>
         <RegisterStepBasicInfo
@@ -275,13 +283,17 @@ export function InspectionVisitEditSection({
           </p>
         ) : null}
 
-        <div className='slcn-inspection-property-edit__actions'>
-          <Button variant='danger' onClick={() => setIsDeleteConfirmOpen(true)}>
-            임장 기록 삭제
-          </Button>
-          <span className='slcn-inspection-property-edit__actions-spacer' />
+        <FormActionBar
+          start={
+            <Button
+              variant='danger-quiet'
+              onClick={() => setIsDeleteConfirmOpen(true)}
+            >
+              임장 기록 삭제
+            </Button>
+          }
+        >
           <Button
-            variant='secondary'
             loading={statusMutation.isPending}
             onClick={() => void handleToggleStatus()}
           >
@@ -289,7 +301,7 @@ export function InspectionVisitEditSection({
               ? '완료 해제하고 수정'
               : '지금 상태로 완료 시도'}
           </Button>
-        </div>
+        </FormActionBar>
       </Card>
 
       <ConfirmDialog

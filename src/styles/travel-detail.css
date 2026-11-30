@@ -20,7 +20,6 @@
 }
 
 /* ── Shared hatched placeholder (diagonal pink stripes) ──────────────────── */
-.slcn-travel-hatch,
 .slcn-travel-thumb {
   background-color: var(--color-surface-soft);
   background-image: repeating-linear-gradient(
@@ -47,8 +46,6 @@
   flex-direction: column;
   gap: var(--space-6);
   width: 100%;
-  max-width: 64rem;
-  margin: 0 auto;
 }
 
 .slcn-travel-detail__actions {
@@ -74,7 +71,7 @@
 .slcn-travel-detail__back {
   border: 0;
   background: transparent;
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-travel-detail__back:hover {
@@ -94,52 +91,38 @@
 
 /* ── Hero card (wraps hero image + title block) ───────────────────────────── */
 .slcn-travel-detail__hero-card {
+  position: relative;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   background: var(--color-canvas-pure);
   overflow: hidden;
 }
 
-/* ── Cover hero ──────────────────────────────────────────────────────────── */
+/* Only a real cover occupies the hero slot. Missing or failed images leave
+   the trip length in reading order with the region and dates. */
 .slcn-travel-detail__hero {
-  position: relative;
+  display: block;
   width: 100%;
-  /* DESIGN.md hero-image: aspectRatioDesktop "16 / 9" (mobile overrides to
-     4 / 5 below). A fixed height per breakpoint cropped the same cover
-     photo to two different shapes; one ratio keeps the subject intact at
-     both sizes. */
   aspect-ratio: 16 / 9;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  object-fit: cover;
 }
 
 .slcn-travel-detail__nights {
+  font-size: var(--text-fine);
+  font-weight: var(--weight-strong);
+  color: var(--color-body-muted);
+}
+
+.slcn-travel-detail__hero
+  + .slcn-travel-detail__title-block
+  .slcn-travel-detail__nights {
   position: absolute;
   top: var(--space-3);
   left: var(--space-3);
-  display: inline-flex;
-  align-items: center;
   padding: 0.3rem 0.75rem;
   border-radius: var(--radius-pill);
-  /* Same scrim token as the travel card's nights pill (tokens.css
-     --color-cast-scrim) -- both badges sit on top of a cover photo in the
-     same role, so a translucent scrim over the image is the right
-     treatment on both screens. */
   background: var(--color-cast-scrim);
   color: var(--color-on-dark);
-  font-size: var(--text-nav);
-  font-weight: var(--weight-strong);
-}
-
-/* Map placeholder icon centered in hero */
-.slcn-travel-detail__hero-placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-icon-soft);
-  opacity: 0.6;
-  pointer-events: none;
 }
 
 /* ── Edit button icon ────────────────────────────────────────────────────── */
@@ -149,6 +132,7 @@
 
 /* ── Title block ─────────────────────────────────────────────────────────── */
 .slcn-travel-detail__title-block {
+  overflow-wrap: anywhere;
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -157,6 +141,7 @@
 
 .slcn-travel-detail__meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-3);
 }
@@ -168,18 +153,18 @@
   border-radius: var(--radius-pill);
   background: var(--color-surface-soft);
   color: var(--color-accent-muted);
-  font-size: var(--text-nav);
+  font-size: var(--text-fine);
   font-weight: var(--weight-strong);
 }
 
 .slcn-travel-detail__dates {
   font-size: var(--text-caption);
-  color: var(--color-ink-muted);
+  color: var(--color-body-muted);
 }
 
 .slcn-travel-detail__title {
   margin: 0;
-  font-size: var(--text-display-lg);
+  font-size: var(--text-display-md);
   font-weight: var(--weight-strong);
   line-height: 1.2;
   color: var(--color-ink);
@@ -187,8 +172,8 @@
 
 .slcn-travel-detail__one-line {
   margin: 0;
-  font-size: var(--text-body-lg);
-  color: var(--color-ink-muted);
+  font-size: var(--text-body);
+  color: var(--color-body-secondary);
 }
 
 /* ── Sections ────────────────────────────────────────────────────────────── */
@@ -224,17 +209,6 @@
   font-size: var(--text-tagline);
   font-weight: var(--weight-strong);
   color: var(--color-ink);
-}
-
-.slcn-travel-detail__empty {
-  margin: 0;
-  padding: var(--space-6);
-  border: 1px dashed var(--color-hairline);
-  border-radius: var(--radius-md);
-  background: var(--color-canvas);
-  color: var(--color-ink-muted);
-  font-size: var(--text-body);
-  text-align: center;
 }
 
 /* ── Day cards ───────────────────────────────────────────────────────────── */
@@ -275,7 +249,7 @@
 .slcn-travel-day__rail-date {
   font-size: var(--text-fine);
   line-height: 1.4;
-  color: var(--color-ink-muted);
+  color: var(--color-body-muted);
 }
 
 .slcn-travel-day__body {
@@ -295,7 +269,7 @@
 .slcn-travel-day__memo {
   margin: 0;
   font-size: var(--text-body);
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-travel-day__places {
@@ -310,7 +284,7 @@
 .slcn-travel-day__no-place {
   margin: 0;
   font-size: var(--text-caption);
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
 }
 
 /* ── Place rows ──────────────────────────────────────────────────────────── */
@@ -361,7 +335,7 @@
   padding: 0.15rem 0.55rem;
   border-radius: var(--radius-pill);
   background: var(--color-surface-muted);
-  color: var(--color-ink-muted);
+  color: var(--color-body-muted);
   font-size: var(--text-fine);
   font-weight: var(--weight-strong);
 }
@@ -369,7 +343,7 @@
 .slcn-travel-place__memo {
   margin: 0;
   font-size: var(--text-caption);
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-travel-place__photos {
@@ -381,7 +355,7 @@
   list-style: none;
 }
 
-.slcn-travel-place__photo {
+.slcn-travel-place__photos > li {
   width: 3.25rem;
 }
 
@@ -413,8 +387,8 @@
   border: 1px solid var(--color-hairline);
   border-radius: var(--radius-pill);
   background: var(--color-canvas-pure);
-  color: var(--color-ink-muted);
-  font-size: var(--text-nav);
+  color: var(--color-body-secondary);
+  font-size: var(--text-caption);
   font-weight: var(--weight-strong);
   cursor: pointer;
 }
@@ -458,8 +432,72 @@
   list-style: none;
 }
 
-.slcn-travel-album__photo {
+.slcn-travel-photo-button {
+  display: block;
   width: 100%;
+  padding: 0;
+  border: 0;
+  cursor: zoom-in;
+}
+
+.slcn-travel-photo-button:is(:hover, :focus-visible) {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.slcn-travel-photo-viewer {
+  max-width: 54rem;
+}
+
+.slcn-travel-photo-viewer__figure {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.slcn-travel-photo-viewer__stage {
+  display: grid;
+  place-items: center;
+  height: min(56dvh, 32rem);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-canvas);
+  color: var(--color-body-secondary);
+}
+
+.slcn-travel-photo-viewer__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.slcn-travel-photo-viewer__info {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  font-size: var(--text-body);
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+.slcn-travel-photo-viewer__count {
+  flex-shrink: 0;
+  font-size: var(--text-fine);
+  color: var(--color-body-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.slcn-travel-photo-viewer__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.slcn-travel-photo-viewer__actions button {
+  min-height: 44px;
 }
 
 /* ── Review ──────────────────────────────────────────────────────────────── */
@@ -475,7 +513,7 @@
   border-radius: var(--radius-md);
   background: var(--color-surface-soft);
   color: var(--color-ink);
-  font-size: var(--text-lead);
+  font-size: var(--text-tagline);
   font-weight: var(--weight-strong);
 }
 
@@ -497,9 +535,9 @@
 
 .slcn-travel-review__card-label {
   margin: 0;
-  font-size: var(--text-nav);
+  font-size: var(--text-caption);
   font-weight: var(--weight-strong);
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-travel-review__card-text {
@@ -533,7 +571,7 @@
   border-radius: var(--radius-pill);
   background: var(--color-surface-soft);
   color: var(--color-accent-muted);
-  font-size: var(--text-nav);
+  font-size: var(--text-fine);
   font-weight: var(--weight-strong);
 }
 
@@ -544,7 +582,7 @@
 }
 
 .slcn-travel-detail[data-device="mobile"] .slcn-travel-detail__title {
-  font-size: var(--text-display-sm);
+  font-size: var(--text-display-md);
 }
 
 .slcn-travel-detail[data-device="mobile"] .slcn-travel-detail__title-block {

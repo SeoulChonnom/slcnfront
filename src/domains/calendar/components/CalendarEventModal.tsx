@@ -102,7 +102,6 @@ export function CalendarEventModal({ editor }: CalendarEventModalProps) {
                   body: changeEvent.target.value,
                 });
               }}
-              rows={4}
             />
             <TextField
               label='장소'
@@ -190,7 +189,7 @@ export function CalendarEventModal({ editor }: CalendarEventModalProps) {
           <div className='slcn-calendar-modal__actions'>
             {event && onDelete ? (
               <Button
-                variant='danger'
+                variant='danger-quiet'
                 type='button'
                 disabled={isSubmitting}
                 onClick={() => {
@@ -201,7 +200,7 @@ export function CalendarEventModal({ editor }: CalendarEventModalProps) {
               </Button>
             ) : null}
             <Button
-              variant='secondary'
+              variant='ghost'
               type='button'
               disabled={isSubmitting}
               onClick={onClose}

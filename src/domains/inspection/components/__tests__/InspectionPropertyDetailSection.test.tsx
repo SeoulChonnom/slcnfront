@@ -212,7 +212,13 @@ describe('InspectionPropertyDetailSection', () => {
 
     // Header
     expect(screen.getByRole('heading', { name: '101동 1203호' })).toBeTruthy();
-    expect(screen.getByText('5 / 5 · 매우 관심 있음')).toBeTruthy();
+    // One value, one numeric form: the stars carry the number, the word
+    // carries the meaning, and "5 / 5" is not stated a third time.
+    expect(screen.getByText('매우 관심 있음')).toBeTruthy();
+    expect(screen.queryByText(/5 \/ 5/)).toBeNull();
+    expect(
+      screen.getAllByRole('img', { name: '관심도 5점 만점에 5점' }).length
+    ).toBe(1);
 
     // Quote / tags / memo / pros-cons
     expect(screen.getByText('“가장 마음에 들었던 집”')).toBeTruthy();
@@ -397,7 +403,7 @@ describe('InspectionPropertyDetailSection', () => {
 
     expect(screen.getByText(/이 기록은 v1 질문 기준/)).toBeTruthy();
     expect(screen.getByText(/현재 미사용 질문/)).toBeTruthy();
-    expect(screen.getByText('아직 작성하지 않았습니다')).toBeTruthy();
+    expect(screen.queryByText('아직 작성하지 않았습니다')).toBeNull();
     expect(screen.getByText('1.4대')).toBeTruthy();
     expect(screen.getByText('비싼 편')).toBeTruthy();
     expect(screen.getByText('아니오')).toBeTruthy();
@@ -406,6 +412,106 @@ describe('InspectionPropertyDetailSection', () => {
     expect(
       screen.getByText(/임장 시점의 질문 구성으로 저장되어 있습니다/)
     ).toBeTruthy();
+  });
+
+  it('shows no 필수/선택 marker in read-only view and a dash for an unanswered question', () => {
+    useInspectionPropertyMock.mockReturnValue({
+      data: property({
+        answers: [
+          answer({
+            questionId: 'q-empty',
+            question: '필수인데 미작성',
+            required: true,
+            answered: false,
+            textValue: null,
+          }),
+          answer({
+            questionId: 'q-optional-empty',
+            question: '선택인데 미작성',
+            required: false,
+            answered: false,
+            textValue: null,
+          }),
+          answer({
+            questionId: 'q-none',
+            question: '큰길 횡단이 필요한가?',
+            required: true,
+            textValue: '없음',
+          }),
+        ],
+      }),
+      isPending: false,
+      isError: false,
+      refetch: vi.fn(),
+    });
+    useInspectionAreaPropertiesMock.mockReturnValue({
+      data: [areaProp({})],
+      isPending: false,
+      isError: false,
+    });
+    useDeleteInspectionPropertyMock.mockReturnValue({
+      mutateAsync: vi.fn(),
+      isPending: false,
+    });
+
+    renderAt();
+
+    expect(screen.queryByText('필수')).toBeNull();
+    expect(screen.queryByText('선택')).toBeNull();
+    expect(screen.queryByText(/필수 \d+개|선택 \d+개/)).toBeNull();
+
+    const items = Array.from(
+      document.querySelectorAll<HTMLElement>('.slcn-inspection-qa__item')
+    );
+    const byQuestion = (label: string) =>
+      items.find((item) => item.textContent?.includes(label)) as HTMLElement;
+
+    // Unanswered: a dash in the muted modifier, read aloud as 답변 없음.
+    for (const label of ['필수인데 미작성', '선택인데 미작성']) {
+      const value = byQuestion(label).querySelector(
+        '.slcn-inspection-qa__answer'
+      );
+      expect(value?.className).toContain('slcn-inspection-qa__answer--absent');
+      expect(value?.textContent).toContain('—');
+    }
+
+    // Answered "없음": a value, shown literally and not styled as absent.
+    const answered = byQuestion('큰길 횡단이 필요한가?').querySelector(
+      '.slcn-inspection-qa__answer'
+    );
+    expect(answered?.textContent).toBe('없음');
+    expect(answered?.className).not.toContain('--absent');
+  });
+
+  it('titles the page by the complex name, without repeating it, when the unit is a stand-in', () => {
+    useInspectionPropertyMock.mockReturnValue({
+      data: property({ name: '없음', answers: [] }),
+      isPending: false,
+      isError: false,
+      refetch: vi.fn(),
+    });
+    useInspectionAreaPropertiesMock.mockReturnValue({
+      data: [areaProp({})],
+      isPending: false,
+      isError: false,
+    });
+    useDeleteInspectionPropertyMock.mockReturnValue({
+      mutateAsync: vi.fn(),
+      isPending: false,
+    });
+
+    renderAt();
+
+    expect(
+      screen.getByRole('heading', { level: 1, name: '트리마제' })
+    ).toBeTruthy();
+    expect(screen.queryByText('없음')).toBeNull();
+    // The complex name is the title; the small line above it is not shown too.
+    expect(
+      document.querySelector('.slcn-inspection-property-detail__complex')
+    ).toBeNull();
+    const crumb = screen.getByRole('navigation', { name: '현재 위치' });
+    expect(within(crumb).getByText('트리마제')).toBeTruthy();
   });
 
   it('groups answers under their snapshot category heading in category order', () => {

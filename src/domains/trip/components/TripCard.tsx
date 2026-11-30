@@ -61,7 +61,7 @@ export function TripCard({ trip, logoUrl, onOpenQuiz }: TripCardProps) {
           <p className='slcn-trip-card__desc'>{trip.description}</p>
         ) : null}
         <div className='slcn-trip-card__actions'>
-          <Button onClick={() => onOpenQuiz(trip)}>
+          <Button variant='secondary' onClick={() => onOpenQuiz(trip)}>
             <svg
               width='15'
               height='15'

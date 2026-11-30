@@ -26,7 +26,7 @@
   flex: 1 1 auto;
   min-width: 0;
   font-size: var(--text-caption);
-  color: var(--color-ink-muted);
+  color: var(--color-body-muted);
 }
 
 .slcn-visit-route__toggle {
@@ -69,7 +69,6 @@
 
 .slcn-visit-route__number {
   min-width: 2rem;
-  font-weight: var(--weight-strong);
   color: var(--color-accent-muted);
 }
 
@@ -85,7 +84,7 @@
 .slcn-visit-route__empty {
   margin: 0;
   font-size: var(--text-caption);
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-route-map {
@@ -110,7 +109,7 @@
 
 .slcn-route-map__attribution {
   font-size: var(--text-caption);
-  color: var(--color-ink-muted);
+  color: var(--color-body-muted);
   text-align: end;
 }
 
@@ -119,8 +118,8 @@
   padding: 0.125rem 0.5rem;
   border: 2px solid var(--color-canvas-pure);
   border-radius: 999px;
-  background: var(--color-accent-muted);
-  color: var(--color-on-dark);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
   font-size: var(--text-caption);
   font-weight: var(--weight-strong);
   line-height: 1.5;
@@ -130,8 +129,11 @@
   pointer-events: none;
 }
 
+/* Ink and canvas trade places with the theme, so the pair stays legible in
+   both (white on ink would be 1:1 in dark). */
 .slcn-route-map__marker--origin {
   background: var(--color-ink);
+  color: var(--color-canvas);
 }
 
 @media (max-width: 640px) {
@@ -210,5 +212,5 @@
 .slcn-visit-route__notice {
   margin: 0;
   font-size: var(--text-caption);
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
 }

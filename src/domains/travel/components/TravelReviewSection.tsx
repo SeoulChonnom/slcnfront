@@ -1,3 +1,4 @@
+import { EmptyNote } from '@/components/ui/EmptyState';
 import type { TravelReview } from '@/domains/travel/types';
 
 type TravelReviewSectionProps = {
@@ -34,9 +35,7 @@ export function TravelReviewSection({ review }: TravelReviewSectionProps) {
       review.finalReview);
 
   if (!hasContent) {
-    return (
-      <p className='slcn-travel-detail__empty'>아직 여행 후기가 없어요.</p>
-    );
+    return <EmptyNote>아직 여행 후기가 없어요.</EmptyNote>;
   }
 
   const filledFields = REVIEW_FIELDS.filter((field) => review[field.key]);

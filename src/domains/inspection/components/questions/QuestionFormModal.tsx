@@ -2,6 +2,7 @@ import { useId, useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Modal } from '@/components/ui/Modal';
 import { RadioGroup } from '@/components/ui/RadioGroup';
+import { RequiredMark } from '@/components/ui/RequiredMark';
 import { TextField } from '@/components/ui/TextField';
 import { QuestionChoiceEditor } from '@/domains/inspection/components/questions/QuestionChoiceEditor';
 import {
@@ -314,7 +315,7 @@ export function QuestionFormModal(props: QuestionFormModalProps) {
         <div className='slcn-field'>
           <label htmlFor={categoryInputId} className='slcn-field__label'>
             <span>분류</span>
-            <span aria-hidden='true'> *</span>
+            <RequiredMark />
           </label>
           <div className='slcn-field__control'>
             <select
@@ -478,7 +479,7 @@ export function QuestionFormModal(props: QuestionFormModalProps) {
           <div className='slcn-inspection-question-form__actions'>
             <Button
               type='button'
-              variant='secondary'
+              variant='ghost'
               onClick={resetAndClose}
               disabled={isSaving}
             >

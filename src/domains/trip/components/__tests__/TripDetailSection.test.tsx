@@ -35,7 +35,13 @@ describe('TripDetailSection', () => {
       />
     );
 
-    expect(screen.getByRole('img', { name: '나들이 지도' })).toBeTruthy();
+    expect(
+      screen.getByRole('heading', { level: 1, name: '연말 나들이' })
+    ).toBeTruthy();
+    expect(screen.getByText('2099.12.31').getAttribute('datetime')).toBe(
+      '2099-12-31'
+    );
+    expect(screen.getByRole('img', { name: '연말 나들이 지도' })).toBeTruthy();
     expect(screen.queryByRole('tab', { name: '첫 번째 지도' })).toBeNull();
     expect(screen.getByRole('button', { name: '드라이브 링크' })).toBeTruthy();
   });
@@ -62,11 +68,27 @@ describe('TripDetailSection', () => {
     expect(screen.getByRole('tab', { name: '1차 경로' })).toBeTruthy();
     expect(screen.getByRole('tab', { name: '2차 경로' })).toBeTruthy();
 
+    const firstMap = screen.getByRole('region', { name: '첫 번째 지도 보기' });
+    await user.click(screen.getByRole('button', { name: '원본 크기로 보기' }));
+    expect(firstMap.tabIndex).toBe(0);
+    await user.click(screen.getByRole('button', { name: '화면에 맞추기' }));
+    expect(firstMap.hasAttribute('tabindex')).toBe(false);
+    await user.click(screen.getByRole('button', { name: '원본 크기로 보기' }));
     await user.click(screen.getByRole('tab', { name: '2차 경로' }));
+    expect(
+      screen.getByRole('button', { name: '원본 크기로 보기' })
+    ).toBeTruthy();
+    expect(
+      screen
+        .getByRole('region', { name: '두 번째 지도 보기' })
+        .hasAttribute('tabindex')
+    ).toBe(false);
     await user.click(screen.getByRole('button', { name: '드라이브 링크' }));
 
     expect(
-      screen.getByRole('img', { name: '나들이 지도' }).getAttribute('src')
+      screen
+        .getByRole('img', { name: '연말 나들이 두 번째 지도' })
+        .getAttribute('src')
     ).toBe('http://localhost:8080/api/assets/files/map-2');
     expect(openSpy).toHaveBeenCalledWith(
       'https://drive.google.com/x',
@@ -75,8 +97,8 @@ describe('TripDetailSection', () => {
     );
   });
 
-  it('reports a failure when the map image cannot be loaded', () => {
-    renderWithProviders(
+  it('retries a map image that failed to load', async () => {
+    const { user } = renderWithProviders(
       <TripDetailSection
         tripDetail={{
           id: 'trip-1',
@@ -93,7 +115,7 @@ describe('TripDetailSection', () => {
       />
     );
 
-    fireEvent.error(screen.getByRole('img', { name: '나들이 지도' }));
+    fireEvent.error(screen.getByRole('img', { name: '연말 나들이 지도' }));
 
     expect(
       screen.getByRole('heading', {
@@ -101,7 +123,10 @@ describe('TripDetailSection', () => {
         name: '지도를 불러오지 못했어요.',
       })
     ).toBeTruthy();
-    expect(screen.getByText('파일 경로를 다시 확인해 주세요.')).toBeTruthy();
-    expect(screen.queryByRole('img', { name: '나들이 지도' })).toBeNull();
+    expect(
+      screen.queryByRole('button', { name: '원본 크기로 보기' })
+    ).toBeNull();
+    await user.click(screen.getByRole('button', { name: '다시 시도' }));
+    expect(screen.getByRole('img', { name: '연말 나들이 지도' })).toBeTruthy();
   });
 });

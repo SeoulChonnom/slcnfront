@@ -1,23 +1,13 @@
 import { InterestStars } from '@/domains/inspection/components/InterestStars';
 import {
   NoIcon,
-  WarnIcon,
   YesIcon,
 } from '@/domains/inspection/components/property-detail/icons';
-import type { AnswerType, PropertyAnswer } from '@/domains/inspection/types';
+import type { PropertyAnswer } from '@/domains/inspection/types';
 import { groupAnswersByCategory } from '@/domains/inspection/utils/question-categories';
-import { cn } from '@/lib/utils/cn';
 
 type PropertyAnswerListProps = {
   answers: PropertyAnswer[];
-};
-
-const TYPE_LABELS: Partial<Record<AnswerType, string>> = {
-  NUMBER: '숫자',
-  SINGLE_SELECT: '단일 선택',
-  MULTI_SELECT: '다중 선택',
-  BOOLEAN: '예/아니오',
-  RATING: '별점',
 };
 
 /**
@@ -52,9 +42,7 @@ export function PropertyAnswerList({ answers }: PropertyAnswerListProps) {
                   <p className='slcn-inspection-qa__question'>
                     {answer.question}
                   </p>
-                  <p className='slcn-inspection-qa__flags'>
-                    <AnswerFlags answer={answer} />
-                  </p>
+                  <AnswerNotes answer={answer} />
                 </div>
                 <AnswerValue answer={answer} />
               </div>
@@ -66,51 +54,37 @@ export function PropertyAnswerList({ answers }: PropertyAnswerListProps) {
   );
 }
 
-function AnswerFlags({ answer }: { answer: PropertyAnswer }) {
-  const flags: string[] = [answer.required ? '필수' : '선택'];
-
-  const typeLabel = TYPE_LABELS[answer.answerType];
-  if (typeLabel) {
-    flags.push(typeLabel);
-  }
+/**
+ * Read-only view: no required/optional marker and no input-type hint — those
+ * belong to the form (DESIGN.md §4, The Value Leads Rule). Only notes that
+ * change how the record should be read are kept.
+ */
+function AnswerNotes({ answer }: { answer: PropertyAnswer }) {
+  const notes: string[] = [];
 
   if (!answer.isCurrentVersion) {
-    flags.push(`이 기록은 v${answer.questionVersionNo} 질문 기준`);
+    notes.push(`이 기록은 v${answer.questionVersionNo} 질문 기준`);
   }
 
   if (!answer.questionEnabled) {
-    flags.push('현재 미사용 질문');
+    notes.push('현재 미사용 질문');
   }
 
-  return (
-    <>
-      {flags.map((flag, index) => (
-        <span
-          key={flag}
-          className='slcn-inspection-qa__flag'
-          data-kind={index === 0 && answer.required ? 'required' : undefined}
-        >
-          {index === 0 ? flag : `· ${flag}`}
-        </span>
-      ))}
-    </>
-  );
+  if (notes.length === 0) {
+    return null;
+  }
+
+  return <p className='slcn-inspection-qa__flags'>{notes.join(' · ')}</p>;
 }
 
 function AnswerValue({ answer }: { answer: PropertyAnswer }) {
+  // No answer is a dash, never a sentence — and never the word "없음", which
+  // is a real answer some questions are given (DESIGN.md §8.16).
   if (!answer.answered) {
-    if (answer.required) {
-      return (
-        <p className='slcn-inspection-qa__answer' data-empty='true'>
-          <WarnIcon />
-          아직 작성하지 않았습니다
-        </p>
-      );
-    }
-
     return (
-      <p className='slcn-inspection-qa__answer slcn-inspection-qa__answer--muted'>
-        응답 없음
+      <p className='slcn-inspection-qa__answer slcn-inspection-qa__answer--absent'>
+        <span aria-hidden='true'>—</span>
+        <span className='slcn-visually-hidden'>답변 없음</span>
       </p>
     );
   }
@@ -149,7 +123,7 @@ function AnswerValue({ answer }: { answer: PropertyAnswer }) {
       });
 
       return (
-        <p className={cn('slcn-inspection-qa__answer')}>
+        <p className='slcn-inspection-qa__answer'>
           {labels.map((label) => (
             <span key={label} className='slcn-inspection-qa__chip'>
               {label}

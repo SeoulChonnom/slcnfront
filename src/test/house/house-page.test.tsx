@@ -67,6 +67,42 @@ describe('house user flows with contract responses', () => {
     useBudgetInput.getState().clear();
   });
 
+  it('gives the desktop page one title and no home logo in its own bar', () => {
+    installHouseHandlers();
+    const { container } = renderHouse();
+
+    const headings = screen.getAllByRole('heading', { level: 1 });
+    expect(headings.map((heading) => heading.textContent)).toEqual([
+      '내집찾기',
+    ]);
+    const bar = container.querySelector('.house-header') as HTMLElement;
+    expect(bar.contains(headings[0])).toBe(false);
+    expect(
+      within(bar).queryByRole('link', { name: 'SLCN 홈으로 이동' })
+    ).toBeNull();
+    expect(
+      within(bar).getByRole('navigation', { name: '내집찾기 섹션' })
+    ).toBeTruthy();
+  });
+
+  it('keeps the mobile bar with its logo link and title', () => {
+    installHouseHandlers();
+    const { container } = renderWithMinimalProviders(
+      <HouseFinderPage device='mobile' />,
+      { route: '/mobile/house' }
+    );
+
+    const bar = container.querySelector('.house-header') as HTMLElement;
+    expect(bar.tagName).toBe('HEADER');
+    expect(
+      within(bar).getByRole('link', { name: 'SLCN 홈으로 이동' })
+    ).toBeTruthy();
+    expect(within(bar).getByRole('heading', { level: 1 }).textContent).toBe(
+      '내집찾기'
+    );
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+  });
+
   it.each(['main', 'mobile'])(
     'preserves a shared comparison through %s login',
     async (device) => {

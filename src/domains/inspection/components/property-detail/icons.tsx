@@ -87,16 +87,6 @@ export function InfoIcon(props: IconProps) {
   );
 }
 
-export function WarnIcon(props: IconProps) {
-  return (
-    <BaseIcon {...props} strokeWidth='1.7'>
-      <path d='M12 4.5l8.5 15h-17z' />
-      <path d='M12 10v4' />
-      <circle cx='12' cy='16.8' r='0.9' fill='currentColor' stroke='none' />
-    </BaseIcon>
-  );
-}
-
 export function YesIcon(props: IconProps) {
   return (
     <BaseIcon {...props} strokeWidth='1.7'>

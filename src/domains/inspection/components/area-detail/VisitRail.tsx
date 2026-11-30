@@ -61,24 +61,25 @@ function buildRailLabels(
   const isPlanned = visits.map((visit) => getVisitPhase(visit) === 'PLANNED');
   const lastNumberedIndex = isPlanned.lastIndexOf(false);
   const allLoaded = !hasMoreVisits;
+  // `totalVisitCount` is the API's count and can lag behind the visits listed
+  // here (a visit being rewritten is in the list but not the count), which
+  // used to label the newest one "0차". Never number below what is on screen.
+  const numberedLoaded = isPlanned.filter((planned) => !planned).length;
+  const total = Math.max(totalVisitCount, numberedLoaded);
   let numberedBefore = 0;
 
   return visits.map((_, index) => {
     if (isPlanned[index]) {
       return { text: '계획', planned: true };
     }
-    const ordinal = totalVisitCount - numberedBefore;
+    const ordinal = total - numberedBefore;
     const isLatest = numberedBefore === 0;
     numberedBefore += 1;
 
     let suffix: string | null = null;
     if (isLatest) {
       suffix = '가장 최근';
-    } else if (
-      totalVisitCount > 1 &&
-      index === lastNumberedIndex &&
-      allLoaded
-    ) {
+    } else if (total > 1 && index === lastNumberedIndex && allLoaded) {
       suffix = '처음';
     }
     return {
@@ -88,11 +89,9 @@ function buildRailLabels(
   });
 }
 
+/** "매물 5건" — omitted when unknown or zero (DESIGN.md §8.16). */
 function formatPropertyCountLabel(propertyCount: number | null): string {
-  if (propertyCount === null) {
-    return '';
-  }
-  return propertyCount === 0 ? '매물 없음' : `매물 ${propertyCount}`;
+  return propertyCount ? `매물 ${propertyCount}건` : '';
 }
 
 /**
@@ -252,13 +251,14 @@ export function VisitRail({
                 {formatVisitedAtDate(visit.visitedAt)}
               </span>
               <span className='slcn-inspection-area-detail-rail__sub'>
-                {formatVisitedAtWeekdayShort(visit.visitedAt)}{' '}
-                {formatVisitedAtTime(visit.visitedAt)} ·{' '}
-                {formatPropertyCountLabel(visit.propertyCount)}
-                <span className='slcn-inspection-area-detail-rail__revisit'>
-                  <RevisitIntentMark intent={visit.revisitIntent} />
-                </span>
+                {[
+                  `${formatVisitedAtWeekdayShort(visit.visitedAt)} ${formatVisitedAtTime(visit.visitedAt)}`.trim(),
+                  formatPropertyCountLabel(visit.propertyCount),
+                ]
+                  .filter(Boolean)
+                  .join(' · ')}
               </span>
+              <RevisitIntentMark intent={visit.revisitIntent} />
             </button>
           );
         })}

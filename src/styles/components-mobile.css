@@ -48,7 +48,7 @@
 
 .slcn-mobile-topbar__title-text {
   overflow: hidden;
-  font-size: var(--text-body-lg);
+  font-size: var(--text-body);
   font-weight: var(--weight-strong);
   line-height: 1;
   text-overflow: ellipsis;
@@ -67,8 +67,8 @@
     color-mix(in srgb, var(--color-canvas-pure) 55%, transparent);
   border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--color-canvas) 42%, transparent);
-  backdrop-filter: blur(4px) saturate(1.7) url(#slcnLiquidGlass);
-  -webkit-backdrop-filter: blur(9px) saturate(1.7);
+  -webkit-backdrop-filter: blur(14px) saturate(1.7);
+  backdrop-filter: blur(14px) saturate(1.7);
   padding: 0.5625rem 0.5rem;
   box-shadow:
     inset 0 1px 1px
@@ -78,9 +78,27 @@
     0 8px 24px color-mix(in srgb, var(--color-icon-muted) 20%, transparent);
 }
 
+/* Refraction is a progressive enhancement over the plain 14px blur; see the
+   note on .slcn-desktop-header__inner. Declared before the --home variant so
+   the variant's own backdrop-filter still overrides it. */
+@supports (backdrop-filter: url(#slcnLiquidGlass)) {
+  .slcn-mobile-bottom-nav {
+    backdrop-filter: blur(14px) saturate(1.7) url(#slcnLiquidGlass);
+  }
+}
+
+@supports not (
+    (backdrop-filter: blur(1px)) or
+    (-webkit-backdrop-filter: blur(1px))
+  ) {
+  .slcn-mobile-bottom-nav {
+    background: color-mix(in srgb, var(--color-canvas) 90%, transparent);
+  }
+}
+
 /* Columns follow the item count rather than a fixed number, so adding a
    destination never pushes the last tab onto a second row. The home surface
-   drops one item, and both counts share this rule. */
+   keeps the same six slots on every screen. */
 .slcn-mobile-bottom-nav__list {
   display: grid;
   grid-auto-flow: column;
@@ -96,8 +114,8 @@
 .slcn-mobile-bottom-nav--home {
   border: 0;
   background: color-mix(in srgb, var(--color-canvas-pure) 90%, transparent);
-  backdrop-filter: blur(8px) saturate(1.25);
-  -webkit-backdrop-filter: blur(8px) saturate(1.25);
+  -webkit-backdrop-filter: blur(12px) saturate(1.25);
+  backdrop-filter: blur(12px) saturate(1.25);
   padding-block: 0.625rem;
   box-shadow: var(--shadow-floating);
 }
@@ -110,7 +128,7 @@
   min-height: 3rem;
   gap: 0.1875rem;
   text-align: center;
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   text-decoration: none;
 }
 
@@ -149,33 +167,21 @@
   grid-template-columns: minmax(0, 1fr);
 }
 
-.slcn-shell-mobile .slcn-calendar-toolbar__view-toggle {
-  min-width: 8rem;
-}
-
-/* Label + 3 chips on the first row; the manage button wraps to its own
-   right-aligned second row. */
-.slcn-shell-mobile .slcn-calendar-toolbar__legend-row {
-  flex-wrap: wrap;
+/* Mobile toolbar: row one wraps once (title + navigation, then view switch +
+   add), row two is the legend. Wrapped chip rows keep a 16px gap so the 44px
+   hit areas (see components-common.css, Touch targets) never overlap. */
+.slcn-shell-mobile .slcn-calendar-toolbar__main {
+  justify-content: flex-start;
 }
 
 .slcn-shell-mobile .slcn-calendar-toolbar__legend {
-  flex-wrap: nowrap;
-  gap: 0.375rem;
+  gap: 1rem 0.375rem;
 }
 
 .slcn-shell-mobile .slcn-calendar-toolbar__chip {
   flex-shrink: 0;
-  min-height: 2.25rem;
-  padding: 0 0.625rem;
+  padding: 0 0.75rem;
   gap: 0.375rem;
-  font-size: var(--text-nav);
-}
-
-.slcn-shell-mobile .slcn-calendar-toolbar__legend-row > .slcn-button {
-  width: 100%;
-  margin-left: 0;
-  justify-content: flex-end;
 }
 
 .slcn-calendar-surface {
@@ -281,9 +287,8 @@ but the <a>
   display: none;
 }
 
-.slcn-calendar-surface .fc .fc-col-header-cell-cushion,
 .slcn-calendar-surface .fc .fc-daygrid-day-number {
-  font-size: var(--text-nav);
+  font-size: var(--text-fine);
 }
 
 /* Mobile month view keeps the day number centered (desktop is left-aligned)
@@ -291,10 +296,6 @@ but the <a>
 .slcn-shell-mobile .slcn-calendar-surface .fc-daygrid-day-top {
   justify-content: center;
   margin-top: 0.25rem;
-}
-
-.slcn-calendar-surface .fc-timegrid-slot {
-  height: 2.5rem;
 }
 
 /* ---- Mobile week agenda (day strip + agenda list) ---- */
@@ -332,12 +333,19 @@ but the <a>
 
 .slcn-shell-mobile .slcn-calendar-agenda__chip-weekday {
   font-size: var(--text-fine);
-  font-weight: var(--weight-strong);
+  font-weight: var(--weight-body);
   color: var(--color-body-muted);
 }
 
 .slcn-shell-mobile .slcn-calendar-agenda__chip-day {
   font-size: var(--text-body);
+  font-weight: var(--weight-body);
+}
+
+/* Weight Budget (DESIGN.md 4, 8.12): 600 is kept for today / the selected day. */
+.slcn-shell-mobile
+  .slcn-calendar-agenda__chip--selected
+  .slcn-calendar-agenda__chip-day {
   font-weight: var(--weight-strong);
 }
 
@@ -376,8 +384,12 @@ but the <a>
 .slcn-shell-mobile .slcn-calendar-agenda__heading {
   margin: 0;
   font-size: var(--text-caption);
-  font-weight: var(--weight-strong);
+  font-weight: var(--weight-body);
   color: var(--color-body);
+}
+
+.slcn-shell-mobile .slcn-calendar-agenda__heading--today {
+  font-weight: var(--weight-strong);
 }
 
 /* ---- Scrollable agenda (whole period,
@@ -410,13 +422,7 @@ grouped by day) ---- */
 }
 
 .slcn-shell-mobile .slcn-calendar-agenda__empty {
-  margin: 0;
-  padding: 1rem;
-  border-radius: var(--radius-md);
-  background: var(--color-surface-muted);
-  color: var(--color-body-muted);
-  font-size: var(--text-nav);
-  text-align: center;
+  padding: 0.5rem 0;
 }
 
 .slcn-shell-mobile .slcn-calendar-agenda__list {
@@ -464,7 +470,8 @@ grouped by day) ---- */
 }
 
 .slcn-shell-mobile .slcn-shoes-brand-section__grid,
-.slcn-shell-mobile .slcn-shoe-detail-page__reviews-grid {
+.slcn-shell-mobile .slcn-shoe-detail-page__reviews-grid,
+.slcn-shell-detail-mobile .slcn-shoe-detail-page__reviews-grid {
   grid-template-columns: minmax(0, 1fr);
 }
 
@@ -481,6 +488,8 @@ grouped by day) ---- */
 /* Scoped for the same reason: unscoped, this overrode the desktop card's own
    18rem floor from components-common.css. */
 .slcn-shell-detail-mobile .slcn-shoe-detail-hero__media {
+  /* 4 / 3 instead of a square keeps the name and price above the fold. */
+  aspect-ratio: 4 / 3;
   min-height: 14rem;
   padding: 1.5rem;
 }
@@ -527,27 +536,16 @@ grouped by day) ---- */
   padding-top: var(--space-2);
 }
 
+/* The heading and the search each get a full-width row. */
 .slcn-home--mobile .slcn-home__retrieval-heading {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: end;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
   gap: var(--space-3);
 }
 
 .slcn-home--mobile .slcn-home__search {
   min-width: 0;
-}
-
-.slcn-home--mobile .slcn-home__search > span {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
 }
 
 .slcn-home--mobile .slcn-home__years {
@@ -586,7 +584,7 @@ grouped by day) ---- */
 }
 
 .slcn-home--mobile .slcn-home__secondary-heading a {
-  font-size: var(--text-fine);
+  font-size: var(--text-caption);
 }
 
 .slcn-home--mobile .slcn-home__more {
@@ -595,79 +593,4 @@ grouped by day) ---- */
 
 .slcn-home--mobile .slcn-home__more-links {
   gap: var(--space-3);
-}
-
-/* Trip register step indicator: keep all 3 pills on one row at mobile widths
-   whenever they genuinely fit. flex-wrap stays nowrap here -- letting the
-   row wrap greedily produces an unpredictable 2+1 split, and pure CSS has
-   no way to tell which pill starts a new visual line (needed below to
-   suppress the sequence connector on that pill). min-width: 0 plus the
-   removed white-space: nowrap on the label let text wrap internally first,
-   so moderate text-scale growth is absorbed without ever leaving this row. */
-.slcn-shell-detail-mobile .slcn-trip-register-wizard__step-indicator {
-  flex-wrap: nowrap;
-  gap: 0.375rem;
-}
-
-.slcn-shell-detail-mobile .slcn-trip-register-wizard__step-indicator > li {
-  flex: 1 1 0;
-  min-width: 0;
-  justify-content: center;
-  gap: 0.3125rem;
-  padding: 0.5rem 0.5rem;
-  font-size: var(--text-fine);
-}
-
-.slcn-shell-detail-mobile .slcn-trip-register-wizard__step-label {
-  min-width: 0;
-  overflow-wrap: break-word;
-}
-
-.slcn-shell-detail-mobile .slcn-trip-register-wizard__step-num {
-  width: 1.125rem;
-  height: 1.125rem;
-  font-size: var(--text-fine);
-}
-
-/* At 320px the three nowrap pills exceeded min-content and pushed the whole
-   document past the viewport. Tightening the inline padding buys back the
-   ~18px so they still hold one row without a horizontal scrollbar. */
-@media (max-width: 22.5rem) {
-  .slcn-shell-detail-mobile .slcn-trip-register-wizard__step-indicator {
-    --slcn-step-gap: 0.25rem;
-  }
-
-  .slcn-shell-detail-mobile .slcn-trip-register-wizard__step-indicator > li {
-    gap: 0.25rem;
-    padding: 0.5rem 0.25rem;
-  }
-}
-
-/* Beyond roughly 150-200% text scale, even a wrapped label can't buy back
-   enough room for three pills on one row without clipping the fixed-size
-   step badge/padding. Past that point drop to one pill per row instead --
-   deterministic (unlike flex-wrap, which could split 2+1 depending on
-   content), so every pill unambiguously starts its own row and the
-   sequence connector (drawn for a same-row neighbour) can just be turned
-   off rather than guessed at. The query is in em, not px, so the threshold
-   scales with the simulated root font-size the same way the pills' own
-   rem-based padding/gap do -- container query length units resolve against
-   the *current* font-size, unlike media query units, which are pinned to
-   the root's initial value. */
-@container (max-width: 11em) {
-  .slcn-shell-detail-mobile .slcn-trip-register-wizard__step-indicator {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .slcn-shell-detail-mobile .slcn-trip-register-wizard__step-indicator > li {
-    flex: 0 0 auto;
-  }
-
-  .slcn-shell-detail-mobile
-    .slcn-trip-register-wizard__step-indicator
-    > li
-    + li::before {
-    display: none;
-  }
 }

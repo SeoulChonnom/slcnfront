@@ -6,10 +6,6 @@
   display: flex;
   flex-direction: column;
   gap: var(--fr-block);
-  max-width: 64rem;
-  margin-inline: auto;
-  padding-inline: var(--space-6);
-  padding-block: var(--space-8);
   /* 한글을 어절 단위로 줄바꿈하되, 긴 URL 등은 넘치지 않게 끊는다. */
   overflow-wrap: break-word;
   word-break: keep-all;
@@ -22,11 +18,11 @@
   align-items: center;
   gap: var(--space-2);
   font-size: var(--text-caption);
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-inspection-area-detail__crumb a {
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   text-decoration: none;
 }
 
@@ -58,7 +54,7 @@
 
 .slcn-inspection-area-detail__subline {
   margin: var(--space-2) 0 0;
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   font-size: var(--text-body);
 }
 
@@ -106,7 +102,7 @@
   background: none;
   text-align: left;
   cursor: pointer;
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-inspection-area-detail-rail__item:last-of-type {
@@ -125,12 +121,11 @@
 
 .slcn-inspection-area-detail-rail__ord {
   font-size: var(--text-fine);
-  font-weight: var(--weight-strong);
   white-space: nowrap;
 }
 
 .slcn-inspection-area-detail-rail__date {
-  font-size: var(--text-body-lg);
+  font-size: var(--text-body);
   font-weight: var(--weight-strong);
   font-variant-numeric: tabular-nums;
   color: var(--color-ink);
@@ -144,21 +139,10 @@
   white-space: nowrap;
 }
 
-/* Icon-only revisit mark inside the compact rail row — the label stays for
-   screen readers (screen_design.md §4.1's sr-only rule) but is hidden
-   visually here so it doesn't compete with the date/count text. */
-.slcn-inspection-area-detail-rail__revisit
-  .slcn-inspection-revisit-mark
-  > span:last-child {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+/* The status chip keeps its label (a bare glyph is not a status) and sits in
+   the tab at the same fine-print size as the line above it. */
+.slcn-inspection-area-detail-rail__item .slcn-inspection-revisit-mark {
+  font-size: var(--text-fine);
 }
 
 .slcn-inspection-area-detail-rail__more {
@@ -170,14 +154,14 @@
   border-radius: var(--radius-pill);
   background: none;
   color: var(--color-body-muted);
-  font-size: var(--text-fine);
+  font-size: var(--text-caption);
   white-space: nowrap;
   cursor: pointer;
 }
 
 .slcn-inspection-area-detail-rail__load-more-status {
   padding: var(--space-2) var(--space-4);
-  font-size: var(--text-fine);
+  font-size: var(--text-caption);
   color: var(--color-body-muted);
 }
 
@@ -198,9 +182,11 @@
   flex-wrap: wrap;
 }
 
+/* The visit's date is the value this panel is about, so it leads. */
 .slcn-inspection-area-detail-panel__datetime {
-  font-size: var(--text-caption);
-  color: var(--color-body-muted);
+  font-size: var(--text-body);
+  font-weight: var(--weight-strong);
+  color: var(--color-ink);
   font-variant-numeric: tabular-nums;
 }
 
@@ -211,7 +197,7 @@
 }
 
 .slcn-inspection-area-detail-panel__quote {
-  font-size: var(--text-display-sm);
+  font-size: var(--text-tagline);
   font-weight: var(--weight-strong);
   color: var(--color-ink);
   max-width: var(--fr-measure);
@@ -244,11 +230,16 @@
   margin: 0;
 }
 
+.slcn-inspection-area-detail-proscons[data-columns="1"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* A label, so it recedes: caption size, regular weight. */
 .slcn-inspection-area-detail-proscons__label {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  font-weight: var(--weight-strong);
+  font-size: var(--text-caption);
   padding-bottom: var(--space-2);
   border-bottom: 1px solid var(--color-hairline);
   margin-bottom: var(--space-3);
@@ -264,7 +255,7 @@
 }
 
 .slcn-inspection-area-detail-proscons__label[data-kind="con"] {
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-inspection-area-detail-proscons dd {
@@ -285,11 +276,6 @@
   line-height: 1.6;
 }
 
-.slcn-inspection-area-detail-proscons__empty {
-  color: var(--color-body-muted);
-  font-size: var(--text-caption);
-}
-
 /* ---- Gallery ---- */
 
 .slcn-inspection-area-detail-gallery-section__head {
@@ -302,7 +288,7 @@
 }
 
 .slcn-inspection-area-detail-gallery-section__title {
-  font-size: var(--text-lead);
+  font-size: var(--text-tagline);
   font-weight: var(--weight-strong);
   margin: 0;
 }
@@ -342,7 +328,7 @@
 
 .slcn-inspection-area-detail-gallery__item figcaption {
   margin-top: var(--space-2);
-  font-size: var(--text-fine);
+  font-size: var(--text-caption);
   color: var(--color-body-muted);
 }
 
@@ -368,22 +354,7 @@
 /* ---- Empty visit properties (§36 — not a defect) ---- */
 
 .slcn-inspection-area-detail-empty-properties {
-  border: 1px dashed var(--color-border-strong);
-  border-radius: var(--radius-lg);
-  padding: var(--space-8);
-  text-align: center;
-  color: var(--color-body-muted);
-}
-
-.slcn-inspection-area-detail-empty-properties__title {
-  margin: 0 0 var(--space-2);
-  font-weight: var(--weight-strong);
-  color: var(--color-body);
-}
-
-.slcn-inspection-area-detail-empty-properties__body {
-  margin: 0;
-  font-size: var(--text-caption);
+  padding: var(--space-4) 0;
 }
 
 /* ---- Properties ---- */
@@ -398,7 +369,7 @@
 }
 
 .slcn-inspection-area-detail-properties__title {
-  font-size: var(--text-lead);
+  font-size: var(--text-tagline);
   font-weight: var(--weight-strong);
   margin: 0;
 }
@@ -433,7 +404,7 @@
 }
 
 .slcn-inspection-area-detail-complex__name {
-  font-size: var(--text-body-lg);
+  font-size: var(--text-body);
   font-weight: var(--weight-strong);
   margin: 0;
 }
@@ -487,7 +458,7 @@
 }
 
 .slcn-inspection-area-detail-prop__line {
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   font-size: var(--text-caption);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -579,9 +550,12 @@
 
 @media (max-width: 833px) {
   .slcn-inspection-area-detail {
+    gap: var(--fr-block);
+  }
+
+  .slcn-inspection-area-detail[data-device="mobile"] {
     padding-inline: var(--space-4);
     padding-block: var(--space-6);
-    gap: var(--fr-block);
   }
 
   .slcn-inspection-area-detail__head {
@@ -650,27 +624,4 @@
   .slcn-inspection-area-detail-rail__item {
     transition: none;
   }
-}
-
-/* Area with no visits yet — the server sends selectedVisit: null. A quiet
-   dotted block, the same language the zero-property visit uses, because
-   neither is a failure. */
-.slcn-inspection-area-detail__no-visit {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--fr-block) var(--space-6);
-  border: 1px dashed var(--color-border-strong);
-  border-radius: var(--radius-lg);
-  text-align: center;
-}
-
-.slcn-inspection-area-detail__no-visit-title {
-  font-weight: 600;
-  color: var(--color-body);
-}
-
-.slcn-inspection-area-detail__no-visit-body {
-  color: var(--color-body-muted);
 }

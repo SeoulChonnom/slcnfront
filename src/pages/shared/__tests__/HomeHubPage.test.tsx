@@ -198,9 +198,7 @@ describe('HomeHubPage Memory Chronicle', () => {
     expect(within(archive).getByText('강릉의 늦여름')).toBeTruthy();
     expect(within(archive).queryByText('남산 야경')).toBeNull();
     expect(
-      screen
-        .getByRole('link', { name: /나들이 기록으로 가기/ })
-        .getAttribute('href')
+      screen.getByRole('link', { name: /나들이 열기/ }).getAttribute('href')
     ).toBe('/main/map');
   });
 
@@ -315,36 +313,30 @@ describe('HomeHubPage Memory Chronicle', () => {
     expect(screen.queryByText('검색 결과가 없어요')).toBeNull();
   });
 
-  it('keeps shoes and Film Art together under a secondary more navigation on both devices', () => {
+  it('keeps only the external Film Art link in the secondary links on both devices', () => {
     const { unmount } = renderHome(createModel(), 'main');
 
-    const desktopMore = screen.getByRole('navigation', { name: '더보기' });
+    const desktopLinks = screen.getByRole('navigation', {
+      name: '관련 사이트',
+    });
+    expect(within(desktopLinks).getAllByRole('link')).toHaveLength(1);
     expect(
-      within(desktopMore)
-        .getByRole('link', { name: '신발 기록' })
-        .getAttribute('href')
-    ).toBe('/main/shoesRecom');
-    expect(
-      within(desktopMore)
+      within(desktopLinks)
         .getByRole('link', { name: "Choi's Film Art" })
         .getAttribute('target')
     ).toBe('_blank');
     expect(
-      within(desktopMore)
+      within(desktopLinks)
         .getByRole('link', { name: "Choi's Film Art" })
         .getAttribute('rel')
     ).toBe('noreferrer');
+    expect(screen.queryByRole('link', { name: '신발 기록' })).toBeNull();
 
     unmount();
     renderHome(createModel(), 'mobile');
-    const mobileMore = screen.getByRole('navigation', { name: '더보기' });
+    const mobileLinks = screen.getByRole('navigation', { name: '관련 사이트' });
     expect(
-      within(mobileMore)
-        .getByRole('link', { name: '신발 기록' })
-        .getAttribute('href')
-    ).toBe('/mobile/shoesRecom');
-    expect(
-      within(mobileMore)
+      within(mobileLinks)
         .getByRole('link', { name: "Choi's Film Art" })
         .getAttribute('href')
     ).toBe('http://naver.me/52RjLNuT');
@@ -494,11 +486,77 @@ describe('HomeHubPage Memory Chronicle', () => {
 
     expect(screen.getByText('아직 남긴 여행이 없어요.')).toBeTruthy();
     expect(screen.queryByText('더 오래된 여행은 아직 없어요.')).toBeNull();
+    const create = screen.getAllByRole('link', { name: '첫 여행 기록하기' });
+    expect(create).toHaveLength(1);
+    expect(create[0].getAttribute('href')).toBe('/main/travel/register');
+    expect(create[0].className).toContain('slcn-button');
+    expect(create[0].getAttribute('data-variant')).toBe('primary');
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+    expect(screen.queryByRole('searchbox')).toBeNull();
+    expect(screen.queryByRole('navigation', { name: '여행 연도' })).toBeNull();
+    expect(screen.queryByText('여행 기록 찾기')).toBeNull();
+  });
+
+  it('shows the dday numeral as a value inside one sentence', () => {
+    renderHome();
+
+    const numeral = document.querySelector('.slcn-home__value-num');
+    expect(numeral?.tagName).toBe('STRONG');
+    expect(numeral?.parentElement?.textContent).toMatch(/^만난 지 \d+일째$/);
+  });
+
+  it('omits the outings region when there are none and the house block always', () => {
+    renderHome(
+      createModel({
+        dayOuts: [],
+        sources: {
+          travels: source([...travels]),
+          schedules: source([...schedules]),
+          dayOuts: source([]),
+        },
+      })
+    );
+
+    expect(screen.queryByRole('region', { name: '나들이' })).toBeNull();
+    expect(screen.queryByRole('link', { name: '나들이 열기' })).toBeNull();
+    expect(screen.queryByRole('link', { name: '내집찾기 열기' })).toBeNull();
+  });
+
+  it('offers planning as a button when nothing is scheduled, without a second calendar link', () => {
+    renderHome(
+      createModel({
+        nearestSchedules: [],
+        sources: {
+          travels: source([...travels]),
+          schedules: source([]),
+          dayOuts: source([...dayOuts]),
+        },
+      })
+    );
+
     expect(
-      screen
-        .getByRole('link', { name: '첫 여행 기록하기' })
-        .getAttribute('href')
-    ).toBe('/main/travel/register');
+      screen.getAllByRole('link', { name: '달력에서 계획하기' })
+    ).toHaveLength(1);
+    expect(screen.queryByRole('link', { name: '달력 보기' })).toBeNull();
+  });
+
+  it('reports several failed regions once, not once per region', () => {
+    const failed = <T,>(data: T[]) =>
+      source(data, { status: 'error', isError: true, error: new Error('x') });
+    renderHome(
+      createModel({
+        isPartialFailure: true,
+        sources: {
+          travels: source([...travels]),
+          schedules: failed([]),
+          dayOuts: failed([]),
+        },
+      })
+    );
+
+    expect(screen.getAllByRole('button', { name: '다시 시도' })).toHaveLength(
+      1
+    );
   });
 
   it('shows a quiet older-history state when the hero is the only travel', () => {
@@ -519,9 +577,9 @@ describe('HomeHubPage Memory Chronicle', () => {
     expect(
       within(screen.getByRole('article')).getByText('속초 2박 3일')
     ).toBeTruthy();
-    expect(
-      screen.getByRole('button', { name: '전체' }).getAttribute('aria-pressed')
-    ).toBe('true');
+    // One year leaves nothing to choose between: no tab row at all.
+    expect(screen.queryByRole('navigation', { name: '여행 연도' })).toBeNull();
+    expect(screen.queryByRole('button', { name: '전체' })).toBeNull();
     expect(screen.getByText('더 오래된 여행은 아직 없어요.')).toBeTruthy();
     expect(screen.queryByText('검색 결과가 없어요')).toBeNull();
     expect(screen.queryByRole('link', { name: '첫 여행 기록하기' })).toBeNull();

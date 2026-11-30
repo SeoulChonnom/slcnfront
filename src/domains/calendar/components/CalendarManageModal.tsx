@@ -274,7 +274,7 @@ export function CalendarManageModal({
             <div className='slcn-calendar-modal__actions'>
               {editingCalendarId && onDelete ? (
                 <Button
-                  variant='danger'
+                  variant='danger-quiet'
                   type='button'
                   disabled={isSubmitting}
                   onClick={() => {
@@ -285,7 +285,7 @@ export function CalendarManageModal({
                 </Button>
               ) : null}
               <Button
-                variant='secondary'
+                variant='ghost'
                 type='button'
                 disabled={isSubmitting}
                 onClick={onBackToList}

@@ -1,8 +1,5 @@
 import type { RevisitIntent } from '@/domains/inspection/types';
-import {
-  REVISIT_INTENT_META,
-  REVISIT_INTENT_UNDECIDED_LABEL,
-} from '@/domains/inspection/utils/inspection-format';
+import { REVISIT_INTENT_META } from '@/domains/inspection/utils/revisit-intent';
 import { cn } from '@/lib/utils/cn';
 
 type RevisitIntentMarkProps = {
@@ -13,9 +10,11 @@ type RevisitIntentMarkProps = {
 };
 
 /**
- * Icon + label pair for a revisit intent. Never renders color alone — `NO`
- * intentionally reuses `--color-body-muted` rather than error red
- * (screen_design.md §4.1: "안 갈 예정"은 오류가 아니다).
+ * Labelled chip for a revisit intent: the glyph is decorative and always sits
+ * next to the label, never on its own. `NO` intentionally reuses
+ * `--color-body-muted` rather than error red (screen_design.md §4.1: "안 갈
+ * 예정"은 오류가 아니다). An unset intent has no value, so nothing is drawn
+ * (DESIGN.md §8.16, The Absent Value Rule); "미정" exists only as a filter.
  */
 export function RevisitIntentMark({
   intent,
@@ -23,18 +22,7 @@ export function RevisitIntentMark({
   className,
 }: RevisitIntentMarkProps) {
   if (!intent) {
-    return (
-      <span
-        className={cn(
-          'slcn-inspection-revisit-mark',
-          'slcn-inspection-revisit-mark--undecided',
-          variant === 'pill' && 'slcn-inspection-revisit-mark--pill',
-          className
-        )}
-      >
-        {REVISIT_INTENT_UNDECIDED_LABEL}
-      </span>
-    );
+    return null;
   }
 
   const meta = REVISIT_INTENT_META[intent];

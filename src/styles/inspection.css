@@ -52,6 +52,8 @@
   color: var(--color-body-muted);
 }
 
+/* A level not given reads as the same quiet dash as any other absent value. */
+
 .slcn-inspection-interest-stars__icons {
   display: inline-flex;
   align-items: center;
@@ -98,7 +100,7 @@
 }
 
 /* ============================================================
-   RevisitIntentMark — text (list) and pill (visit-rail header) variants
+   RevisitIntentMark — text and pill variants (a set intent only)
    ============================================================ */
 
 .slcn-inspection-revisit-mark {
@@ -108,11 +110,6 @@
   font-size: var(--text-caption);
   font-weight: var(--weight-strong);
   white-space: nowrap;
-}
-
-.slcn-inspection-revisit-mark--undecided {
-  color: var(--color-body-muted);
-  font-weight: var(--weight-body);
 }
 
 .slcn-inspection-revisit-mark--pill {
@@ -153,7 +150,7 @@
 
 .slcn-inspection-draft-badge__reason {
   margin: 0;
-  font-size: var(--text-fine);
+  font-size: var(--text-caption);
   color: var(--color-body-muted);
 }
 

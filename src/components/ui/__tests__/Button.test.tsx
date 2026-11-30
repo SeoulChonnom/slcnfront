@@ -36,4 +36,13 @@ describe('Button', () => {
     expect(button.disabled).toBe(true);
     expect(button.getAttribute('aria-busy')).toBe('true');
   });
+
+  it('exposes the danger-quiet variant for destructive entry points', () => {
+    renderWithProviders(<Button variant='danger-quiet'>삭제</Button>);
+
+    const button = screen.getByRole('button', { name: '삭제' });
+
+    expect(button.getAttribute('data-variant')).toBe('danger-quiet');
+    expect(button.className.includes('slcn-button')).toBe(true);
+  });
 });

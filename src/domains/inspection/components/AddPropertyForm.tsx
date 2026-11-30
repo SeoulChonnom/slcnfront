@@ -212,6 +212,7 @@ export function AddPropertyForm({
           취소
         </Button>
         <Button
+          variant='secondary'
           loading={createPropertyMutation.isPending}
           onClick={() => void handleAddProperty(location)}
         >

@@ -253,10 +253,12 @@ describe('InspectionQuestionsSection', () => {
     renderWithProviders(<InspectionQuestionsSection device='main' />);
 
     expect(screen.getByText(/먼저 .*분류를 하나 만들어 주세요/)).toBeTruthy();
-    expect(
-      (screen.getByRole('button', { name: '+ 질문 추가' }) as HTMLButtonElement)
-        .disabled
-    ).toBe(true);
+    // The empty state carries the one "+ 분류 추가"; the header tools are gone.
+    expect(screen.getAllByRole('button', { name: '+ 분류 추가' })).toHaveLength(
+      1
+    );
+    expect(screen.queryByRole('button', { name: '+ 질문 추가' })).toBeNull();
+    expect(screen.queryByRole('button', { name: '분류 순서 변경' })).toBeNull();
   });
 
   it('opens the edit modal from a row and locks the answer type with a reason', async () => {

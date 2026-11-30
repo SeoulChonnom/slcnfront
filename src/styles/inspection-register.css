@@ -9,17 +9,21 @@
 
 .slcn-inspection-register,
 .slcn-inspection-property-edit {
-  max-width: 50rem;
-  margin-inline: auto;
-  padding-inline: var(--space-4);
-  padding-block: var(--fr-block);
   display: flex;
   flex-direction: column;
   gap: var(--fr-block);
 }
 
+/* The desktop page frame owns width, side padding and top offset (DESIGN.md
+   section 5); only the mobile shell keeps its own padding. */
+.slcn-inspection-register[data-device="mobile"],
+.slcn-inspection-property-edit[data-device="mobile"] {
+  padding-inline: var(--space-4);
+  padding-block: var(--fr-block);
+}
+
 .slcn-inspection-register__title {
-  font-size: var(--text-display-sm);
+  font-size: var(--text-display-md);
   font-weight: var(--weight-strong);
   color: var(--color-ink);
 }
@@ -33,106 +37,12 @@
 
 .slcn-inspection-property-edit__breadcrumb {
   font-size: var(--text-caption);
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-inspection-property-edit__breadcrumb a {
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   text-decoration: underline;
-}
-
-/* ---- step indicator ---- */
-
-.slcn-inspection-register__step-indicator {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  border-bottom: 1px solid var(--color-hairline);
-  padding-bottom: var(--space-4);
-}
-
-.slcn-inspection-register__step-indicator > li {
-  flex: 1;
-}
-
-.slcn-inspection-register__step-indicator button {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  min-height: 44px;
-  background: none;
-  border: none;
-  border-radius: var(--radius-sm);
-  font-size: var(--text-caption);
-  color: var(--color-body-muted);
-  cursor: pointer;
-}
-
-.slcn-inspection-register__step-indicator button:disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
-}
-
-.slcn-inspection-register__step-indicator button:focus-visible {
-  outline: 2px solid var(--color-focus-ring);
-  outline-offset: 2px;
-}
-
-/* :where() keeps this at the base step button's specificity; it wins by
-   coming after it. */
-.slcn-inspection-register__step-indicator
-  > :where(li[data-state="current"])
-  button {
-  color: var(--color-ink);
-  font-weight: var(--weight-strong);
-}
-
-.slcn-inspection-register__step-indicator span[aria-hidden] {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  border-radius: var(--radius-full);
-  background: var(--color-surface-muted);
-  font-size: var(--text-fine);
-}
-
-.slcn-inspection-register__step-indicator
-  > li[data-state="current"]
-  span[aria-hidden] {
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-}
-
-.slcn-inspection-register__actions,
-.slcn-inspection-property-edit__actions {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: var(--space-3);
-  border-top: 1px solid var(--color-hairline);
-  padding-top: var(--space-4);
-}
-
-.slcn-inspection-property-edit__actions-spacer {
-  flex: 1;
-}
-
-.slcn-inspection-register__next-group {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.slcn-inspection-register__next-reason {
-  font-size: var(--text-fine);
-  color: var(--color-body-muted);
 }
 
 .slcn-inspection-register__error {
@@ -152,28 +62,19 @@
 }
 
 .slcn-inspection-register-step__title {
-  font-size: var(--text-lead);
+  font-size: var(--text-tagline);
   font-weight: var(--weight-strong);
   color: var(--color-ink);
 }
 
 .slcn-inspection-register-step__lead {
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   font-size: var(--text-caption);
-}
-
-.slcn-inspection-register-step__hint {
-  color: var(--color-body-muted);
-  font-size: var(--text-fine);
 }
 
 .slcn-inspection-register-step__error {
   color: var(--color-error);
   font-size: var(--text-caption);
-}
-
-.slcn-inspection-register-textarea {
-  min-height: 96px;
 }
 
 .slcn-inspection-register-pros-cons {
@@ -232,8 +133,8 @@
 
 .slcn-inspection-register-area-result__desc {
   grid-column: 1;
-  color: var(--color-body-muted);
-  font-size: var(--text-fine);
+  color: var(--color-body-secondary);
+  font-size: var(--text-caption);
 }
 
 .slcn-inspection-register-area-result__meta {
@@ -271,7 +172,7 @@
    ============================================================ */
 
 .slcn-inspection-register-autosave {
-  font-size: var(--text-fine);
+  font-size: var(--text-caption);
   color: var(--color-body-muted);
 }
 
@@ -341,8 +242,8 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
-  font-size: var(--text-fine);
-  color: var(--color-body-muted);
+  font-size: var(--text-caption);
+  color: var(--color-body-secondary);
 }
 
 .slcn-inspection-register-tags__suggestions button {
@@ -443,11 +344,11 @@
 
 .slcn-inspection-photo-manager__caption {
   width: 100%;
-  height: 36px;
+  min-height: 2.75rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   padding-inline: var(--space-2);
-  font-size: var(--text-fine);
+  font-size: var(--text-body);
   background: var(--color-canvas-pure);
 }
 
@@ -463,7 +364,7 @@
   border: none;
   background: none;
   color: var(--color-error);
-  font-size: var(--text-fine);
+  font-size: var(--text-caption);
   cursor: pointer;
 }
 
@@ -560,7 +461,7 @@
 
 .slcn-inspection-answer-group__title {
   color: var(--color-ink);
-  font-size: var(--text-lead);
+  font-size: var(--text-tagline);
   font-weight: var(--weight-strong);
   letter-spacing: -0.01em;
   word-break: keep-all;
@@ -589,8 +490,6 @@
 
 .slcn-inspection-register-answer__description {
   margin: 0;
-  font-size: var(--text-fine);
-  color: var(--color-body-muted);
 }
 
 .slcn-inspection-register-answer__badge {
@@ -601,7 +500,7 @@
 
 .slcn-inspection-register-answer__warning {
   margin: 0;
-  font-size: var(--text-fine);
+  font-size: var(--text-caption);
   color: var(--color-warning);
 }
 
@@ -674,8 +573,8 @@
 
 .slcn-inspection-review-draft__status {
   margin: 0;
-  color: var(--color-body-muted);
-  font-size: var(--text-fine);
+  color: var(--color-body-secondary);
+  font-size: var(--text-caption);
   word-break: keep-all;
   text-wrap: pretty;
 }
@@ -715,11 +614,6 @@
 }
 
 @media (max-width: 832px) {
-  .slcn-inspection-register,
-  .slcn-inspection-property-edit {
-    padding-inline: var(--space-4);
-  }
-
   .slcn-inspection-register__card {
     padding: var(--space-4);
     gap: var(--space-6);
@@ -744,15 +638,6 @@
 
   .slcn-inspection-register-pros-cons {
     grid-template-columns: 1fr;
-  }
-
-  /* 텍스트영역이 한 화면에 여러 개다 — 88 / 78px로 줄인다. */
-  .slcn-inspection-register-step .slcn-inspection-register-textarea {
-    min-height: 88px;
-  }
-
-  .slcn-inspection-register-pros-cons .slcn-inspection-register-textarea {
-    min-height: 78px;
   }
 
   .slcn-inspection-register-property-row {
@@ -813,7 +698,7 @@
 .slcn-recommend-order__note {
   margin: 0;
   font-size: var(--text-caption);
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-recommend-order__body {

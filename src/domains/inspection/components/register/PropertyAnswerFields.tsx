@@ -1,3 +1,4 @@
+import { RequiredMark } from '@/components/ui/RequiredMark';
 import { TextField } from '@/components/ui/TextField';
 import type {
   PropertyAnswer,
@@ -86,7 +87,7 @@ function AnswerItem({
         htmlFor={`answer-${answer.questionId}`}
       >
         <span>{answer.question}</span>
-        {answer.required ? <span aria-hidden='true'> *</span> : null}
+        {answer.required ? <RequiredMark /> : null}
         {!answer.isCurrentVersion ? (
           <span className='slcn-inspection-register-answer__badge'>
             이전 버전 문항
@@ -143,7 +144,7 @@ function AnswerControl({
       return (
         <textarea
           id={id}
-          className='slcn-field__textarea slcn-inspection-register-textarea'
+          className='slcn-field__textarea'
           value={answer.textValue ?? ''}
           onChange={(event) =>
             onChange(answer.questionId, {

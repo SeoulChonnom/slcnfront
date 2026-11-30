@@ -4,11 +4,14 @@ import type { DeviceType } from '@/app/router/route-constants';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
+import { FormActionBar } from '@/components/ui/FormActionBar';
+import { StepIndicator } from '@/components/ui/StepIndicator';
 import { TripRegisterStepBasic } from '@/domains/trip/components/TripRegisterStepBasic';
 import { TripRegisterStepMaps } from '@/domains/trip/components/TripRegisterStepMaps';
 import { TripRegisterStepQuiz } from '@/domains/trip/components/TripRegisterStepQuiz';
 import { useTripRegisterForm } from '@/domains/trip/hooks/useTripRegisterForm';
 import type { TripRegisterWizardValues } from '@/domains/trip/utils/trip-form-data';
+import { TRIP_REGISTER_TITLE } from '@/domains/trip/utils/trip-titles';
 import { buildDeviceTripListPath } from '@/lib/routing/route-builders';
 
 type TripRegisterWizardProps = {
@@ -66,11 +69,9 @@ const TRIP_REGISTER_STEP_CONFIGS: readonly TripRegisterStepConfig[] = [
   },
 ] as const;
 
-const STEP_STATE_LABEL = {
-  complete: '완료',
-  current: '진행 중',
-  upcoming: '예정',
-} as const;
+const TRIP_REGISTER_STEPS = TRIP_REGISTER_STEP_CONFIGS.map(
+  ({ step, label }) => ({ id: step, label })
+);
 
 /** Names of the files a restored draft cannot carry back, in field order. */
 const DRAFT_FILE_LABELS = [
@@ -163,47 +164,18 @@ export function TripRegisterWizard({
   return (
     <section className='slcn-trip-register-wizard'>
       {device === 'main' ? (
-        <h1 className='slcn-trip-register-wizard__title'>새 나들이 기록하기</h1>
+        <h1 className='slcn-trip-register-wizard__title'>
+          {TRIP_REGISTER_TITLE}
+        </h1>
       ) : (
-        <h1 className='slcn-visually-hidden'>새 나들이 기록하기</h1>
+        <h1 className='slcn-visually-hidden'>{TRIP_REGISTER_TITLE}</h1>
       )}
       <Card className='slcn-trip-register-wizard__card'>
-        <ol
-          className='slcn-trip-register-wizard__step-indicator'
-          aria-label='나들이 등록 단계'
-        >
-          {TRIP_REGISTER_STEP_CONFIGS.map((config) => {
-            const state =
-              config.step < form.step
-                ? 'complete'
-                : config.step === form.step
-                  ? 'current'
-                  : 'upcoming';
-
-            return (
-              <li
-                key={config.step}
-                data-state={state}
-                data-active={state === 'current'}
-                aria-current={state === 'current' ? 'step' : undefined}
-              >
-                <span
-                  className='slcn-trip-register-wizard__step-num'
-                  aria-hidden='true'
-                >
-                  {config.step}
-                </span>
-                <span className='slcn-trip-register-wizard__step-label'>
-                  {config.label}
-                </span>
-                <span className='slcn-visually-hidden'>
-                  {' '}
-                  {STEP_STATE_LABEL[state]}
-                </span>
-              </li>
-            );
-          })}
-        </ol>
+        <StepIndicator
+          label='나들이 등록 단계'
+          steps={TRIP_REGISTER_STEPS}
+          currentId={form.step}
+        />
 
         {restoredDraft ? (
           <div
@@ -244,16 +216,15 @@ export function TripRegisterWizard({
           </p>
         ) : null}
 
-        <div className='slcn-trip-register-wizard__actions'>
-          <Button
-            variant='ghost'
-            className='slcn-trip-register-wizard__cancel'
-            onClick={requestLeave}
-          >
-            취소
-          </Button>
+        <FormActionBar
+          start={
+            <Button variant='ghost' onClick={requestLeave}>
+              취소
+            </Button>
+          }
+        >
           {form.step > 1 ? (
-            <Button variant='secondary' onClick={form.goPrev}>
+            <Button variant='ghost' onClick={form.goPrev}>
               이전
             </Button>
           ) : null}
@@ -267,7 +238,7 @@ export function TripRegisterWizard({
               저장
             </Button>
           )}
-        </div>
+        </FormActionBar>
       </Card>
 
       <ConfirmDialog

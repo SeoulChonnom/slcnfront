@@ -23,13 +23,13 @@
 .slcn-button[data-size="md"] {
   min-height: 3rem;
   padding: 0 1.125rem;
-  font-size: var(--text-body-lg);
+  font-size: var(--text-body);
 }
 
 .slcn-button[data-size="lg"] {
   min-height: 3.5rem;
   padding: 0 1.5rem;
-  font-size: var(--text-lead);
+  font-size: var(--text-body);
 }
 
 .slcn-button[data-full-width="true"] {
@@ -67,6 +67,24 @@
   background: var(--color-error);
   color: var(--color-error-on);
   box-shadow: none;
+}
+
+/* The destructive entry point on a page, form or row (DESIGN.md 8.5). The
+   filled danger button lives only inside the confirmation it opens. */
+.slcn-button[data-variant="danger-quiet"] {
+  background: transparent;
+  color: var(--color-error);
+  box-shadow: none;
+}
+
+.slcn-button[data-variant="danger-quiet"]:hover:not([data-disabled="true"]) {
+  background: var(--color-error-surface);
+}
+
+/* A destructive action sits apart from the primary and the edit action, at
+   the far end of a modal's action row. */
+.slcn-calendar-modal__actions > .slcn-button[data-variant="danger-quiet"] {
+  margin-right: auto;
 }
 
 .slcn-button[data-disabled="true"] {
@@ -108,11 +126,7 @@
 }
 
 .slcn-field__label {
-  font-size: var(--text-nav);
-  font-weight: var(--weight-strong);
-  line-height: 1.5;
   letter-spacing: normal;
-  color: var(--color-ink);
 }
 
 .slcn-field__control {
@@ -142,7 +156,7 @@
   padding: 0.75rem 0;
   border: none;
   background: transparent;
-  font-size: var(--text-body-lg);
+  font-size: var(--text-body);
   font-weight: var(--weight-body);
   outline: none;
 }
@@ -158,7 +172,7 @@
 
 .slcn-field__input::placeholder,
 .slcn-field__textarea::placeholder {
-  color: var(--color-ink-soft);
+  color: var(--color-body-muted);
 }
 
 .slcn-field__message {
@@ -168,7 +182,7 @@
 }
 
 .slcn-field__message[data-kind="hint"] {
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-field__message[data-kind="error"] {
@@ -176,14 +190,25 @@
   color: var(--color-error);
 }
 
+/* Grows with its content (DESIGN.md 8.7). The min-height is what shows the
+   field's purpose: six 1.5rem lines plus padding for a memo, four for a list
+   of points (data-lines="list"). Where field-sizing is unsupported the
+   min-height is the whole box, so nothing renders as a three-line window. */
 .slcn-field__textarea {
-  min-height: 9rem;
+  field-sizing: content;
+  min-height: 11rem;
   width: 100%;
   padding: 1rem;
   border: 1px solid var(--color-hairline);
   border-radius: var(--radius-lg);
   background: var(--color-surface);
+  line-height: 1.5;
+  resize: vertical;
   outline: none;
+}
+
+.slcn-field__textarea[data-lines="list"] {
+  min-height: 8rem;
 }
 
 .slcn-field__textarea[data-disabled="true"] {
@@ -482,7 +507,7 @@ input[type="number"]::-webkit-inner-spin-button {
   align-items: center;
   gap: 0.4rem;
   color: var(--color-ink);
-  font-size: var(--text-display-lg);
+  font-size: var(--text-display-md);
   font-weight: var(--weight-strong);
   text-align: center;
 }
@@ -492,7 +517,7 @@ input[type="number"]::-webkit-inner-spin-button {
   font-size: var(--text-caption);
   line-height: 1.7;
   text-align: center;
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
   /* Korean breaks per syllable by default, so a dialog that names what is
      about to be lost split "브라우저" across two lines. Wrap between words. */
   word-break: keep-all;
@@ -545,28 +570,43 @@ input[type="number"]::-webkit-inner-spin-button {
 .slcn-calendar-toolbar {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.75rem;
+}
+
+/* Row one: heading group on the left, view switch and add on the right.
+   It wraps once on a narrow screen. */
+.slcn-calendar-toolbar__main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+}
+
+.slcn-calendar-toolbar__heading,
+.slcn-calendar-toolbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* The heading group wraps as whole groups: the title on its own line, then
+   the navigation. Neither is ever squeezed below its content. */
+.slcn-calendar-toolbar__heading {
+  flex-wrap: wrap;
 }
 
 .slcn-calendar-toolbar__title {
+  flex-shrink: 0;
+  white-space: nowrap;
   margin: 0;
-  font-size: var(--text-display-lg);
+  font-size: var(--text-display-md);
   font-weight: var(--weight-strong);
   line-height: 1.05;
 }
 
-.slcn-calendar-toolbar__controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  align-items: center;
-}
-
-.slcn-calendar-toolbar__controls > .slcn-button[data-variant="primary"] {
-  margin-left: auto;
-}
-
 .slcn-calendar-toolbar__nav {
+  flex-shrink: 0;
   display: inline-flex;
   flex-wrap: nowrap;
   align-items: center;
@@ -578,7 +618,9 @@ input[type="number"]::-webkit-inner-spin-button {
 }
 
 .slcn-calendar-toolbar__nav .slcn-button {
+  flex-shrink: 0;
   min-height: 2.25rem;
+  white-space: nowrap;
 }
 
 .slcn-calendar-toolbar__nav .slcn-button[data-variant="secondary"] {
@@ -596,61 +638,45 @@ input[type="number"]::-webkit-inner-spin-button {
   min-width: auto;
 }
 
-.slcn-calendar-toolbar__legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.625rem;
-}
-
+/* Row two: chips, then the manage link at the end of the row. */
 .slcn-calendar-toolbar__legend-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.625rem;
+  gap: 0.5rem 0.75rem;
 }
 
-.slcn-calendar-toolbar__legend-row .slcn-calendar-toolbar__legend {
+.slcn-calendar-toolbar__legend {
+  display: flex;
+  min-inline-size: 0;
   flex: 1;
-}
-
-.slcn-calendar-toolbar__legend-row > .slcn-button {
-  margin-left: auto;
-  flex-shrink: 0;
-}
-
-.slcn-calendar-toolbar__legend-label {
+  flex-wrap: wrap;
+  gap: 0.5rem;
   margin: 0;
-  font-size: var(--text-fine);
-  font-weight: var(--weight-strong);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--color-body-muted);
-  flex-shrink: 0;
+  padding: 0;
+  border: 0;
 }
 
 .slcn-calendar-toolbar__chip {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  min-height: 2.5rem;
+  min-height: 2.25rem;
   padding: 0 0.875rem;
-  border: 1px solid var(--color-hairline);
+  border: 0;
   border-radius: var(--radius-pill);
   background: var(--color-surface-soft);
   color: var(--color-ink);
   font-size: var(--text-caption);
-  font-weight: var(--weight-strong);
+  font-weight: var(--weight-body);
+  cursor: pointer;
 }
 
+/* Selected: the calendar's own colour fills the chip (set inline), and the
+   heavier label means the state is not carried by colour alone. */
 .slcn-calendar-toolbar__chip[data-active="true"] {
+  font-weight: var(--weight-strong);
   box-shadow: none;
-}
-
-.slcn-calendar-toolbar__chip[data-active="false"] {
-  /* Off-state is carried by the dropped fill, not by dimming the label:
-     opacity below ~0.7 pushes this text under 4.5:1. */
-  background: transparent;
-  color: var(--color-body-muted);
 }
 
 .slcn-calendar-toolbar__chip-dot {
@@ -658,6 +684,33 @@ input[type="number"]::-webkit-inner-spin-button {
   height: 0.75rem;
   border: 1px solid var(--color-hairline);
   border-radius: var(--radius-pill);
+}
+
+/* A selected chip's dot is the chip's own colour: a ring in the label colour
+   keeps it visible instead of reading as a hollow circle. */
+.slcn-calendar-toolbar__chip[data-active="true"]
+  .slcn-calendar-toolbar__chip-dot {
+  border: 1.5px solid currentColor;
+}
+
+/* A text link, not a bar or a button: it sits at the end of the legend row. */
+.slcn-calendar-toolbar__manage {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 0.25rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-body-secondary);
+  font-family: inherit;
+  font-size: var(--text-caption);
+  font-weight: var(--weight-body);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.slcn-calendar-toolbar__manage:hover {
+  color: var(--color-ink);
 }
 
 .slcn-calendar-loading {
@@ -705,17 +758,27 @@ input[type="number"]::-webkit-inner-spin-button {
   border-color: var(--color-divider-soft);
 }
 
-.slcn-calendar-surface .fc-col-header-cell-cushion,
-.slcn-calendar-surface .fc-daygrid-day-number,
-.slcn-calendar-surface .fc-timegrid-axis-cushion,
-.slcn-calendar-surface .fc-timegrid-slot-label-cushion {
-  color: var(--color-ink);
-  font-weight: var(--weight-strong);
+/* Weight budget (DESIGN.md 4, 8.12). The header row and the numerals are
+   weight 400; 600 is held back for today, days that hold an event, and
+   event titles, so emphasis marks the days that matter. */
+.slcn-calendar-surface .fc-col-header-cell-cushion {
+  color: var(--color-body-secondary);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-body);
 }
 
 .slcn-calendar-surface .fc-daygrid-day-number {
   padding: 0.5rem;
-  font-weight: var(--weight-strong);
+  color: var(--color-ink);
+  font-weight: var(--weight-body);
+}
+
+/* The time axis is scaffolding: the quietest text in the grid. */
+.slcn-calendar-surface .fc-timegrid-axis-cushion,
+.slcn-calendar-surface .fc-timegrid-slot-label-cushion {
+  color: var(--color-body-muted);
+  font-size: var(--text-fine);
+  font-weight: var(--weight-body);
 }
 
 /* Day number at top-left of each cell (FullCalendar default is top-right).
@@ -734,14 +797,12 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 }
 
 .slcn-calendar-surface .fc-day-sun .fc-col-header-cell-cushion,
-.slcn-calendar-surface .fc-day-sun .fc-daygrid-day-number,
-.slcn-calendar-surface .fc-day-sun .fc-timegrid-axis-cushion {
+.slcn-calendar-surface .fc-day-sun .fc-daygrid-day-number {
   color: var(--color-weekend-sun);
 }
 
 .slcn-calendar-surface .fc-day-sat .fc-col-header-cell-cushion,
-.slcn-calendar-surface .fc-day-sat .fc-daygrid-day-number,
-.slcn-calendar-surface .fc-day-sat .fc-timegrid-axis-cushion {
+.slcn-calendar-surface .fc-day-sat .fc-daygrid-day-number {
   color: var(--color-weekend-sat);
 }
 
@@ -756,6 +817,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 .slcn-calendar-surface .fc-day-today .fc-daygrid-day-number {
   background: var(--color-primary);
   color: var(--color-on-primary);
+  font-weight: var(--weight-strong);
   border-radius: var(--radius-pill);
   width: 2rem;
   height: 2rem;
@@ -763,6 +825,29 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   align-items: center;
   justify-content: center;
   padding: 0;
+}
+
+/* The whole day cell is the target, not the numeral. FullCalendar already
+   routes a click anywhere in the cell to dateClick; this stretches the
+   numeral's own box (a transparent ::after over the day frame, below events
+   and "+N more", which are positioned above it) so what an assistive tool or
+   a pointer measures as "the date" is the cell. */
+.slcn-calendar-surface .fc .fc-daygrid-day-number {
+  position: static;
+}
+
+.slcn-calendar-surface .fc .fc-daygrid-day-number::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* A day that holds an event: FullCalendar renders the numeral and the events
+   as siblings inside the day frame, so :has() can reach across. */
+.slcn-calendar-surface
+  .fc-daygrid-day-frame:has(.fc-daygrid-event)
+  .fc-daygrid-day-number {
+  font-weight: var(--weight-strong);
 }
 
 .slcn-calendar-surface .fc-daygrid-block-event {
@@ -820,6 +905,18 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   justify-content: center;
 }
 
+/* Week view: slots are 30 minutes, so 1.375rem a slot is a 44px hour (the
+   spec asks for 40-48px). The grid scrolls inside its own frame (see
+   CalendarWeekView), which keeps the day headers in view. */
+.slcn-calendar-surface .fc-timegrid-slot {
+  height: 1.375rem;
+}
+
+/* The current-time line, in today's column. */
+.slcn-calendar-surface .fc {
+  --fc-now-indicator-color: var(--color-error);
+}
+
 .slcn-calendar-modal {
   max-width: 28.75rem;
 }
@@ -839,7 +936,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 .slcn-calendar-modal__notice {
   margin: 0;
   font-size: var(--text-caption);
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-calendar-modal__field {
@@ -862,9 +959,9 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   border: 1px solid var(--color-hairline);
   border-radius: var(--radius-full);
   background: var(--color-canvas-pure);
-  font-size: var(--text-nav);
+  font-size: var(--text-caption);
   font-weight: var(--weight-strong);
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
   cursor: pointer;
   transition:
     border-color 0.15s ease,
@@ -1096,16 +1193,16 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 }
 
 /* Secondary to the swatch: the hex value is a non-colour confirmation of
-   the selection (§13), not a co-equal input, so it reads smaller, lighter
-   and unbolded next to the swatch button. */
+   the selection (§13), so it stays lighter and unbolded next to the swatch
+   button. It is typed into, so it is still 16px (§8.7). */
 .slcn-calendar-manage-modal__color-code {
   width: 100%;
   min-width: 0;
   border: none;
   background: transparent;
-  font-size: var(--text-nav);
+  font-size: var(--text-body);
   font-weight: var(--weight-body);
-  color: var(--color-ink-muted);
+  color: var(--color-body-muted);
   letter-spacing: 0.02em;
   outline: none;
 }
@@ -1142,19 +1239,19 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 }
 
 .slcn-calendar-manage-modal__toggle--sub:where(:has(input:disabled)) span {
-  color: var(--color-ink-muted);
+  color: var(--color-body-muted);
 }
 
 .slcn-route-page__title {
   margin: 0;
-  font-size: var(--text-display-lg);
+  font-size: var(--text-display-md);
   font-weight: var(--weight-strong);
 }
 
 .slcn-route-page__description {
   margin-top: 0.5rem;
   max-width: 42rem;
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-shell-desktop {
@@ -1232,13 +1329,12 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   object-fit: contain;
 }
 
-.slcn-login-page__welcome {
-  margin: 0 0 1.625rem;
-  font-size: var(--text-nav);
-  font-weight: var(--weight-body);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-body-muted);
+.slcn-login-page__title {
+  margin: 0 0 0.5rem;
+  font-size: var(--text-display-md);
+  font-weight: var(--weight-strong);
+  line-height: 1.1;
+  color: var(--color-ink);
 }
 
 .slcn-route-page__actions,
@@ -1259,15 +1355,11 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 }
 
 .slcn-login-page .slcn-field__label {
-  font-size: var(--text-nav);
+  font-size: var(--text-caption);
   font-weight: var(--weight-strong);
   letter-spacing: 0;
   text-transform: none;
   margin-bottom: 0.4375rem;
-}
-
-.slcn-login-page .slcn-field__label span[aria-hidden] {
-  color: var(--color-primary);
 }
 
 .slcn-login-page .slcn-field__control {
@@ -1277,12 +1369,17 @@ which lands their still-clickable numbers near 1.5:1. Keep them
     background-color 150ms ease;
 }
 
-.slcn-login-page__clear-button:focus-visible {
+.slcn-login-page__field-button:focus-visible {
   outline: 2px solid var(--color-focus-ring);
   outline-offset: 2px;
 }
 
-.slcn-login-page__clear-button {
+.slcn-login-page__field-actions {
+  display: inline-flex;
+  align-items: center;
+}
+
+.slcn-login-page__field-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1292,8 +1389,8 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   border: none;
   border-radius: var(--radius-pill);
   background: transparent;
-  color: var(--color-ink-soft);
-  font-size: var(--text-body-lg);
+  color: var(--color-body-muted);
+  font-size: var(--text-body);
   line-height: 1;
   transition:
     color 150ms ease,
@@ -1301,14 +1398,22 @@ which lands their still-clickable numbers near 1.5:1. Keep them
     opacity 150ms ease;
 }
 
-.slcn-login-page__clear-button:hover:not(:disabled) {
+.slcn-login-page__field-button:hover {
   color: var(--color-ink);
   background: var(--color-brand-pink-soft);
 }
 
-.slcn-login-page__clear-button:disabled {
-  cursor: default;
-  opacity: 0.35;
+/* The glyph stays small; on touch the button itself is 44 x 44 (the control is
+   48px tall, so it fits without growing the field). */
+@media (max-width: 640px), (pointer: coarse) {
+  .slcn-login-page__field-button {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .slcn-login-page .slcn-field__control {
+    padding-right: 0.25rem;
+  }
 }
 
 .slcn-login-page__error {
@@ -1317,7 +1422,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   gap: 0.4375rem;
   margin: 0;
   color: var(--color-error);
-  font-size: var(--text-nav);
+  font-size: var(--text-caption);
 }
 
 .slcn-trip-list-section,
@@ -1325,17 +1430,6 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 .slcn-trip-register-wizard {
   display: grid;
   gap: 1.5rem;
-}
-
-/* Wizard-only: cap the form column at DESIGN.md's narrow (760px) container
-   width instead of stretching to the shell's full width like the list/detail
-   siblings above -- a one-line text input should not read edge to edge on a
-   wide desktop viewport. Centering keeps the h1 aligned with the card since
-   both are constrained the same way. 760px is far wider than any mobile
-   viewport, so this is inert on mobile. */
-.slcn-trip-register-wizard {
-  max-width: 47.5rem;
-  margin-inline: auto;
 }
 
 /* ---- stripe background pattern ---- */
@@ -1371,77 +1465,13 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 
 .slcn-trip-list-section__search-wrap,
 .slcn-travel-list-section__search-wrap {
-  position: relative;
   flex: 1 1 20rem;
   max-width: 32.5rem;
-}
-
-.slcn-trip-list-section__search-icon,
-.slcn-travel-list-section__search-icon {
-  position: absolute;
-  left: 0.9375rem;
-  top: 50%;
-  transform: translateY(-50%);
-  pointer-events: none;
-}
-
-.slcn-trip-list-section__search-input,
-.slcn-travel-list-section__search-input {
-  width: 100%;
-  min-height: 3rem;
-  padding: 0 1rem 0 2.75rem;
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-md);
-  background: var(--color-canvas-pure);
-  font-size: var(--text-body);
-  font-family: var(--font-body);
-  outline: none;
-  transition:
-    border-color var(--duration-fast) ease,
-    box-shadow var(--duration-fast) ease;
-}
-
-.slcn-trip-list-section__search-input:focus,
-.slcn-travel-list-section__search-input:focus {
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px
-    color-mix(in srgb, var(--color-primary) 22%, transparent);
 }
 
 .slcn-trip-list-section__grid {
   display: grid;
   gap: 0.875rem;
-}
-
-.slcn-trip-list-section__no-result {
-  background: var(--color-surface-muted);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-xl);
-  padding: 3rem 1.5rem;
-  text-align: center;
-}
-
-.slcn-trip-list-section__no-result-icon {
-  width: 3.25rem;
-  height: 3.25rem;
-  border-radius: var(--radius-pill);
-  background: var(--color-canvas-pure);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 0.875rem;
-}
-
-.slcn-trip-list-section__no-result-title {
-  margin: 0 0 0.375rem;
-  font-size: var(--text-lead);
-  font-weight: var(--weight-strong);
-}
-
-.slcn-trip-list-section__no-result-desc {
-  margin: 0;
-  color: var(--color-body-muted);
-  font-size: var(--text-caption);
 }
 
 /* ---- Trip card (horizontal) ---- */
@@ -1504,7 +1534,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 }
 
 .slcn-trip-card__date {
-  font-size: var(--text-nav);
+  font-size: var(--text-fine);
   color: var(--color-body-muted);
 }
 
@@ -1519,14 +1549,14 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 
 .slcn-trip-card__title {
   margin: 0 0 0.25rem;
-  font-size: var(--text-lead);
+  font-size: var(--text-body);
   font-weight: var(--weight-strong);
 }
 
 .slcn-trip-card__desc {
   margin: 0 0 0.25rem;
-  font-size: var(--text-nav);
-  color: var(--color-body-muted);
+  font-size: var(--text-caption);
+  color: var(--color-body-secondary);
   line-height: 1.55;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -1544,11 +1574,63 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   min-height: 7rem;
 }
 
+.slcn-trip-detail-section {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.slcn-trip-detail-section__header {
+  display: grid;
+  gap: 0.375rem;
+}
+
 .slcn-trip-detail-section__title {
   margin: 0;
   font-size: var(--text-display-md);
   font-weight: var(--weight-strong);
   letter-spacing: -0.01em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.slcn-trip-detail-section__date {
+  font-size: var(--text-caption);
+  color: var(--color-body-muted);
+}
+
+.slcn-trip-detail-section__maps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.slcn-trip-detail-section__map-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.slcn-trip-detail-section__map-switcher {
+  max-width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow-wrap: anywhere;
+}
+
+.slcn-trip-detail-section__map-viewport {
+  overflow: hidden;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.slcn-trip-detail-section__map-viewport[data-original="true"] {
+  --map-image-width: auto;
+  --map-image-max-width: none;
+  justify-self: center;
+  width: fit-content;
+  max-width: 100%;
+  max-height: 68svh;
+  overflow: auto;
 }
 
 .slcn-trip-detail-section__map-skeleton {
@@ -1557,9 +1639,10 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 }
 
 .slcn-trip-detail-section__map-image {
-  width: 100%;
+  width: var(--map-image-width, 100%);
   height: auto;
-  object-fit: cover;
+  max-width: var(--map-image-max-width, 100%);
+  margin-inline: auto;
 }
 
 .slcn-trip-quiz-modal {
@@ -1568,8 +1651,8 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 
 .slcn-trip-quiz-modal .slcn-modal__description {
   margin-top: 0.35rem;
-  font-size: var(--text-nav);
-  color: var(--color-ink-muted);
+  font-size: var(--text-caption);
+  color: var(--color-body-secondary);
 }
 
 .slcn-trip-quiz-modal__question {
@@ -1582,23 +1665,9 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   text-wrap: pretty;
 }
 
-.slcn-trip-quiz-modal__feedback,
-.slcn-trip-register-wizard__actions {
+.slcn-trip-quiz-modal__feedback {
   display: flex;
   gap: 0.75rem;
-}
-
-/* The card is a single-column grid, so this row's own automatic min-width
-   (its buttons' combined min-content) can force that shared column wider
-   than the card regardless of how much room is actually available -- same
-   grid-item blowout as the step indicator and radio options above.
-   flex-wrap lets the row (up to 3 buttons on the middle steps, incl. a
-   flex: none secondary 이전 button that won't shrink) drop to a second
-   line at large text scale instead of forcing an overflow; at normal scale
-   all buttons already fit on one line, so this is inert there. */
-.slcn-trip-register-wizard__actions {
-  flex-wrap: wrap;
-  min-width: 0;
 }
 
 /* Options stack: real answer text is a Korean sentence, not a keycap label. */
@@ -1606,41 +1675,6 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-}
-
-/* A flex-basis rather than a bare flex: 1 -- with wrap enabled, a basis
-   gives the primary action a width it would rather keep, so at large text
-   scale it drops to its own line instead of squeezing into a circle barely
-   wider than the word inside it. */
-.slcn-trip-register-wizard__actions .slcn-button {
-  flex: 1 1 8em;
-  min-width: 0;
-  min-height: 3.125rem;
-}
-
-.slcn-trip-register-wizard__actions .slcn-button[data-variant="secondary"] {
-  flex: none;
-  padding: 0 1.625rem;
-  border-color: var(--color-border-strong);
-  font-size: var(--text-body);
-  font-weight: var(--weight-strong);
-}
-
-/* The way out sits apart from the way forward: quiet, left-aligned, and
-   never competing with 다음 / 저장 for the thumb. */
-.slcn-trip-register-wizard__actions .slcn-trip-register-wizard__cancel {
-  flex: none;
-  margin-inline-end: auto;
-  padding: 0 var(--space-3);
-  color: var(--color-body-muted);
-  font-size: var(--text-caption);
-  font-weight: var(--weight-strong);
-}
-
-.slcn-trip-register-wizard__actions
-  .slcn-trip-register-wizard__cancel:hover:not(:disabled) {
-  background: var(--color-surface-muted);
-  color: var(--color-ink);
 }
 
 /* Restored-draft notice: says what came back before the user starts
@@ -1660,8 +1694,8 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 .slcn-trip-register-wizard__draft-text {
   flex: 1 1 14rem;
   margin: 0;
-  color: var(--color-body-muted);
-  font-size: var(--text-nav);
+  color: var(--color-body-secondary);
+  font-size: var(--text-caption);
   line-height: 1.5;
   word-break: keep-all;
   text-wrap: pretty;
@@ -1682,7 +1716,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 .slcn-trip-register-wizard__draft-actions .slcn-button {
   padding: 0 var(--space-3);
   color: var(--color-accent-muted);
-  font-size: var(--text-nav);
+  font-size: var(--text-caption);
   font-weight: var(--weight-strong);
   /* Korean breaks per syllable by default, which split "이어서 쓰기" after
      쓰 once the row started wrapping at large text scale. */
@@ -1697,7 +1731,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
    equal twin of the action that keeps it. */
 .slcn-trip-register-wizard__draft-actions
   .slcn-trip-register-wizard__draft-discard {
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   font-weight: var(--weight-body);
 }
 
@@ -1715,7 +1749,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   border-radius: var(--radius-md);
   background: var(--color-canvas-pure);
   text-align: left;
-  font-size: var(--text-lead);
+  font-size: var(--text-body);
   font-weight: var(--weight-body);
   line-height: 1.45;
   color: var(--color-ink);
@@ -1771,7 +1805,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 .slcn-trip-quiz-modal__note-state {
   font-size: var(--text-caption);
   font-weight: var(--weight-strong);
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-trip-quiz-modal__note-title {
@@ -1786,7 +1820,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 
 .slcn-trip-quiz-modal__note-copy {
   margin: 0;
-  font-size: var(--text-lead);
+  font-size: var(--text-body);
   line-height: 1.6;
   color: var(--color-ink);
   white-space: pre-line;
@@ -1840,7 +1874,6 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   }
 }
 
-.slcn-trip-detail-section__map-card,
 .slcn-trip-detail-section__drive-card,
 .slcn-trip-register-wizard__card {
   display: grid;
@@ -1877,105 +1910,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 .slcn-trip-detail-section__drive-copy {
   margin-top: 0.25rem;
   font-size: var(--text-caption);
-  color: var(--color-ink-muted);
-}
-
-.slcn-trip-register-wizard__step-indicator {
-  --slcn-step-gap: 0.625rem;
-  display: flex;
-  gap: var(--slcn-step-gap);
-  flex-wrap: wrap;
-  /* The card is display: grid, so this ol is a grid item -- grid items
-     default to min-width: auto (their content's min-content size) as a
-     floor, which can force the grid track (and this row) wider than the
-     card regardless of the flex rules below. min-width: 0 removes that
-     floor so the row actually respects the card's width. */
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.slcn-trip-register-wizard__step-indicator > li {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5625rem;
-  min-width: 0;
-  padding: 0.5625rem 1rem;
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-pill);
-  background: var(--color-canvas-pure);
-  font-size: var(--text-caption);
-  font-weight: var(--weight-strong);
-  color: var(--color-body-muted);
-}
-
-/* Connector line drawn inside the flex gap, so the three pills read as one
-   sequence rather than three independent chips (DESIGN.md 15.4). */
-.slcn-trip-register-wizard__step-indicator > li + li::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: calc(-1 * var(--slcn-step-gap));
-  top: 50%;
-  width: var(--slcn-step-gap);
-  height: 1px;
-  background: var(--color-divider-soft);
-}
-
-/* Completed steps use accent-muted rather than raw Seoul Pink: pink as TEXT
-   on this pale fill does not clear 4.5:1, accent-muted is the token verified
-   for exactly that pairing (DESIGN.md 3). */
-.slcn-trip-register-wizard__step-indicator > li[data-state="complete"] {
-  border-color: var(--color-surface-soft);
-  background: var(--color-surface-soft);
-  color: var(--color-accent-muted);
-}
-
-.slcn-trip-register-wizard__step-indicator > li[data-state="current"] {
-  background: var(--color-brand-pink);
-  border-color: var(--color-brand-pink);
-  /* --color-ink flips to white in dark mode, but this fill stays Seoul Pink
-     in both themes -- use --color-on-primary, the token already verified
-     for text on this exact fill (9.03:1 in both themes). */
-  color: var(--color-on-primary);
-  font-weight: var(--weight-strong);
-}
-
-.slcn-trip-register-wizard__step-num {
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.25rem;
-  height: 1.25rem;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: var(--color-border);
-  color: var(--color-body-muted);
-  font-size: var(--text-fine);
-  font-weight: var(--weight-strong);
-  line-height: 1;
-}
-
-.slcn-trip-register-wizard__step-indicator
-  > li[data-state="complete"]
-  .slcn-trip-register-wizard__step-num {
-  background: var(--color-accent-muted);
-  color: var(--color-canvas-pure);
-}
-
-.slcn-trip-register-wizard__step-indicator
-  > li[data-state="current"]
-  .slcn-trip-register-wizard__step-num {
-  /* --color-ink flipped to white in dark mode here, going invisible under
-     the fixed-white --color-on-dark number. --color-surface-dark-1 is the
-     same literal as ink's light value (#1b1b1b) but never flips, matching
-     the "always-dark chip" pattern already used by the travel nights badge
-     (travel-detail.css .slcn-travel-detail__nights). */
-  background: var(--color-surface-dark-1);
-  color: var(--color-on-dark);
+  color: var(--color-body-secondary);
 }
 
 .slcn-trip-register-step {
@@ -1986,8 +1921,8 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 .slcn-trip-register-step__hint,
 .slcn-trip-register-step__file-name {
   margin: 0;
-  color: var(--color-body-muted);
-  font-size: var(--text-nav);
+  color: var(--color-body-secondary);
+  font-size: var(--text-caption);
   word-break: keep-all;
   text-wrap: pretty;
 }
@@ -2009,7 +1944,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   margin-bottom: 0;
   padding-inline: 0.75rem;
   color: var(--color-body-muted);
-  font-size: var(--text-nav);
+  font-size: var(--text-caption);
 }
 
 .slcn-trip-register-step__quiz-option
@@ -2064,19 +1999,13 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   justify-content: center;
   padding: 2rem;
   text-align: center;
-  color: var(--color-ink-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-radio-group-field {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-}
-
-.slcn-radio-group__field-label {
-  font-size: var(--text-caption);
-  font-weight: var(--weight-strong);
-  color: var(--color-ink);
 }
 
 .slcn-radio-group {
@@ -2127,14 +2056,12 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 }
 
 .slcn-radio-group--inline .slcn-radio-group__label {
-  font-size: var(--text-nav);
+  font-size: var(--text-caption);
 }
 
 .slcn-radio-group__description {
   display: block;
   margin-top: 0.25rem;
-  font-size: var(--text-caption);
-  color: var(--color-ink-muted);
 }
 
 /* Matches the removed Tailwind `mt-1` utility that used to sit on the
@@ -2161,10 +2088,17 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   }
 }
 
+/* One segmented control (DESIGN.md 8.13). SegmentedControl renders it as a
+   tablist; ThemeChoice renders the same classes over native radios and
+   menuitemradio buttons, because those roles are what its contexts need.
+   The active segment is Seoul Pink with a heavier label, so the selected
+   option is never carried by colour alone. */
 .slcn-segmented-control {
   display: inline-grid;
   grid-auto-flow: column;
+  min-inline-size: 0;
   gap: 0.25rem;
+  margin: 0;
   padding: 4px;
   border: none;
   border-radius: var(--radius-pill);
@@ -2172,16 +2106,61 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   box-shadow: none;
 }
 
+/* ThemeChoice: the track fills its container and the options share it. */
+.slcn-segmented-control--fill {
+  display: grid;
+  grid-auto-columns: 1fr;
+}
+
 .slcn-segmented-control__button {
-  padding: 0.5rem 1rem;
+  display: inline-flex;
+  min-width: 2.75rem;
+  min-height: 1.75rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1rem;
+  border: 0;
   border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-body-secondary);
+  font-family: inherit;
   font-size: var(--text-caption);
-  font-weight: var(--weight-strong);
+  font-weight: var(--weight-body);
+  cursor: pointer;
+  transition:
+    background var(--duration-fast) var(--easing-standard),
+    color var(--duration-fast) var(--easing-standard);
+}
+
+.slcn-segmented-control__button:hover {
+  color: var(--color-ink);
 }
 
 .slcn-segmented-control__button[data-active="true"] {
-  background: var(--color-canvas-pure);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: var(--weight-strong);
   box-shadow: none;
+}
+
+/* ThemeChoice hides the native radio; the label draws the state and the
+   focus ring (the Visible Control Rule, DESIGN.md 13). */
+.slcn-segmented-control__button input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.slcn-segmented-control__button:has(input:focus-visible) {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.slcn-segmented-control__button input:focus-visible {
+  outline: none;
 }
 
 .slcn-skeleton {
@@ -2200,29 +2179,45 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   text-align: center;
 }
 
+/* DESIGN.md §8.9: compact, sized to its content, padding spacing.xl. */
 .slcn-empty-state {
   background: var(--color-surface-muted);
+  border-color: transparent;
+  padding: var(--space-8);
 }
 
 .slcn-empty-state__title,
 .slcn-error-state__title {
+  margin: 0;
+  font-size: var(--text-body);
+  font-weight: var(--weight-strong);
+}
+
+.slcn-error-state__title {
   margin-top: 0.5rem;
   font-size: var(--text-display-md);
-  font-weight: var(--weight-strong);
 }
 
 .slcn-empty-state__description,
 .slcn-error-state__description {
   max-width: 28rem;
-  margin: 0.75rem auto 0;
-  color: var(--color-ink-muted);
+  margin: 0.5rem auto 0;
+  color: var(--color-body-secondary);
+  font-size: var(--text-caption);
 }
 
 .slcn-empty-state__action,
 .slcn-error-state__action {
   display: flex;
   justify-content: center;
-  margin-top: 1.25rem;
+  margin-top: var(--space-5);
+}
+
+/* One muted sentence for regions too small to carry a card. */
+.slcn-empty-note {
+  margin: 0;
+  color: var(--color-body-secondary);
+  font-size: var(--text-caption);
 }
 
 .slcn-error-state {
@@ -2239,12 +2234,6 @@ which lands their still-clickable numbers near 1.5:1. Keep them
      page out, which in turn pushed dialog buttons below the fold. */
   min-width: 0;
   width: 100%;
-}
-
-.slcn-file-dropzone__field-label {
-  font-size: var(--text-caption);
-  font-weight: var(--weight-strong);
-  color: var(--color-ink);
 }
 
 .slcn-file-dropzone__label {
@@ -2284,11 +2273,6 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   color: var(--color-ink);
 }
 
-.slcn-file-dropzone__hint {
-  font-size: var(--text-nav);
-  color: var(--color-ink-muted);
-}
-
 /* Drag feedback: the drop target has to say it is armed, or a drag that
    silently does nothing is indistinguishable from a broken one. */
 .slcn-file-dropzone__label[data-dragging="true"] {
@@ -2305,19 +2289,6 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 .slcn-file-dropzone__label[data-disabled="true"] {
   cursor: not-allowed;
   opacity: 0.6;
-}
-
-/* The wizard restyles the dropzone, so its drag and error states have to be
-   restated at the same specificity or the base rules never land. */
-.slcn-trip-register-wizard .slcn-file-dropzone__label[data-dragging="true"] {
-  border-style: solid;
-  border-color: var(--color-primary);
-  background-color: var(--color-surface-soft);
-  background-image: none;
-}
-
-.slcn-trip-register-wizard .slcn-file-dropzone__label[data-error="true"] {
-  border-color: var(--color-error);
 }
 
 /* The focusable control is the native file input, but it is visually
@@ -2341,6 +2312,13 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   .slcn-file-dropzone__input:focus-visible {
     outline: none;
   }
+}
+
+/* The one size difference between dropzones: where a form has two, the
+   required one (the cover photo) is taller than the optional one (the album).
+   Set with FileDropzone's `prominent` prop; nothing else restyles the zone. */
+.slcn-file-dropzone[data-prominent="true"] .slcn-file-dropzone__label {
+  min-height: 12rem;
 }
 
 /* The chosen file, shown rather than named: this is a photography-first
@@ -2371,7 +2349,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   min-width: 0;
   overflow: hidden;
   color: var(--color-ink);
-  font-size: var(--text-nav);
+  font-size: var(--text-caption);
   font-weight: var(--weight-strong);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -2449,14 +2427,6 @@ which lands their still-clickable numbers near 1.5:1. Keep them
    dropzone and radio primitives. These live below every base rule they
    override so the cascade reads top-down and no rule needs a
    noDescendingSpecificity suppression to sit where it does. ---- */
-.slcn-trip-register-wizard .slcn-field__label,
-.slcn-trip-register-wizard .slcn-file-dropzone__field-label,
-.slcn-trip-register-wizard .slcn-radio-group__field-label {
-  font-size: var(--text-nav);
-  font-weight: var(--weight-strong);
-  margin-bottom: -0.0625rem;
-}
-
 .slcn-trip-register-wizard .slcn-field__control {
   /* A deliberate one step darker than the base control's --color-hairline,
      carried over from the prototype this screen was fitted to. DESIGN.md's
@@ -2472,42 +2442,6 @@ which lands their still-clickable numbers near 1.5:1. Keep them
    border on :focus-within as well drew a second box around the first. */
 .slcn-trip-register-wizard .slcn-field__control[data-error="true"] {
   border-color: var(--color-error);
-}
-
-.slcn-trip-register-wizard .slcn-field__input {
-  font-size: var(--text-body);
-  padding: 0.6875rem 0;
-}
-
-.slcn-trip-register-wizard .slcn-file-dropzone__label {
-  min-height: auto;
-  padding: 2.125rem;
-  /* Chromium resolves 1.5px to a used value of 1px at deviceScaleFactor 1
-     and 2 alike, so the declared width was never actually rendered --
-     written as 1px so the source matches what paints. */
-  border: 1px dashed var(--color-border-strong);
-  border-radius: var(--radius-lg);
-  background-color: transparent;
-  background-image: repeating-linear-gradient(
-    135deg,
-    var(--color-surface-muted) 0,
-    var(--color-surface-muted) 10px,
-    var(--color-stripe-highlight) 10px,
-    var(--color-stripe-highlight) 20px
-  );
-}
-
-.slcn-trip-register-wizard .slcn-file-dropzone__icon {
-  color: var(--color-icon-soft);
-}
-
-.slcn-trip-register-wizard .slcn-file-dropzone__title {
-  font-weight: var(--weight-strong);
-  word-break: keep-all;
-}
-
-.slcn-trip-register-wizard .slcn-file-dropzone__hint {
-  color: var(--color-body-muted);
 }
 
 .slcn-trip-register-wizard .slcn-radio-group--inline .slcn-radio-group__option {
@@ -2545,19 +2479,18 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   gap: 1.5rem;
 }
 
-.slcn-shoes-catalog-page__intro {
-  position: relative;
-  overflow: hidden;
-  padding: 1.625rem;
-}
-
 .slcn-shoe-detail-hero__eyebrow,
 .slcn-shoe-video-panel__title {
   margin: 0;
-  font-size: var(--text-lead);
+  font-size: var(--text-body);
   font-weight: var(--weight-strong);
   letter-spacing: -0.01em;
   line-height: 1.5;
+}
+
+/* The video panel title is a section heading; the eyebrow is a label. */
+.slcn-shoe-video-panel__title {
+  font-size: var(--text-tagline);
 }
 
 .slcn-shoes-catalog-page__title {
@@ -2570,7 +2503,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 
 .slcn-shoe-detail-page__fallback-title {
   margin-top: 0.625rem;
-  font-size: var(--text-display-lg);
+  font-size: var(--text-display-md);
   font-weight: var(--weight-strong);
   letter-spacing: -0.01em;
   line-height: 1.5;
@@ -2581,7 +2514,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   margin-top: 0.875rem;
   font-size: var(--text-body);
   line-height: 1.5;
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-shoes-catalog-page__brand-nav {
@@ -2600,7 +2533,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   background: var(--color-surface);
   font-size: var(--text-caption);
   font-weight: var(--weight-strong);
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   text-decoration: none;
 }
 
@@ -2627,9 +2560,9 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 
 .slcn-shoes-catalog-page__warning-text {
   margin: 0;
-  font-size: var(--text-nav);
+  font-size: var(--text-caption);
   line-height: 1.6;
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-shoes-brand-section {
@@ -2681,12 +2614,12 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   margin-top: 0;
   font-size: var(--text-caption);
   line-height: 1.5;
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-shoe-detail-page__reviews-title {
   margin-top: 0.25rem;
-  font-size: var(--text-display-sm);
+  font-size: var(--text-tagline);
   font-weight: var(--weight-strong);
   letter-spacing: -0.01em;
   line-height: 1.5;
@@ -2706,6 +2639,9 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 
 .slcn-shoe-card {
   display: grid;
+  /* Image, then the text (which takes the slack), then the price: names and
+     prices line up across a row of cards of different description lengths. */
+  grid-template-rows: auto 1fr auto;
   gap: 0.875rem;
   height: 100%;
   padding: 0.875rem;
@@ -2725,17 +2661,18 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 10rem;
-  padding: 1rem;
+  /* A fixed frame: the page does not shift as images arrive, and the shoe
+     fills about 80% of it. */
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-surface-soft);
 }
 
 .slcn-shoe-card__image {
-  width: 100%;
-  max-width: 12rem;
-  height: auto;
+  width: 80%;
+  height: 80%;
   object-fit: contain;
 }
 
@@ -2744,16 +2681,8 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   gap: 0.375rem;
 }
 
-.slcn-shoe-card__brand {
-  font-size: var(--text-fine);
-  font-weight: var(--weight-strong);
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--color-accent-muted);
-}
-
 .slcn-shoe-card__name {
-  font-size: var(--text-lead);
+  font-size: var(--text-body);
   font-weight: var(--weight-strong);
   letter-spacing: -0.01em;
   line-height: 1.35;
@@ -2761,9 +2690,9 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 }
 
 .slcn-shoe-card__desc {
-  font-size: var(--text-nav);
+  font-size: var(--text-caption);
   line-height: 1.5;
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-shoe-card__footer {
@@ -2774,20 +2703,10 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 }
 
 .slcn-shoe-card__price {
-  font-size: var(--text-lead);
-  font-weight: var(--weight-strong);
+  margin: 0;
+  font-size: var(--text-body);
+  font-weight: var(--weight-body);
   color: var(--color-ink);
-}
-
-.slcn-shoe-card__cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  font-size: var(--text-nav);
-  font-weight: var(--weight-strong);
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--color-accent-muted);
 }
 
 .slcn-shoe-detail-page__header {
@@ -2803,24 +2722,12 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   gap: 0.375rem;
   font-size: var(--text-caption);
   font-weight: var(--weight-strong);
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   text-decoration: none;
 }
 
 .slcn-shoe-detail-page__back:hover {
   color: var(--color-ink);
-}
-
-.slcn-shoe-detail-page__warning {
-  display: flex;
-  align-items: center;
-  gap: 0.5625rem;
-  background: var(--color-surface-muted);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: 0.8125rem 1.125rem;
-  font-size: var(--text-nav);
-  color: var(--color-body-muted);
 }
 
 .slcn-shoe-detail-page__fallback {
@@ -2844,6 +2751,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   min-height: 18rem;
   padding: 2rem;
   border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-image);
 }
 
 .slcn-shoe-detail-hero__image {
@@ -2857,26 +2765,26 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   display: grid;
   gap: 0.75rem;
   align-content: start;
-  padding: 1.75rem;
-  border-radius: var(--radius-xl);
+  justify-items: start;
 }
 
 .slcn-shoe-detail-hero__title {
-  font-size: var(--text-display-lg);
+  font-size: var(--text-display-md);
   font-weight: var(--weight-strong);
   letter-spacing: -0.01em;
   line-height: 1.5;
 }
 
 .slcn-shoe-detail-hero__price {
-  font-size: var(--text-display-sm);
+  margin: 0;
+  font-size: var(--text-body);
   font-weight: var(--weight-strong);
-  color: var(--color-accent-muted);
+  color: var(--color-ink);
 }
 
 .slcn-shoe-detail-hero__facts {
   display: grid;
-  gap: 0.5625rem;
+  gap: 0.5rem;
   padding: 0;
   margin: 0;
   list-style: none;
@@ -2920,25 +2828,23 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 }
 
 .slcn-shoe-detail-page__reviews-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 0.875rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
 }
 
 .slcn-shoe-review-card {
   display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 1rem;
+  flex-direction: column;
+  gap: 0.75rem;
   height: 100%;
   padding: 0.875rem;
   border-radius: var(--radius-xl);
 }
 
 .slcn-shoe-review-card__image-wrap {
-  flex: none;
-  width: 7.5rem;
   overflow: hidden;
+  aspect-ratio: 4 / 3;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background: var(--color-surface-muted);
@@ -2947,14 +2853,15 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 .slcn-shoe-review-card__image {
   display: block;
   width: 100%;
-  aspect-ratio: 3 / 4;
+  height: 100%;
   object-fit: cover;
 }
 
 .slcn-shoe-review-card__caption {
+  margin: 0;
   font-size: var(--text-caption);
   line-height: 1.6;
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
 }
 
 .slcn-route-loading {
@@ -2967,80 +2874,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   justify-content: center;
   min-height: 14rem;
   font-size: var(--text-body);
-  color: var(--color-ink-muted);
-}
-
-/* Theme choice. Three options in one row: the group reads as a single
-   control rather than three loose buttons, which is what keeps it from
-   looking like a settings panel dropped into an account menu. */
-.slcn-theme-choice {
-  display: grid;
-  min-inline-size: 0;
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
-  gap: 2px;
-  margin: 0;
-  padding: 2px;
-  /* --color-hairline rather than a white mix: a mix off canvas-pure reads on
-     paper but vanishes on the dark surface, and the three options then look
-     like loose buttons instead of one control. This token flips. */
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-md);
-  background: color-mix(in srgb, var(--color-ink) 4%, transparent);
-}
-
-.slcn-theme-choice__option {
-  display: flex;
-  min-height: 44px;
-  align-items: center;
-  justify-content: center;
-  border: 0;
-  border-radius: var(--radius-md);
-  background: transparent;
-  color: var(--color-body-muted);
-  font-family: inherit;
-  font-size: var(--text-caption);
-  font-weight: var(--weight-body);
-  cursor: pointer;
-  transition:
-    background var(--duration-fast) var(--easing-standard),
-    color var(--duration-fast) var(--easing-standard);
-}
-
-/* The native radio carries the semantics and the keyboard behaviour; the
-   label draws the state, so the input is hidden from sight but not from the
-   accessibility tree or focus order. */
-.slcn-theme-choice__option input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  overflow: hidden;
-}
-
-.slcn-theme-choice__option:hover {
-  color: var(--color-ink);
-}
-
-.slcn-theme-choice__option[data-checked="true"] {
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-  font-weight: var(--weight-strong);
-}
-
-.slcn-theme-choice__option:has(input:focus-visible) {
-  outline: 2px solid var(--color-focus-ring);
-  outline-offset: 2px;
-}
-
-/* The input keeps drawing its own ring underneath the label's; the 1px clip
-   above hides it, so nothing shows today -- the same "correct by accident"
-   the dropzone comment calls out. Suppress it explicitly, matching the guard
-   RadioGroup and FileDropzone already carry, so this stays right if the clip
-   ever changes. */
-.slcn-theme-choice__option input:focus-visible {
-  outline: none;
+  color: var(--color-body-secondary);
 }
 
 /* ── prefers-reduced-motion: reduce ───────────────────────────────────────
@@ -3158,22 +2992,25 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 .slcn-home__title {
   margin: 0;
   color: var(--color-ink);
-  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
   font-weight: var(--weight-strong);
   letter-spacing: -0.035em;
   line-height: 1.08;
   text-wrap: balance;
 }
 
-.slcn-home__dday {
+/* Numbers are values (DESIGN.md 4): the numeral is Primary tier one ramp
+   step above its muted label. */
+.slcn-home__value {
   margin: var(--space-3) 0 0;
   color: var(--color-body-muted);
   font-size: var(--text-caption);
   line-height: 1.5;
 }
 
-.slcn-home__dday strong {
+.slcn-home__value-num {
   color: var(--color-ink);
+  font-size: var(--text-tagline);
   font-weight: var(--weight-strong);
 }
 
@@ -3222,13 +3059,13 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 }
 
 .slcn-home__recent-no-cover span {
-  font-size: var(--text-nav);
+  font-size: var(--text-caption);
 }
 
 .slcn-home__recent-no-cover strong {
   margin-top: var(--space-2);
   color: var(--color-ink);
-  font-size: clamp(1.25rem, 3vw, 2rem);
+  font-size: var(--text-tagline);
   font-weight: var(--weight-strong);
   letter-spacing: -0.025em;
 }
@@ -3250,7 +3087,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 .slcn-home__recent-title {
   margin: var(--space-3) 0 0;
   color: var(--color-ink);
-  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  font-size: var(--text-display-md);
   font-weight: var(--weight-strong);
   letter-spacing: -0.035em;
   line-height: 1.12;
@@ -3261,7 +3098,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   max-width: 32ch;
   margin: var(--space-4) 0 0;
   color: var(--color-body);
-  font-size: 1.0625rem;
+  font-size: var(--text-body);
   line-height: 1.6;
 }
 
@@ -3279,45 +3116,8 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   text-underline-offset: 0.25em;
 }
 
-.slcn-home__empty-travels {
-  padding: var(--space-section) 0;
-  border-top: 1px solid var(--color-hairline);
-  border-bottom: 1px solid var(--color-hairline);
-}
-
-.slcn-home__empty-travels h2,
-.slcn-home__full-error h2 {
-  margin: 0;
-  color: var(--color-ink);
-  font-size: var(--text-display-sm);
-  font-weight: var(--weight-strong);
-  letter-spacing: -0.025em;
-}
-
-.slcn-home__empty-travels p,
-.slcn-home__full-error p {
-  margin: var(--space-3) 0 0;
-  color: var(--color-body-muted);
-  line-height: 1.6;
-}
-
-.slcn-home__empty-travels a,
-.slcn-home__full-error button,
-.slcn-home__zero-result button,
 .slcn-home__source-error button {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  margin-top: var(--space-4);
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--color-accent-muted);
-  font-weight: var(--weight-strong);
-  text-decoration: underline;
-  text-decoration-color: var(--color-primary);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.25em;
+  margin: 0;
 }
 
 .slcn-home__retrieval {
@@ -3335,55 +3135,13 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 .slcn-home__retrieval-heading h2 {
   margin: 0;
   color: var(--color-ink);
-  font-size: 1.25rem;
+  font-size: var(--text-tagline);
   font-weight: var(--weight-strong);
   letter-spacing: -0.02em;
 }
 
 .slcn-home__search {
-  position: relative;
-  display: grid;
-  gap: var(--space-2);
   min-width: min(21rem, 100%);
-  color: var(--color-body-muted);
-  font-size: var(--text-fine);
-}
-
-.slcn-home__search input {
-  width: 100%;
-  min-height: 2.75rem;
-  padding: 0 2.75rem 0 0;
-  border: 0;
-  border-bottom: 1px solid var(--color-border-strong);
-  border-radius: 0;
-  outline: 0;
-  background: transparent;
-  color: var(--color-ink);
-  caret-color: var(--color-accent-muted);
-}
-
-.slcn-home__search input::placeholder {
-  color: var(--color-body-muted);
-  opacity: 1;
-}
-
-.slcn-home__search input:focus-visible {
-  border-bottom-color: var(--color-focus-ring);
-  box-shadow: 0 2px 0 var(--color-focus-ring);
-}
-
-.slcn-home__search-clear {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  min-width: 2.75rem;
-  min-height: 2.75rem;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--color-accent-muted);
-  font-size: var(--text-fine);
-  font-weight: var(--weight-strong);
 }
 
 .slcn-home__years {
@@ -3416,12 +3174,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   color: var(--color-ink);
 }
 
-.slcn-home__year:focus-visible,
-.slcn-home__search-clear:focus-visible,
-.slcn-home__empty-travels a:focus-visible,
-.slcn-home__full-error button:focus-visible,
-.slcn-home__zero-result button:focus-visible,
-.slcn-home__source-error button:focus-visible {
+.slcn-home__year:focus-visible {
   outline: 2px solid var(--color-focus-ring);
   outline-offset: 3px;
 }
@@ -3436,6 +3189,10 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 
 .slcn-home-archive__row {
   border-bottom: 1px solid var(--color-hairline);
+}
+
+.slcn-home-archive__row:last-child {
+  border-bottom: 0;
 }
 
 .slcn-home-archive__link {
@@ -3468,7 +3225,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 .slcn-home-archive__title {
   overflow: hidden;
   color: var(--color-ink);
-  font-size: 1.0625rem;
+  font-size: var(--text-body);
   font-weight: var(--weight-strong);
   line-height: 1.35;
   text-overflow: ellipsis;
@@ -3479,7 +3236,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 .slcn-home-archive__review {
   overflow: hidden;
   color: var(--color-body-muted);
-  font-size: var(--text-nav);
+  font-size: var(--text-caption);
   line-height: 1.45;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -3503,30 +3260,23 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   object-fit: cover;
 }
 
-.slcn-home__zero-result {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3);
-  min-height: 5.25rem;
-  border-bottom: 1px solid var(--color-hairline);
-}
-
-.slcn-home__zero-result p {
-  margin: 0;
-  color: var(--color-body-muted);
-}
-
-.slcn-home__zero-result button {
-  margin: 0;
-}
-
 .slcn-home__secondary {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(14rem, 0.75fr);
   gap: var(--space-section);
   padding-top: var(--space-6);
   border-top: 1px solid var(--color-hairline);
+}
+
+/* Leading the page there is no region above to divide from. */
+.slcn-home__secondary--lead {
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* A lone region has no neighbour to share the row with. */
+.slcn-home__secondary:not(:has(.slcn-home__day-outs)) {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .slcn-home__secondary-heading {
@@ -3539,16 +3289,17 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 .slcn-home__secondary-heading h2 {
   margin: 0;
   color: var(--color-ink);
-  font-size: var(--text-body-lg);
+  font-size: var(--text-body);
   font-weight: var(--weight-strong);
 }
 
 .slcn-home__secondary-heading a {
+  display: inline-flex;
+  align-items: center;
   min-height: 2.75rem;
   color: var(--color-accent-muted);
-  font-size: var(--text-nav);
+  font-size: var(--text-caption);
   font-weight: var(--weight-strong);
-  line-height: 2.75rem;
   text-decoration: underline;
   text-decoration-color: var(--color-primary);
   text-decoration-thickness: 1px;
@@ -3575,7 +3326,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 
 .slcn-home__schedule-time {
   color: var(--color-body-muted);
-  font-size: var(--text-nav);
+  font-size: var(--text-fine);
 }
 
 .slcn-home__schedule-copy {
@@ -3591,43 +3342,31 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 
 .slcn-home__schedule-copy span {
   color: var(--color-body-muted);
-  font-size: var(--text-nav);
+  font-size: var(--text-fine);
 }
 
 .slcn-home__secondary-empty,
 .slcn-home__source-error {
   margin: var(--space-4) 0 0;
-  color: var(--color-body-muted);
+  color: var(--color-body-secondary);
   font-size: var(--text-caption);
   line-height: 1.6;
 }
 
-.slcn-home__secondary-empty a {
-  color: var(--color-accent-muted);
-  font-weight: var(--weight-strong);
-  text-decoration: underline;
-  text-decoration-color: var(--color-primary);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.25em;
+.slcn-home__region-empty {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
 }
 
 .slcn-home__source-error {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 var(--space-2);
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
   color: var(--color-error);
-}
-
-.slcn-home__source-error button {
-  margin: 0;
-  color: var(--color-error);
-  text-decoration-color: var(--color-error);
-}
-
-.slcn-home__full-error {
-  padding: var(--space-8) 0;
-  border-top: 1px solid var(--color-error);
-  border-bottom: 1px solid var(--color-error);
+  font-size: var(--text-caption);
 }
 
 .slcn-home__loading {
@@ -3649,6 +3388,15 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   height: 15rem;
 }
 
+.slcn-home__house-recovery {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-accent-muted);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
 .slcn-home__more {
   display: flex;
   flex-wrap: wrap;
@@ -3661,7 +3409,7 @@ which lands their still-clickable numbers near 1.5:1. Keep them
 
 .slcn-home__more-label {
   color: var(--color-body-muted);
-  font-size: var(--text-nav);
+  font-size: var(--text-caption);
   font-weight: var(--weight-strong);
 }
 
@@ -3675,8 +3423,8 @@ which lands their still-clickable numbers near 1.5:1. Keep them
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
-  color: var(--color-body-muted);
-  font-size: var(--text-nav);
+  color: var(--color-body-secondary);
+  font-size: var(--text-caption);
   text-decoration: underline;
   text-decoration-color: var(--color-border-strong);
   text-underline-offset: 0.25em;
