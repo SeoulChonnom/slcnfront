@@ -15,6 +15,7 @@ export function TripMapSwitcher({
 }: TripMapSwitcherProps) {
   return (
     <SegmentedControl
+      className='slcn-trip-detail-section__map-switcher'
       value={activeMap}
       onChange={(value) => onChange(value as 'map1' | 'map2')}
       options={[
